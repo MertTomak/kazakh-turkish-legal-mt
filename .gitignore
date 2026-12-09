@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Model weights and caches
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+.cache/
+
+# Secrets
+.env
+
+# Local planning docs and agent notes (not part of the submission)
+P4_Proje_Plani_ve_Gorev_Dagilimi.pdf
+CLAUDE.md
+AGENTS.md
+.claude/
+.cursor/
+.DS_Store

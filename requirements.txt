@@ -1,0 +1,11 @@
+# Pinned versions. Owner: Batuhan. Ask in the group chat before changing.
+# Data pipeline (Mert)
+pyyaml==6.0.4
+datasketch==2.0.0
+numpy==2.5.5
+matplotlib==3.11.2
+pytest==9.2.0
+# Models / evaluation (to be pinned by Batuhan, Zeynep, Gorkem)
+# torch==2.4.1
+# transformers==...
+# sacrebleu==...
