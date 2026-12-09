@@ -1,0 +1,56 @@
+# Cleaning, dedup and split settings (owner: Mert).
+# Thresholds marked "fit" are chosen ONLY from official train+valid rows with
+#   python -m src.data.clean --fit-thresholds
+# which writes them back into this file and draws the histograms in results/figures/.
+
+paths:
+  raw: data/raw/kazparc_legal.jsonl
+  clean_dir: data/clean
+  figures_dir: results/figures
+
+# Rule 2: empty / too short / source copied into target
+min_tokens: 2
+
+# Rule 3: script check (share of alphabetic characters in the expected script)
+min_cyrillic_ratio_kk: 0.8
+min_latin_ratio_tr: 0.8
+
+# Rule 4: character length ratio len(tr)/len(kk) must lie inside the
+# [low_percentile, high_percentile] band of train+valid (band stored under `fitted`)
+length_ratio:
+  low_percentile: 0.5
+  high_percentile: 99.5
+
+# Rule 6: four-language consistency. tr is compared with en and ru ("witnesses"):
+# length ratio inside the fitted band and the same numbers.
+witness:
+  # both witnesses disagree with tr -> drop, only one disagrees -> flag
+  drop_if_both_disagree: true
+
+# Rule 7: IBM Model 1 alignment score (Zeynep's src/models/ibm1.py)
+ibm1:
+  enabled: true
+  model_path: null          # path to a trained IBM1 model, see src/data/clean.py
+  flag_quantile: 0.02       # lowest 2% (computed on train+valid) are flagged
+  action: flag              # switch to "drop" only after the 50-example manual review
+  review_size: 50
+
+# Rule 8: near-duplicate groups (character 5-gram MinHash on normalised kk)
+dedup:
+  shingle_size: 5
+  num_perm: 128
+  jaccard_threshold: 0.8
+  report_thresholds: [0.7, 0.8, 0.9]
+  mask_digits: false
+  seed: 13
+  # which official splits count as "seen during training" for the leak measurement
+  leak_reference_splits: [train, valid]
+
+# Split (section 4.3)
+split:
+  seed: 13
+  dev_fraction: 0.10
+  min_test_rows: 0          # if > 0 and the test set is smaller, extra groups are added
+
+# --- fitted: written by `python -m src.data.clean --fit-thresholds`; do not edit by hand ---
+fitted: null

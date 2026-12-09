@@ -1,0 +1,143 @@
+"""One known-bad and one known-good row for every cleaning rule."""
+import copy
+
+import pytest
+
+from src.data import clean, dedup
+from src.data.clean import DROP, FIX, FLAG, KEEP
+
+GOOD = {
+    "id": "1",
+    "kk": "2. Осы баптың 1-тармағында көзделген талаптар 2020 жылғы 1 қаңтардан бастап қолданылады.",
+    "tr": "2. Bu maddenin 1. fıkrasında öngörülen şartlar 1 Ocak 2020 tarihinden itibaren uygulanır.",
+    "en": "2. The requirements provided for in paragraph 1 of this article shall apply from 1 January 2020.",
+    "ru": "2. Требования, предусмотренные пунктом 1 настоящей статьи, применяются с 1 января 2020 года.",
+    "domain": "legal",
+    "official_split": "train",
+}
+
+
+@pytest.fixture
+def cfg():
+    c = clean.load_config("configs/clean.yaml")
+    c["fitted"] = {
+        "length_ratio_tr_kk": [0.6, 1.6],
+        "length_ratio_tr_en": [0.6, 1.6],
+        "length_ratio_tr_ru": [0.6, 1.6],
+    }
+    return c
+
+
+def row(**changes):
+    r = copy.deepcopy(GOOD)
+    r.update(changes)
+    return clean.prepare_row(r)
+
+
+@pytest.mark.parametrize("rule", [clean.rule_1, clean.rule_2, clean.rule_3, clean.rule_4,
+                                  clean.rule_5, clean.rule_6, clean.rule_7])
+def test_good_row_passes_every_rule(rule, cfg):
+    assert rule(row(), cfg)[0] == KEEP
+
+
+def test_rule_1_fixes_zero_width_quotes_and_spaces(cfg):
+    r = row(tr="Bu  «Kanun»​ yürürlüğe girer. ")
+    action, _ = clean.rule_1(r, cfg)
+    assert action == FIX
+    assert r["tr"] == 'Bu "Kanun" yürürlüğe girer.'
+
+
+@pytest.mark.parametrize("changes", [
+    {"tr": ""},                       # empty target
+    {"kk": "Бап"},                    # one token
+    {"tr": GOOD["kk"]},               # source copied into target
+])
+def test_rule_2_drops(changes, cfg):
+    assert clean.rule_2(row(**changes), cfg)[0] == DROP
+
+
+def test_rule_3_drops_wrong_script(cfg):
+    assert clean.rule_3(row(tr=GOOD["ru"]), cfg)[0] == DROP          # Russian in the tr column
+    assert clean.rule_3(row(kk=GOOD["tr"], tr=GOOD["kk"]), cfg)[0] == DROP  # swapped columns
+
+
+def test_rule_4_drops_bad_length_ratio(cfg):
+    assert clean.rule_4(row(tr=GOOD["tr"] + " " + GOOD["tr"]), cfg)[0] == DROP
+    assert clean.rule_4(row(tr="Bu madde uygulanır."), cfg)[0] == DROP
+
+
+def test_rule_4_needs_fitted_thresholds(cfg):
+    cfg["fitted"] = None
+    with pytest.raises(RuntimeError):
+        clean.rule_4(row(), cfg)
+
+
+def test_rule_5_drops_number_mismatch(cfg):
+    assert clean.rule_5(row(tr=GOOD["tr"].replace("2020", "2021")), cfg)[0] == DROP
+
+
+@pytest.mark.parametrize("kk, tr", [
+    ("Айыппұл 1 000 000 теңге мөлшерінде салынады.", "Para cezası 1.000.000 tenge tutarında verilir."),
+    ("Шешім он күн ішінде қабылданады.", "Karar 10 gün içinde alınır."),
+    ("2020 жылғы 5 желтоқсандағы шешім.", "05.12.2020 tarihli karar."),
+])
+def test_rule_5_accepts_grouped_numbers_words_and_months(kk, tr, cfg):
+    assert clean.rule_5(row(kk=kk, tr=tr), cfg)[0] == KEEP
+
+
+def test_rule_6_drops_when_both_witnesses_disagree(cfg):
+    r = row(kk=GOOD["kk"].replace("2020", "2021"), tr=GOOD["tr"].replace("2020", "2021"))
+    assert clean.rule_5(r, cfg)[0] == KEEP           # kk and tr agree with each other ...
+    assert clean.rule_6(r, cfg)[0] == DROP           # ... but en and ru say 2020
+
+
+def test_rule_6_flags_when_one_witness_disagrees(cfg):
+    r = row(en=GOOD["en"].replace("2020", "2019"))
+    assert clean.rule_6(r, cfg)[0] == FLAG
+
+
+def test_rule_6_ignores_missing_witness(cfg):
+    assert clean.rule_6(row(en="", ru=""), cfg)[0] == KEEP
+
+
+def test_rule_7_flags_low_ibm1_score(cfg):
+    cfg["_ibm1_threshold"] = -5.0
+    assert clean.rule_7(row(_ibm1=-9.0), cfg)[0] == FLAG
+    assert clean.rule_7(row(_ibm1=-1.0), cfg)[0] == KEEP
+    cfg["ibm1"]["action"] = "drop"
+    assert clean.rule_7(row(_ibm1=-9.0), cfg)[0] == DROP
+
+
+def test_ibm1_threshold_comes_from_train_rows_only(cfg):
+    rows = [row(id=str(i), official_split="train") for i in range(10)]
+    rows.append(row(id="t", official_split="test", tr="Bu madde 2. fıkra 1 Ocak 2020 uygulanır."))
+    scores = {r["tr"]: s for r, s in zip(rows, range(10))}
+    scorer = lambda kk, tr: -100.0 if tr not in scores else -float(scores[tr])  # noqa: E731
+    clean.apply_ibm1(rows, cfg, scorer, review_path=None)
+    assert cfg["_ibm1_threshold"] > -100.0
+
+
+def test_log_counts_add_up(cfg):
+    raw = [GOOD, dict(GOOD, id="2", tr=""), dict(GOOD, id="3", tr=GOOD["tr"].replace("2020", "1999")),
+           dict(GOOD, id="4", tr=GOOD["tr"].replace(" Bu ", "  Bu​ "))]
+    kept, log = clean.clean_rows(raw, cfg)
+    dropped = [e for e in log if e["action"] == DROP]
+    assert len(raw) == len(kept) + len(dropped)
+    assert {e["id"] for e in dropped} == {"2", "3"}
+    assert any(e["id"] == "4" and e["action"] == FIX for e in log)
+
+
+def test_dedup_groups_near_copies_and_drops_exact_duplicates(cfg):
+    base = clean.prepare_row(GOOD)
+    near = dict(base, id="2", kk=base["kk"].replace("2020", "2021"), tr="X " + base["tr"])
+    exact_test = dict(base, id="3", official_split="test")
+    other = dict(base, id="4", kk="Осы Заң алғашқы ресми жарияланған күнінен кейін қолданысқа енгізіледі.",
+                 tr="Bu Kanun ilk resmi yayımı tarihinden sonra yürürlüğe girer.")
+    kept, log, report = dedup.apply([base, near, exact_test, other], cfg)
+    ids = {r["id"]: r for r in kept}
+    assert set(ids) == {"2", "3", "4"}                 # "1" is an exact copy of the test row "3"
+    assert log[0]["id"] == "1" and log[0]["rule"] == "8_dedup"
+    assert ids["2"]["group"] == ids["3"]["group"] != ids["4"]["group"]
+    assert ids["3"]["leaked_in_official_split"] is True
+    assert ids["4"]["leaked_in_official_split"] is False
+    assert report["exact_duplicates_dropped"] == 1
