@@ -1,0 +1,54 @@
+{
+ "corpus": "KazParC: Kazakh Parallel Corpus (human-translated part; the synthetic SynC part is not used)",
+ "url": "https://huggingface.co/datasets/issai/kazparc",
+ "paper": "Yeshpanov, Polonskaya, Varol (2024). KazParC: Kazakh Parallel Corpus for Machine Translation. LREC-COLING 2024, arXiv:2403.19399",
+ "license": "CC BY 4.0 (stated in the paper; the Hugging Face card has no license tag, checked 2026-12-07)",
+ "kept": "rows whose domain is legal_docs",
+ "input_files": {
+  "01_kazparc_all_entries.csv": {
+   "bytes": 225579523,
+   "sha256": "c026298b525c2fe14ca550acb6328346df0eec37bf78431a08b960ad7f3648eb"
+  },
+  "04_kazparc_train_kk_tr.csv": {
+   "bytes": 92936491,
+   "sha256": "b192d972bc4f45e1ff79bce9a1a69843a0e054097977a9d7d8fd6e2f0a62d1e1"
+  },
+  "10_kazparc_valid_kk_tr.csv": {
+   "bytes": 23169935,
+   "sha256": "1894ae6336d3dba9e8eff0f5b616e2fbf63a2545d31f293ba623329e9868e7fa"
+  },
+  "16_kazparc_test_kk_tr.csv": {
+   "bytes": 1424649,
+   "sha256": "71e386ab09a661bef5b7faf61843bff3cadc2c57f304dece61ca01b2a781e8ce"
+  },
+  "14_kazparc_test_kk_en.csv": {
+   "bytes": 1408403,
+   "sha256": "0be41c4b4f244bee83d232374ec89d0a1fc036e0492519cdeb14ede5b33b68b5"
+  },
+  "15_kazparc_test_kk_ru.csv": {
+   "bytes": 1794989,
+   "sha256": "8bc3c9b413c8614648ceced798724c7b0b2962ccc7df30d4dcb3f51d3a81431f"
+  }
+ },
+ "rows_per_domain": {
+  "edu_and_sci": 46252,
+  "fiction": 32932,
+  "general": 94988,
+  "legal_docs": 77183,
+  "mass_media": 120547
+ },
+ "official_split_sizes": {
+  "train": 289720,
+  "valid": 72430,
+  "test": 4750
+ },
+ "legal_rows": 77183,
+ "legal_official_split_sizes": {
+  "train": 61001,
+  "valid": 15251,
+  "test": 750,
+  "None": 181
+ },
+ "kk_en_and_kk_ru_test_ids_equal": true,
+ "kk_tr_test_ids_equal_to_pivot_test_ids": true
+}

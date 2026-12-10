@@ -1,0 +1,2 @@
+a09acf419cd2de3f495f862568e169a827c0480cb9358a495e7e19ae38d49c92  kazparc_legal.jsonl.gz
+185e8f5c5351f6de6d9bac3d089dbf4ff494ef86624130d2c7f06e80df25a17e  SOURCES.json
