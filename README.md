@@ -126,6 +126,7 @@ all of them and builds `results/benchmark.csv` and the figures. No table is edit
 | `.gitignore` | Keeps caches, virtual environments, model weights and planning notes out of the repository |
 | `LICENSE`, `DATA_LICENSE.md` | Code license (MIT) and data license (CC BY 4.0) |
 | `contributions/` | One file per team member |
+| `HANDOFFS.md`, `TODO.md` | Team coordination notes during the project; deleted before submission |
 
 `TODO(all)`: add your own files to this table.
 
