@@ -19,16 +19,18 @@ min_latin_ratio_tr: 0.8
 
 # Rule 4: character length ratio len(tr)/len(kk) outside the
 # [low_percentile, high_percentile] band of train+valid (band stored under `fitted`)
-# only FLAGS the row. The row is dropped (by rule 6) only if a witness also disagrees.
+# only FLAGS the row. The row is dropped (by rule 6) only if a witness also disagrees
+# with the Turkish on numbers.
 length_ratio:
   low_percentile: 0.5
   high_percentile: 99.5
   drop_if_witness_disagrees: true
 
 # Rule 6: four-language consistency. tr is compared with en and ru ("witnesses"):
-# length ratio inside the fitted band and the same numbers.
+# length ratio inside the fitted band and the same numbers. Only number disagreements
+# drop a row; a length disagreement only flags it (see rule_6 in src/data/clean.py).
 witness:
-  # both witnesses disagree with tr -> drop, only one disagrees -> flag
+  # both witnesses disagree with tr on numbers -> drop, otherwise -> flag
   drop_if_both_disagree: true
 
 # Rule 7 (IBM Model 1 alignment score) was removed in plan v5 together with the
