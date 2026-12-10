@@ -101,17 +101,24 @@ def subset_scores(hyps: list[str], refs: list[str], mask: list[bool], with_ci: b
     return out
 
 
-def leaked_mask(args: argparse.Namespace, records: list[dict]) -> list[bool] | None:
-    """For test_official: True where the sentence was removed from test_clean (leakage)."""
+def leak_masks(args: argparse.Namespace, records: list[dict]) -> tuple[list[bool], list[bool]] | None:
+    """(leaked, not leaked) masks over KazParC's official test sentences.
+
+    Only rows whose official_split is "test" are compared: rows that the group split moved into
+    our test set from the official train/valid were seen by models trained on the official split
+    (such as Tilmash), so they belong to neither side.
+    """
     if records and "leaked_in_official_split" in records[0]:
-        return [bool(r["leaked_in_official_split"]) for r in records]
+        official = [r.get("official_split", "test") == "test" for r in records]
+        leaked = [bool(r["leaked_in_official_split"]) for r in records]
+        return ([o and x for o, x in zip(official, leaked)], [o and not x for o, x in zip(official, leaked)])
     if args.split != "test_official":
         return None
     try:
         clean_ids = {r["id"] for r in load_split(args.data_dir, "test_clean")}
     except SystemExit:
         return None
-    return [r["id"] not in clean_ids for r in records]
+    return ([r["id"] not in clean_ids for r in records], [r["id"] in clean_ids for r in records])
 
 
 def evaluate(args: argparse.Namespace) -> dict:
@@ -145,10 +152,10 @@ def evaluate(args: argparse.Namespace) -> dict:
             d: subset_scores(hyps, refs, [r["domain"] == d for r in records], with_ci=(d == LEGAL_DOMAIN))
             for d in domains}
 
-    leaked = leaked_mask(args, records)
-    if leaked is not None:
-        result["leak_subsets"] = {"leaked": subset_scores(hyps, refs, leaked),
-                                  "clean": subset_scores(hyps, refs, [not x for x in leaked])}
+    masks = leak_masks(args, records)
+    if masks is not None:
+        result["leak_subsets"] = {"leaked": subset_scores(hyps, refs, masks[0]),
+                                  "clean": subset_scores(hyps, refs, masks[1])}
 
     diag_path = Path(args.diagnostic)
     if is_test_split(args.split) and diag_path.exists():

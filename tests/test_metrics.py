@@ -156,6 +156,21 @@ def test_evaluate_writes_run_json(workspace):
     assert run["leak_subsets"]["leaked"]["n"] == 2 and run["leak_subsets"]["clean"]["n"] == 1
 
 
+def test_leak_subsets_use_only_official_test_rows(tmp_path):
+    data, preds, runs = tmp_path / "data", tmp_path / "preds", tmp_path / "runs"
+    for d in (data, preds, runs):
+        d.mkdir()
+    rows = [{"id": "a", "tr": "Bu Kanun yürürlüğe girer.", "official_split": "test", "leaked_in_official_split": True},
+            {"id": "b", "tr": "Madde 5 uygulanmaz.", "official_split": "test", "leaked_in_official_split": False},
+            {"id": "c", "tr": "Bu Kanun yürürlüğe girer.", "official_split": "train", "leaked_in_official_split": False}]
+    (data / "test.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    (preds / "s__seed0__test.txt").write_text("Bu Kanun yürürlüğe girer.\nMadde 5 uygulanmaz.\nX.\n", encoding="utf-8")
+    evaluate_main(["--system", "s", "--split", "test", "--final", "--data-dir", str(data), "--pred-dir", str(preds),
+                   "--runs-dir", str(runs), "--diagnostic", str(tmp_path / "none.tsv"), "--n-bootstrap", "20"])
+    run = json.loads((runs / "s__seed0__test.json").read_text(encoding="utf-8"))
+    assert run["leak_subsets"]["leaked"]["n"] == 1 and run["leak_subsets"]["clean"]["n"] == 1  # row c left out
+
+
 def test_evaluate_refuses_test_without_final(workspace):
     _, common = workspace
     with pytest.raises(SystemExit, match="--final"):
