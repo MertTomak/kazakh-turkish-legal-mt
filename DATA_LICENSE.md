@@ -13,4 +13,8 @@ the cleaning rules described in the README (every removed line is listed in
 The labels in `data/diagnostic/negation_modality.tsv` are our own work and are
 released under the same license.
 
-TODO (Batuhan): confirm the license tag on the Hugging Face dataset card.
+License check (Batuhan, 7 Dec 2026): the Hugging Face dataset card of `issai/kazparc` carries no
+license tag (checked through the Hugging Face API, revision `41df65b`). The license above is the one
+the authors state in the paper (arXiv:2403.19399): "openly available ... under the Creative Commons
+Attribution 4.0 International License". `data/raw/SOURCES.json` records this together with the
+SHA256 of every downloaded file.
