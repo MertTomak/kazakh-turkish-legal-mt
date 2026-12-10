@@ -331,8 +331,15 @@ def rule_5(row: dict, cfg: dict) -> tuple[str, str]:
 
 
 def rule_6(row: dict, cfg: dict) -> tuple[str, str]:
-    """en and ru act as witnesses for tr: same numbers and a plausible length."""
-    reasons = {}
+    """en and ru act as witnesses for tr: same numbers and a plausible length.
+
+    Only number disagreements can drop a row. A length disagreement only flags it: the
+    witness lengths move with the Kazakh length, so they repeat rule 4's weak signal
+    (in the manual audit, 25 of 26 rows dropped on length alone were correct).
+    Drop when both witnesses disagree on numbers, or when rule 4 flagged the row and
+    one witness disagrees on numbers.
+    """
+    reasons, number_witnesses = {}, 0
     for lang in ("en", "ru"):
         wit = row[lang]
         if not wit:
@@ -345,16 +352,18 @@ def rule_6(row: dict, cfg: dict) -> tuple[str, str]:
         miss_wit, miss_tr = number_mismatch(row["tr"], "tr", wit, lang)
         if miss_wit or miss_tr:
             problems.append(f"numbers tr-{lang} {miss_wit}/{miss_tr}")
+            number_witnesses += 1
         if problems:
             reasons[lang] = ", ".join(problems)
     if not reasons:
         return KEEP, ""
     detail = "; ".join(f"{k}: {v}" for k, v in reasons.items())
-    if len(reasons) == 2 and cfg["witness"]["drop_if_both_disagree"]:
-        return DROP, "both witnesses disagree: " + detail
-    if row.get(LENGTH_FLAG) and cfg["length_ratio"].get("drop_if_witness_disagrees", True):
-        return DROP, "rule 4 length flag and a witness disagrees: " + detail
-    return FLAG, "one witness disagrees: " + detail
+    if number_witnesses == 2 and cfg["witness"]["drop_if_both_disagree"]:
+        return DROP, "both witnesses disagree on numbers: " + detail
+    if (number_witnesses and row.get(LENGTH_FLAG)
+            and cfg["length_ratio"].get("drop_if_witness_disagrees", True)):
+        return DROP, "rule 4 length flag and a witness disagrees on numbers: " + detail
+    return FLAG, ("witness disagrees: " if len(reasons) == 1 else "both witnesses disagree: ") + detail
 
 
 ROW_RULES: list[tuple[str, Callable[[dict, dict], tuple[str, str]]]] = [

@@ -2,34 +2,34 @@
   "seed": 13,
   "splits": {
     "train": {
-      "rows": 67004,
-      "groups": 62719,
-      "kk_tokens": 1655228,
-      "tr_tokens": 1634911,
+      "rows": 67394,
+      "groups": 62982,
+      "kk_tokens": 1662890,
+      "tr_tokens": 1642414,
       "official_split_counts": {
-        "valid": 13355,
-        "train": 53572,
-        "": 77
+        "valid": 13481,
+        "train": 53837,
+        "": 76
       }
     },
     "dev": {
-      "rows": 7445,
-      "groups": 6807,
-      "kk_tokens": 185994,
-      "tr_tokens": 184267,
+      "rows": 7488,
+      "groups": 6895,
+      "kk_tokens": 183917,
+      "tr_tokens": 181306,
       "official_split_counts": {
-        "train": 5938,
-        "valid": 1500,
-        "": 7
+        "train": 6009,
+        "valid": 1470,
+        "": 9
       }
     },
     "test": {
-      "rows": 729,
-      "groups": 728,
-      "kk_tokens": 15323,
-      "tr_tokens": 15041,
+      "rows": 737,
+      "groups": 736,
+      "kk_tokens": 15380,
+      "tr_tokens": 15109,
       "official_split_counts": {
-        "test": 729
+        "test": 737
       }
     }
   },
@@ -45,10 +45,10 @@
     "test_near_copy_in_train_jaccard_0.9": 0
   },
   "official_split_leakage": {
-    "official_test_rows": 729,
-    "leaked": 36,
-    "not_leaked": 693,
-    "leaked_pct": 4.94,
+    "official_test_rows": 737,
+    "leaked": 38,
+    "not_leaked": 699,
+    "leaked_pct": 5.16,
     "reference_splits": [
       "train",
       "valid"
@@ -56,19 +56,19 @@
     "jaccard_threshold": 0.8
   },
   "sha256": {
-    "train.jsonl.gz": "78e15d9dc9cfbb2d8eb2e44ea86c5d6fa88793ec6660ef31738ce5410fea8235",
-    "dev.jsonl.gz": "842049c8111818bc4018c578bc46d7db6ac0f402658c9233b488e9916dce8fe1",
-    "test.jsonl.gz": "d6ddea2f3eed01a1aabd823055f8e2e91f093ed02e73f31cf95d4be3d0c955cf"
+    "train.jsonl.gz": "6456943f9ab8d32d9054b8bf05415be089cb42d0cc70f47f7265a7466ffecdf1",
+    "dev.jsonl.gz": "2e671d3714498ef224c5c2d801cb0e222d5c4b0964703c0e5c964530663ae667",
+    "test.jsonl.gz": "db1cb7a2922d88540c600f1874f6fea53e09cc0c60aa10875ee2f159b2d3c88c"
   },
   "sets": {
     "seed": 13,
     "calib_ids.txt": {
       "ids": 100,
-      "sha256": "4a1f9c5fdcdaadf125c71b079248f90d92a27d4f4c81eef69ec7d475df75dfcb"
+      "sha256": "8f5091b104dcace6b971bb37254254363f4bb61b284dedd93335807bac5957cf"
     },
     "judge_ids.txt": {
       "ids": 300,
-      "sha256": "810859ef1f153cd58292cd21237eb6e1310fa558c8c56d13692f38f1e797ceeb"
+      "sha256": "24402e670bd7406c1315cfcdbe5211829eb122e203268a0e821aa9b9e31ed1f8"
     }
   }
 }
