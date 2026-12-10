@@ -56,16 +56,20 @@ EN_OBLIGATION = re.compile(
     r"is\s+to\s+be|are\s+to\s+be|duty|duties)\b", re.I)
 
 # ---------------------------------------------------------------- Turkish patterns
-# Used on system outputs by src/eval/diagnostics.py (Batuhan) and measured here on references.
+# Single source of truth: src/eval/diagnostics.py (Batuhan) imports these after both PRs
+# are merged. Measured on the references with `measure`.
 TR_NEGATION_PATTERNS = [
     r"\bdeğil\w*",
     r"\byok(?:tur|tu|sa|ken)?\b",
     r"\bolmayan\w*",
+    r"\bolmaksızın\b",
+    r"\bhiçbir\b",
     r"\bhariç\w*",
     r"\w+m[ae]z\b|\w+m[ae]z(?:lar|ler|sa|se|dı|di)\w*",          # -maz/-mez (aorist)
     r"\w+m[ae]y(?:an|en|acak|ecek|abil|ebil|ıp|ip|ın|in)\w*",     # -mayan, -meyecek, -mayıp ...
     r"\w+m[ae]d(?:an|en|ı|i|ığ|iğ)\w*",                            # -madan, -medi, -madığı
     r"\w+m[ae]m(?:ak|ek|ış|iş|as|es|al|el)\w*",                    # -mamak, -memiş, -maması, -mamalı
+    r"\w+m[ae]s[ıi]n\b",                                           # -masın (negative imperative)
     r"\w+m[ae]ks[ıi]z[ıi]n\b",                                     # -maksızın
     r"\w+m[ıiuü]yor\w*",                                           # -mıyor
 ]
@@ -73,9 +77,10 @@ TR_OBLIGATION_PATTERNS = [
     r"\w{2,}m[ae]l[ıi](?:d[ıi]r|ys[ae]|\b)",                       # -malı/-meli(dir)
     r"\bzorunlu\w*",
     r"\bzorunda\w*",
-    r"\bgerek\w*",
+    r"\bgerek(?!çe)\w*",                                           # gerekir, gerekli; not "gerekçe" (justification)
     r"\bmecbur\w*",
     r"\byükümlü\w*",
+    r"\bşarttır\b",
 ]
 TR_OBLIGATION_EXCLUDE = {"temeli", "kemali", "cemali"}
 TR_NEGATION_RE = re.compile("|".join(TR_NEGATION_PATTERNS))
