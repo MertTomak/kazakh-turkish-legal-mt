@@ -4,7 +4,8 @@
 * train / dev = remaining groups, split 90/10 by group with seed 13
 A group never appears in two splits.
 
-Outputs data/clean/{train,dev,test}.jsonl and data/clean/split_report.json.
+Outputs data/clean/train.jsonl.gz, dev.jsonl, test.jsonl and data/clean/split_report.json.
+train is gzipped because the plain file (~93 MB) is close to GitHub's 100 MB limit.
 
 Usage:
     python -m src.data.split
@@ -25,6 +26,7 @@ from src.data.dedup import jaccard, normalise_for_dedup, shingles
 # scored on official test rows only).
 FIELDS = ["id", "kk", "tr", "en", "ru", "domain", "group", "leaked_in_official_split", "official_split"]
 SPLITS = ("train", "dev", "test")
+SPLIT_FILES = {"train": "train.jsonl.gz", "dev": "dev.jsonl", "test": "test.jsonl"}
 
 
 def make_split(rows: list[dict], cfg: dict) -> tuple[dict[str, list[dict]], dict]:
@@ -152,8 +154,8 @@ def main(argv: list[str] | None = None) -> None:
     rows = read_jsonl(clean_dir / CLEANED_FILE)
     splits, report = make_split(rows, cfg)
     for name in SPLITS:
-        write_jsonl(splits[name], clean_dir / f"{name}.jsonl")
-    report["sha256"] = {f"{n}.jsonl": sha256(clean_dir / f"{n}.jsonl") for n in SPLITS}
+        write_jsonl(splits[name], clean_dir / SPLIT_FILES[name])
+    report["sha256"] = {SPLIT_FILES[n]: sha256(clean_dir / SPLIT_FILES[n]) for n in SPLITS}
     with open(clean_dir / "split_report.json", "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
     print(json.dumps({k: report[k] for k in ("splits", "checks", "official_split_leakage")}, indent=2))

@@ -81,3 +81,24 @@ def test_min_test_rows_adds_whole_groups(grouped, cfg):
     assert report["test_extra"]["groups"] > 0
     groups = {k: {r["group"] for r in v} for k, v in splits.items()}
     assert not groups["train"] & groups["test"]
+
+
+def test_main_writes_gzipped_train_and_plain_dev_test(grouped, cfg, tmp_path):
+    import json
+
+    import yaml
+
+    cfg["paths"]["clean_dir"] = str(tmp_path)
+    config = tmp_path / "clean.yaml"
+    config.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+    clean.write_jsonl(grouped, tmp_path / clean.CLEANED_FILE)
+
+    split.main(["--config", str(config)])
+
+    assert sorted(p.name for p in tmp_path.glob("*.jsonl*")) == \
+        sorted([clean.CLEANED_FILE, "train.jsonl.gz", "dev.jsonl", "test.jsonl"])
+    assert (tmp_path / "train.jsonl.gz").read_bytes()[:2] == b"\x1f\x8b"   # gzip magic
+    n = sum(len(clean.read_jsonl(tmp_path / f)) for f in split.SPLIT_FILES.values())
+    assert n == len(grouped)
+    report = json.loads((tmp_path / "split_report.json").read_text(encoding="utf-8"))
+    assert set(report["sha256"]) == set(split.SPLIT_FILES.values())
