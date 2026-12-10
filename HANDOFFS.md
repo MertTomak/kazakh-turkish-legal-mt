@@ -67,8 +67,7 @@ PR #1 incelendi: kod ham veriyle uçtan uca çalışıyor, tekrar üretilebilir,
    çağrı; 3: referans gösterilir). Seed'li A/B ataması, `mapping.json` analiz bitene kadar okunmaz.
    **Toplu istek: 10 madde / istek** (300 madde × 3 tur = 90 istek). `temperature=0`, katı JSON,
    kaldığı yerden devam, birden çok anahtar (`GEMINI_API_KEYS`).
-3. İkinci hakem: aynı prompt, yerel model (Ollama, `http://localhost:11434`, Batuhan'ın bilgisayarında).
-   Council bonusu, hakemler arası kappa.
+3. Tek hakem Gemini (ücretsiz). Council bonusu yapılmıyor.
 4. `prompts/judge_v1.txt`: dev'den 30 maddeyle geliştir, dondur. Test'te asla ayarlanmaz.
 5. `src/judge/summarize.py`: tutarlı karar, pozisyon yanlılığı oranı, review payı, çelişkiler.
    Testler, README "LLM judge", 25 kalibrasyon etiketi.
@@ -82,6 +81,6 @@ klasöründen kopyalanır. 5 prova, hedef 2:00'nin altı. `contributions/` dosya
 
 Hazır: ham veri, `stats.py`, BLEU, chrF++, bootstrap, paired test, tanı kontrolü, evaluate, compare,
 aggregate (PR #2, 36 test).
-Sırada: Ollama kurulumu, `src/eval/kappa.py` ve `calibration.py`, etiketleme sayfası (calib 100:
+Sırada: `src/eval/kappa.py` ve `calibration.py`, etiketleme sayfası (calib 100:
 herkese 25 + 20 ortak), 12 Aralık final koşuları, README, teslim.
 **Herkesten lazım:** ad soyad, öğrenci no, GitHub kullanıcı adı, Gemini günlük limiti.

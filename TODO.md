@@ -17,13 +17,13 @@ Dondurma tarihleri sabit: çeviri **11 Ara 23:00**, kod **13 Ara 22:00**.
 - [ ] Görkem: `nllb600m_direct` + `nllb600m_pivot_en` (dev + test, İngilizce ara metin kayıtlı)
 - [ ] Görkem: `nllb600m_ft` seed 13 → 42 → 2026
 - [ ] Zeynep: hakem script'i + prompt (dev'den 30 madde) + toplu istek + çok anahtar
-- [ ] Batuhan: Ollama kurulumu, `kappa.py`, `calibration.py`, etiketleme sayfası
+- [ ] Batuhan: `kappa.py`, `calibration.py`, etiketleme sayfası
 - [ ] Yağız: PPTX taslağı (sayılar [X])
 - [ ] **Çeviri dondurma 23:00:** bütün tahmin dosyaları repoda
 
 ## 12 Aralık Cumartesi
 
-- [ ] Zeynep: hakem 3 tur, direct ve pivot_en (Gemini), sonra yerel hakem (council)
+- [ ] Zeynep: hakem 3 tur, direct ve pivot_en (Gemini)
 - [ ] Zeynep: kota kalırsa karşılaştırma 2 (ft ve iyi olan baseline)
 - [ ] Batuhan, Mert, Zeynep, Görkem: kalibrasyon etiketleri (25'er + 20 ortak)
 - [ ] Batuhan: `--final` koşuları, `compare`, kappa, `aggregate`, `stats`, `benchmark.csv`
