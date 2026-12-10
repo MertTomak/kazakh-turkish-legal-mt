@@ -20,7 +20,8 @@ Herkes kendi bölümünü okusun, bu dosyayı + `TODO.md` + PDF'i kendi agent'ı
 | `data/sets/{calib,judge}_ids.txt` | calib 100, judge 300 (calib dahil), seed 13 | Mert |
 | `results/predictions/<sistem>__seed<n>__<bölme>.txt` | Satır başına bir çeviri, bölme dosyasıyla aynı sıra. Deterministik sistemlerde seed 0. Pivotta ara metin `….en.txt`. | Görkem |
 | `….meta.json` | role, architecture, model_id, revision, hardware, n_params, decoding, date, train_minutes, infer_minutes | Görkem |
-| `results/judge/<hakem>/<karşılaştırma>/` | round1–3.jsonl, conflicts.tsv, judge_meta.json (ortak `mapping.json` karşılaştırma klasöründe) | Zeynep, Batuhan (J3) |
+| `results/judge/<a>__vs__<b>/mapping.json` | A/B eşlemesi. **`src.eval.calibration.make_mapping(ids, a, b)` ile üretilir** (seed 13; round2 = round1 ters, round3 = round1). Hakem script'i ve etiketleme sayfası aynı eşlemeyi kullanır. | Zeynep (fonksiyon Batuhan'da ✅) |
+| `results/judge/<a>__vs__<b>/<hakem>/round{1,2,3}.jsonl` | Satır başına `{"id": …, "verdict": "A"/"B"/"tie"/"review", "reason": …}`. A/B o turun eşlemesine göre. Yanında `judge_meta.json` ve `conflicts.tsv`. Hakem adları: `gemini`, `groq`, `ollama`. | Zeynep, Batuhan (ollama) |
 | `data/calibration/labels.tsv` | id, labeler, choice (A/B/tie/review), note | 4 kişi |
 
 **Sistem adları:** `nllb600m_direct`, `nllb600m_pivot_en`, `nllb600m_ft` (seed 13/42/2026),
