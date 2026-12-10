@@ -1,13 +1,14 @@
-# TODO: P4 son günler (Plan Sürüm 4)
+# TODO: P4 son günler (Plan Sürüm 5)
 
 Takım içi koordinasyon notu. **Teslimden önce silinecek** (en alttaki madde). Ayrıntılar: `HANDOFFS.md`
-ve `P4_Proje_Plani_v4.pdf`. Bir madde bitince kutuyu `[x]` yap ve commit'le.
+ve `P4_Proje_Plani_v5.pdf`. Bir madde bitince kutuyu `[x]` yap ve commit'le.
 Dondurma tarihleri sabit: çeviri **11 Ara 23:00**, kod **13 Ara 22:00**.
 
 ## 🔴 Bu akşam (10 Aralık)
 
 - [ ] Sheet satırı 15 (GYBZM): Kazakh → Turkish, KazParC legal
 - [ ] Herkes: Gemini günlük limiti, ad soyad, öğrenci no, GitHub kullanıcı adı → gruba
+- [ ] Zeynep: ücretsiz Groq anahtarı
 - [ ] Mert: PR #2'yi birleştir · Batuhan: PR #1 düzeltmeleri gelince birleştir
 - [ ] Mert: PR #1 düzeltmeleri (gzip okuma/yazma, test = 722 resmî satır, kural 4 ve 5)
 
@@ -16,14 +17,15 @@ Dondurma tarihleri sabit: çeviri **11 Ara 23:00**, kod **13 Ara 22:00**.
 - [ ] **Mert: test dondurma 12:00** (`test.jsonl.gz` + SHA256 README'de, `data/sets/calib_ids.txt`, `judge_ids.txt`)
 - [ ] Görkem: `nllb600m_direct` + `nllb600m_pivot_en` (dev + test, İngilizce ara metin kayıtlı)
 - [ ] Görkem: `nllb600m_ft` seed 13 → 42 → 2026
-- [ ] Zeynep: hakem script'i + prompt (dev'den 30 madde) + toplu istek + çok anahtar
-- [ ] Batuhan: `kappa.py`, `calibration.py`, etiketleme sayfası
+- [ ] Zeynep: hakem script'i (gemini/groq/ollama) + prompt (dev'den 30 madde) + J2/J3 model seçimi
+- [ ] Batuhan: Ollama kurulumu + J3 modeli, `kappa.py`, `calibration.py`, etiketleme sayfası
 - [ ] Yağız: PPTX taslağı (sayılar [X])
 - [ ] **Çeviri dondurma 23:00:** bütün tahmin dosyaları repoda
 
 ## 12 Aralık Cumartesi
 
-- [ ] Zeynep: hakem 3 tur, direct ve pivot_en (Gemini)
+- [ ] Zeynep: J1 (Gemini) ve J2 (Groq), 3 tur, direct ve pivot_en
+- [ ] Batuhan: J3 (Ollama), 3 tur, aynı maddeler · council çoğunluk kararı ve hakemler arası kappa
 - [ ] Zeynep: kota kalırsa karşılaştırma 2 (ft ve iyi olan baseline)
 - [ ] Batuhan, Mert, Zeynep, Görkem: kalibrasyon etiketleri (25'er + 20 ortak)
 - [ ] Batuhan: `--final` koşuları, `compare`, kappa, `aggregate`, `stats`, `benchmark.csv`

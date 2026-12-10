@@ -1,10 +1,11 @@
 # HANDOFFS: kim kimden ne bekliyor
 
 Takım içi koordinasyon notu. **Teslimden önce (13 Aralık 22:00) silinecek** (`TODO.md` son madde).
-Güncelleyen: Batuhan · 10 Aralık 2026 · **Plan Sürüm 4** (`P4_Proje_Plani_v4.pdf`, gruba gönderildi).
+Güncelleyen: Batuhan · 10 Aralık 2026 · **Plan Sürüm 5** (`P4_Proje_Plani_v5.pdf`, önceki bütün PDF'lerin yerine geçer).
 
 Hoca P4 baseline'larını açıkladı: aynı NLLB-600M ile **doğrudan (kk→tr) ve İngilizce pivot
-(kk→en→tr)**, BLEU taban, **3 turlu LLM hakem** ve **Cohen's kappa ile kalibrasyon**. Sıfırdan
+(kk→en→tr)**, BLEU taban, **3 turlu LLM hakem** ve **Cohen's kappa ile kalibrasyon**. Bonus:
+**council of judges** (Gemini + Groq + Ollama, üç ayrı şirket, hepsi ücretsiz) ve NLLB fine-tune. Sıfırdan
 modeller (IBM1, GRU, Transformer), M2M100, mBART ve Tilmash plandan çıktı. Ayrıntılar PDF'te.
 
 Herkes kendi bölümünü okusun, bu dosyayı + `TODO.md` + PDF'i kendi agent'ına versin. Biten işi
@@ -19,7 +20,7 @@ Herkes kendi bölümünü okusun, bu dosyayı + `TODO.md` + PDF'i kendi agent'ı
 | `data/sets/{calib,judge}_ids.txt` | calib 100, judge 300 (calib dahil), seed 13 | Mert |
 | `results/predictions/<sistem>__seed<n>__<bölme>.txt` | Satır başına bir çeviri, bölme dosyasıyla aynı sıra. Deterministik sistemlerde seed 0. Pivotta ara metin `….en.txt`. | Görkem |
 | `….meta.json` | role, architecture, model_id, revision, hardware, n_params, decoding, date, train_minutes, infer_minutes | Görkem |
-| `results/judge/<karşılaştırma>/` | mapping.json, round1–3.jsonl, conflicts.tsv, judge_meta.json | Zeynep |
+| `results/judge/<hakem>/<karşılaştırma>/` | round1–3.jsonl, conflicts.tsv, judge_meta.json (ortak `mapping.json` karşılaştırma klasöründe) | Zeynep, Batuhan (J3) |
 | `data/calibration/labels.tsv` | id, labeler, choice (A/B/tie/review), note | 4 kişi |
 
 **Sistem adları:** `nllb600m_direct`, `nllb600m_pivot_en`, `nllb600m_ft` (seed 13/42/2026),
@@ -60,14 +61,17 @@ PR #1 incelendi: kod ham veriyle uçtan uca çalışıyor, tekrar üretilebilir,
 5. Vakit kalırsa pivot_ru ve ters yön. requirements'a sabit sürümler, README 3 ve 5, hata analizi,
    25 kalibrasyon etiketi.
 
-## Zeynep: LLM hakem (ücretsiz)
+## Zeynep: LLM hakemler (ücretsiz council)
 
 1. **Bu akşam:** AI Studio'da Gemini günlük limitine bak, gruba yaz (herkes kendi limitini yazsın).
-2. `src/judge/run_judge.py`: 3 tur (1: kaynak + A + B, adlar gizli; 2: A↔B yer değiştirir, yeni
+   Ücretsiz bir **Groq** anahtarı al.
+2. `src/judge/run_judge.py --judge gemini|groq|ollama`: 3 tur (1: kaynak + A + B, adlar gizli; 2: A↔B yer değiştirir, yeni
    çağrı; 3: referans gösterilir). Seed'li A/B ataması, `mapping.json` analiz bitene kadar okunmaz.
    **Toplu istek: 10 madde / istek** (300 madde × 3 tur = 90 istek). `temperature=0`, katı JSON,
    kaldığı yerden devam, birden çok anahtar (`GEMINI_API_KEYS`).
-3. Tek hakem Gemini (ücretsiz). Council bonusu yapılmıyor.
+3. Hakemler: J1 Gemini (ana), J2 Groq'ta başka şirketin açık modeli, J3 Ollama ile yerel model
+   (Batuhan'ın bilgisayarı, `http://localhost:11434/v1`). Groq ve Ollama OpenAI uyumlu. J2 ve J3
+   modelini dev'in 30 maddesiyle Batuhan'la birlikte seç. Council: çoğunluk kararı + hakemler arası kappa.
 4. `prompts/judge_v1.txt`: dev'den 30 maddeyle geliştir, dondur. Test'te asla ayarlanmaz.
 5. `src/judge/summarize.py`: tutarlı karar, pozisyon yanlılığı oranı, review payı, çelişkiler.
    Testler, README "LLM judge", 25 kalibrasyon etiketi.
@@ -81,6 +85,6 @@ klasöründen kopyalanır. 5 prova, hedef 2:00'nin altı. `contributions/` dosya
 
 Hazır: ham veri, `stats.py`, BLEU, chrF++, bootstrap, paired test, tanı kontrolü, evaluate, compare,
 aggregate (PR #2, 36 test).
-Sırada: `src/eval/kappa.py` ve `calibration.py`, etiketleme sayfası (calib 100:
+Sırada: Ollama kurulumu ve J3 koşusu, `src/eval/kappa.py` ve `calibration.py`, etiketleme sayfası (calib 100:
 herkese 25 + 20 ortak), 12 Aralık final koşuları, README, teslim.
 **Herkesten lazım:** ad soyad, öğrenci no, GitHub kullanıcı adı, Gemini günlük limiti.
