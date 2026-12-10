@@ -1,94 +1,87 @@
 # HANDOFFS: kim kimden ne bekliyor
 
 Takım içi koordinasyon notu. **Teslimden önce (13 Aralık 22:00) silinecek** (`TODO.md` son madde).
-Güncelleyen: Batuhan · 10 Aralık 2026. Plan: `P4_Proje_Plani_ve_Gorev_Dagilimi.pdf`.
+Güncelleyen: Batuhan · 10 Aralık 2026 · **Plan Sürüm 4** (`P4_Proje_Plani_v4.pdf`, gruba gönderildi).
 
-Herkes kendi bölümünü okusun, kendi agent'ına bu dosyayı + `TODO.md`'yi versin. Bir şey bitince
-`TODO.md`'de kutusunu işaretleyip commit'lesin. Ayrı mesaj atmaya gerek yok. Sorun varsa gruba yazın.
+Hoca P4 baseline'larını açıkladı: aynı NLLB-600M ile **doğrudan (kk→tr) ve İngilizce pivot
+(kk→en→tr)**, BLEU taban, **3 turlu LLM hakem** ve **Cohen's kappa ile kalibrasyon**. Sıfırdan
+modeller (IBM1, GRU, Transformer), M2M100, mBART ve Tilmash plandan çıktı. Ayrıntılar PDF'te.
 
-## Ortak sözleşme (bunu kimse tek başına değiştirmesin)
+Herkes kendi bölümünü okusun, bu dosyayı + `TODO.md` + PDF'i kendi agent'ına versin. Biten işi
+`TODO.md`'de `[x]` yapıp commit'lesin.
 
-| Ne | Nerede / nasıl | Kim üretir |
+## Ortak sözleşme (kimse tek başına değiştirmesin)
+
+| Dosya | İçerik | Üreten |
 |---|---|---|
-| Ham veri | `data/raw/kazparc_legal.jsonl.gz`. Satır alanları: `id, kk, ru, en, tr, domain, official_split` (`train`/`valid`/`test`/`null`). 77.183 hukuk satırı. | Batuhan ✅ |
-| Temiz bölmeler | `data/clean/{train,dev,test}.jsonl` **veya `.jsonl.gz`** (ikisi de okunuyor). Satır alanları: `id, kk, tr, en, ru, domain, group, leaked_in_official_split, official_split`. **Satır sırası sabit.** | Mert |
-| Tahmin dosyası | `results/predictions/<sistem>__seed<seed>__<bölme>.txt`. Satır başına bir çeviri, sıra ilgili bölme dosyasıyla aynı. Satır sayısı tutmazsa değerlendirme hata verir. Deterministik sistemler (IBM1, hazır modeller) için seed `0`. | Zeynep, Görkem |
-| Tahmin meta dosyası | Aynı ad + `.meta.json`: `{"role": "baseline" \| "contribution" \| "experiment", "architecture": "...", "model_id": "...", "revision": "...", "hardware": "...", "n_params": 0, "train_minutes": 0, "infer_minutes": 0}` | Zeynep, Görkem |
-| Puanlama | `python -m src.eval.evaluate --system <s> --seed <n> --split dev`. Test yalnızca `--split test --final` ile ve **12 Aralık'ta bir kez**. | herkes kullanır |
-| Seed'ler | 13, 42, 2026 (kendi eğittiğimiz sinir ağları) | — |
-| Sistem adları | `ibm1`, `gru_attn`, `transformer_small`, `nllb600m`, `m2m100_418m`, `mbart50`, `tilmash`, `pivot_en`, `pivot_ru`, `pivot_en_oracle`, `nllb600m_ft_clean`, `nllb600m_ft_raw` | — |
+| `data/raw/kazparc_legal.jsonl.gz` | id, kk, ru, en, tr, domain, official_split (77.183 satır) | Batuhan ✅ |
+| `data/clean/{train,dev,test}.jsonl.gz` | id, kk, tr, en, ru, domain, group, leaked_in_official_split, official_split. Satır sırası sabit, gzip zorunlu. **test = 722 resmî hukuk test satırı.** | Mert |
+| `data/sets/{calib,judge}_ids.txt` | calib 100, judge 300 (calib dahil), seed 13 | Mert |
+| `results/predictions/<sistem>__seed<n>__<bölme>.txt` | Satır başına bir çeviri, bölme dosyasıyla aynı sıra. Deterministik sistemlerde seed 0. Pivotta ara metin `….en.txt`. | Görkem |
+| `….meta.json` | role, architecture, model_id, revision, hardware, n_params, decoding, date, train_minutes, infer_minutes | Görkem |
+| `results/judge/<karşılaştırma>/` | mapping.json, round1–3.jsonl, conflicts.tsv, judge_meta.json | Zeynep |
+| `data/calibration/labels.tsv` | id, labeler, choice (A/B/tie/review), note | 4 kişi |
 
-Testleri çalıştırma: `pytest`. Windows'ta global bir pytest eklentisi hata verirse
-`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest`.
+**Sistem adları:** `nllb600m_direct`, `nllb600m_pivot_en`, `nllb600m_ft` (seed 13/42/2026),
+isteğe bağlı `nllb600m_pivot_ru` ve `*_rev`.
+**Sabit çözümleme:** `num_beams=4`, `max_length=256`, `src_lang` tokenizer'da, `forced_bos_token_id`
+hedef kod. Kodlar: `kaz_Cyrl`, `tur_Latn`, `eng_Latn`.
+**Puanlama:** `python -m src.eval.evaluate --system <s> --seed <n> --split dev`. Test skoru
+yalnızca 12 Aralık'ta `--final` ile, bir kez.
+**Testler:** `pytest` (Windows'ta gerekirse `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest`).
+**API anahtarları asla repoya girmez**, ortam değişkeninden okunur.
 
 ---
 
-## Mert: temizleme, bölme, tanı seti
+## Mert: veri, test dondurma, madde setleri
 
-**Senin için hazır:** ham veri `batuhan/eval` dalında (`data/raw/kazparc_legal.jsonl.gz`, checksum'lı).
-PR'ı birleşince `main`'de olacak. Beklemeden almak için: `git fetch && git checkout origin/batuhan/eval -- data/raw`.
+PR #1 incelendi: kod ham veriyle uçtan uca çalışıyor, tekrar üretilebilir, 31 test geçiyor. Düzeltilecekler:
+1. Ham veriyi `.gz` olarak oku (`configs/clean.yaml` → `raw: data/raw/kazparc_legal.jsonl.gz`,
+   `gzip.open(path, "rt", encoding="utf-8")`). Çıktıları `.jsonl.gz` yaz: `cleaned.jsonl` 104,8 MB
+   tutuyor, GitHub reddeder.
+2. **Test = yalnızca resmî test satırları (722).** Yakın kopyaları train/dev'den çıkar ve logla.
+   Şu an test'in 226 satırı (%24), 31 kalıp cümlenin kopyaları.
+3. Kural 4 (uzunluk oranı) satırı atmasın, işaretlesin. Ya da yalnızca kural 6 da uyuşmazlık bulursa
+   atsın. 6 örneklik kontrolde atılanların 5'i doğru çeviriydi.
+4. Kural 5: "286 297" gibi madde listeleri binlik ayraç sanılmasın. Kural 2: tek kelimelik doğru
+   terimler atılacaksa gerekçesi README'de. `gerek\w*` "gerekçe"yi yakalıyor. Sızıntı sayısı tek
+   olsun (şu an 30 ve 31).
+5. **11 Aralık 12:00 test dondurma:** `test.jsonl.gz` + SHA256 README'de, `data/sets/` id listeleri.
+6. Kural 4 ve 5 için 50'şer örnek elle denetim, tanı seti, README 2.2–2.4, 25 kalibrasyon etiketi.
 
-**Senden beklenen:**
-1. 🔴 **GitHub 100 MB sınırı.** Hukuk train+valid düz JSONL hâliyle 102 MB tutuyor. `cleaned.jsonl` ve
-   `train.jsonl` sınıra dayanır ya da aşar. Çıktıları **`.jsonl.gz`** yaz (gzip, `mtime=0` verirsen byte
-   byte tekrar üretilir) ya da `cleaned.jsonl` ara dosyasını repoya koyma. Değerlendirme ve `stats.py`
-   `.jsonl.gz` okuyor.
-2. `configs/clean.yaml` → `paths.raw: data/raw/kazparc_legal.jsonl.gz`, ve `read_jsonl` gzip okusun:
-   `gzip.open(path, "rt", encoding="utf-8")` (`.gz` uzantısına göre).
-3. Temizliği çalıştır, `data/clean/` dosyalarını, `cleaning_log.csv` ve `split_report.json` ile commit'le.
-   **Bu bütün ekibin önündeki engel**, ilk iş bu.
-4. Türkçe kalıplar: `TR_OBLIGATION_PATTERNS` içindeki `\bgerek\w*`, hukukta çok geçen "gerekçe" kelimesini
-   de yakalıyor (`gerek(?!çe)\w*` öneririm). Kalıplar şu an iki yerde: senin `diagnostic_candidates.py`
-   dosyanda ve benim `src/eval/diagnostics.py` dosyamda. İki PR da birleşince benimki seninkini import
-   etsin, tek kaynak kalsın (bunu ben yaparım).
-5. Tanı seti: adayları seç, etiketle, `data/diagnostic/negation_modality.tsv` dosyasını yaz. Formatın
-   benim okuyucumla uyumlu (`numbers` sütunu `;` ile ayrılmış).
-6. Kural 7 (IBM1) için Zeynep'in `score()` fonksiyonu lazım. Gelmezse kuralı kapalı bırakıp README'ye yaz.
-7. README 1 (yenilik), 2.2–2.4 ve `contributions/` dosyan.
+## Görkem: NLLB doğrudan, pivot, fine-tune
 
-## Zeynep: sıfırdan modeller
+1. `src/translate_nllb.py --route direct|pivot_en|pivot_ru --split dev|test`, sabit ayarlarla. Pivotta
+   İngilizce ara metin kaydedilir. Her koşunun `.meta.json`'ı yazılır.
+2. Test donunca (11 Ara 12:00) direct ve pivot_en, dev ve test.
+3. `src/finetune_nllb.py`: temiz train, ayarlar dev'de seçilir, 3 seed. GPU: Batuhan'ın RTX 4070'i,
+   Kaggle ya da Colab. Ağırlıklar repoya girmez.
+4. **11 Aralık 23:00 çeviri dondurma:** bütün tahmin dosyaları repoda.
+5. Vakit kalırsa pivot_ru ve ters yön. requirements'a sabit sürümler, README 3 ve 5, hata analizi,
+   25 kalibrasyon etiketi.
 
-**Senin için hazır:** puanlama komutu (yukarıda). Temiz veri gelene kadar ham veriden resmi bölmeyle
-(`official_split`) kodunu deneyebilirsin. **Final sonuçlar yalnızca `data/clean/` ile.**
+## Zeynep: LLM hakem (ücretsiz)
 
-**Senden beklenen:**
-1. `src/models/ibm1.py`: EM ile IBM Model 1. `score(kk, tr)` fonksiyonunu **en kısa sürede** Mert'e ver
-   (kural 7), `translate(kk)` ise monoton çözücü baseline'ı (sistem adı `ibm1`, seed 0).
-2. SentencePiece tokenizer (yalnızca train ile), `gru_attn` ve `transformer_small`, 3 seed.
-3. Her koşu için `results/predictions/` altına tahmin dosyası + `.meta.json`. Puanlamayı dev ile kendin dene.
-4. `requirements.txt`'e kullandığın paketleri **sabit sürümle** ekle (torch, sentencepiece ...).
-   Model ağırlıklarını repoya koyma.
-5. 30 cümlelik hata analizi (`results/error_analysis.tsv`), README 3 ve 6, `contributions/` dosyan.
-
-## Görkem: hazır modeller, pivot, fine-tune
-
-**Senin için hazır:** puanlama komutu. `data/raw/` dosyasında her satırın `en` ve `ru` karşılığı da var,
-pivot ve oracle koşuları için bunu kullanabilirsin. Temiz veri gelene kadar dev ile dene.
-
-**Senden beklenen:**
-1. `nllb600m`, `m2m100_418m`, `mbart50`, `tilmash`: aynı girdi, model adı ve revizyonu `.meta.json`'a.
-   Tilmash KazParC'ın resmi train'iyle eğitildi: test'te yalnızca `official_split == "test"` satırları
-   adil (README'ye yaz).
-2. `pivot_en`, `pivot_ru`, `pivot_en_oracle` (insan çevirisi `en` → tr).
-3. `nllb600m_ft_clean` (3 seed) + kontrol deneyi `nllb600m_ft_raw`. Ayarları dev'de seç.
-   GPU lazım olursa: Batuhan'da RTX 4070 Laptop (8 GB) var.
-4. `requirements.txt`'e sabit sürümler (transformers, torch ...). Ağırlıklar repoya girmez.
-5. 30 cümlelik hata analizi, README 3, 5 (pivot) ve 6, `contributions/` dosyan.
+1. **Bu akşam:** AI Studio'da Gemini günlük limitine bak, gruba yaz (herkes kendi limitini yazsın).
+2. `src/judge/run_judge.py`: 3 tur (1: kaynak + A + B, adlar gizli; 2: A↔B yer değiştirir, yeni
+   çağrı; 3: referans gösterilir). Seed'li A/B ataması, `mapping.json` analiz bitene kadar okunmaz.
+   **Toplu istek: 10 madde / istek** (300 madde × 3 tur = 90 istek). `temperature=0`, katı JSON,
+   kaldığı yerden devam, birden çok anahtar (`GEMINI_API_KEYS`).
+3. İkinci hakem: aynı prompt, yerel model (Ollama, `http://localhost:11434`, Batuhan'ın bilgisayarında).
+   Council bonusu, hakemler arası kappa.
+4. `prompts/judge_v1.txt`: dev'den 30 maddeyle geliştir, dondur. Test'te asla ayarlanmaz.
+5. `src/judge/summarize.py`: tutarlı karar, pozisyon yanlılığı oranı, review payı, çelişkiler.
+   Testler, README "LLM judge", 25 kalibrasyon etiketi.
 
 ## Yağız: sunum
 
-1. PDF Bölüm 11'deki 5 slaytlık plan ve İngilizce metin taslağı. Sayıların yerine şimdilik [X] koy.
-2. 12 Aralık akşamı `results/benchmark.csv` ve `results/figures/*.svg` gelince sayıları **dosyadan**
-   kopyala. Hesaplama ya da yuvarlama yapma, emin değilsen sor.
-3. 5 prova (kronometreyle, hedef 2:00'nin altı). PDF Bölüm 12'deki soru-cevap bankası.
-4. `contributions/` dosyanı kendi hesabından commit'le.
+PDF Bölüm 13 (5 slayt, metin taslağı) ve 14 (soru-cevap). Sayılar 12 Aralık akşamı `results/`
+klasöründen kopyalanır. 5 prova, hedef 2:00'nin altı. `contributions/` dosyası kendi hesabından.
 
-## Batuhan: veri edinme, değerlendirme, teslim
+## Batuhan: değerlendirme, kalibrasyon, teslim
 
-Yapıldı: ham veri + checksum, `stats.py`, değerlendirme kodu (metrikler, bootstrap, tanı kontrolü,
-`evaluate`/`compare`/`aggregate`), README veri ve protokol bölümleri. Hepsi `batuhan/eval` dalında
-(35 test geçiyor).
-
-Sırada: PR'ın birleşmesi, tanı kalıplarını Mert'inkine bağlamak, 12 Aralık final koşuları ve
-`benchmark.csv` + grafikler, README birleştirme, ekip tablosu, teslim.
-**Herkesten lazım:** ad soyad, öğrenci no, GitHub kullanıcı adı (`contributions/` dosya adları için).
+Hazır: ham veri, `stats.py`, BLEU, chrF++, bootstrap, paired test, tanı kontrolü, evaluate, compare,
+aggregate (PR #2, 36 test).
+Sırada: Ollama kurulumu, `src/eval/kappa.py` ve `calibration.py`, etiketleme sayfası (calib 100:
+herkese 25 + 20 ortak), 12 Aralık final koşuları, README, teslim.
+**Herkesten lazım:** ad soyad, öğrenci no, GitHub kullanıcı adı, Gemini günlük limiti.
