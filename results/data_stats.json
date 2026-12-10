@@ -1,0 +1,89 @@
+{
+ "raw": {
+  "legal": {
+   "rows": 77183,
+   "kk_tokens": 1901727,
+   "kk_mean": 24.64,
+   "kk_median": 20,
+   "tr_tokens": 1879542,
+   "tr_mean": 24.35,
+   "tr_median": 20,
+   "en_tokens": 2644541,
+   "en_mean": 34.26,
+   "en_median": 28,
+   "ru_tokens": 1996488,
+   "ru_mean": 25.87,
+   "ru_median": 21
+  },
+  "legal_per_official_split": {
+   "None": {
+    "rows": 181,
+    "kk_tokens": 1962,
+    "kk_mean": 10.84,
+    "kk_median": 8,
+    "tr_tokens": 1957,
+    "tr_mean": 10.81,
+    "tr_median": 8,
+    "en_tokens": 2764,
+    "en_mean": 15.27,
+    "en_median": 10,
+    "ru_tokens": 2055,
+    "ru_mean": 11.35,
+    "ru_median": 9
+   },
+   "test": {
+    "rows": 750,
+    "kk_tokens": 16501,
+    "kk_mean": 22.0,
+    "kk_median": 16.0,
+    "tr_tokens": 16143,
+    "tr_mean": 21.52,
+    "tr_median": 16.0,
+    "en_tokens": 21897,
+    "en_mean": 29.2,
+    "en_median": 22.0,
+    "ru_tokens": 17598,
+    "ru_mean": 23.46,
+    "ru_median": 17.0
+   },
+   "train": {
+    "rows": 61001,
+    "kk_tokens": 1507182,
+    "kk_mean": 24.71,
+    "kk_median": 20,
+    "tr_tokens": 1489902,
+    "tr_mean": 24.42,
+    "tr_median": 20,
+    "en_tokens": 2095890,
+    "en_mean": 34.36,
+    "en_median": 29,
+    "ru_tokens": 1581820,
+    "ru_mean": 25.93,
+    "ru_median": 21
+   },
+   "valid": {
+    "rows": 15251,
+    "kk_tokens": 376082,
+    "kk_mean": 24.66,
+    "kk_median": 20,
+    "tr_tokens": 371540,
+    "tr_mean": 24.36,
+    "tr_median": 20,
+    "en_tokens": 523990,
+    "en_mean": 34.36,
+    "en_median": 28,
+    "ru_tokens": 395015,
+    "ru_mean": 25.9,
+    "ru_median": 21
+   }
+  },
+  "corpus_rows_per_domain": {
+   "edu_and_sci": 46252,
+   "fiction": 32932,
+   "general": 94988,
+   "legal_docs": 77183,
+   "mass_media": 120547
+  }
+ },
+ "clean": null
+}
