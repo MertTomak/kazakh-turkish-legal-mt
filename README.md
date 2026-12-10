@@ -149,6 +149,102 @@ hardware and training time. Baselines and our own trained models are kept in sep
 Each run writes `results/runs/<system>__seed<seed>__<split>.json`; `src/eval/aggregate.py` checks
 all of them and builds `results/benchmark.csv` and the figures. No table is edited by hand.
 
+## 4b. LLM judges (council of three)
+
+BLEU and chrF++ compare strings. They do not tell us whether a translation kept the legal meaning,
+so we also ask LLM judges which of two translations is better, and then check the judges against
+humans (section 4, calibration). The compared systems are `nllb600m_direct` and `nllb600m_pivot_en`
+(required); `nllb600m_ft` against the better baseline is run if quota and time allow.
+
+### Judges
+
+| Judge | Provider | Model | Vendor | Runs on |
+|---|---|---|---|---|
+| J1 (main) | Gemini API, free key | `TODO(Zeynep)` | Google | Zeynep |
+| J2 | Groq, free key (OpenAI-compatible API) | `TODO(Zeynep)` | `TODO` | Zeynep |
+| J3 | Ollama, local (OpenAI-compatible API) | `TODO(Batuhan)` | `TODO` | Batuhan's GPU |
+
+Three vendors, so the judges do not share one training history. J2 and J3 were chosen on the 30
+`dev` items by how well they handle Kazakh source text (`TODO`: which models were tried and why).
+Exact model names, dates and the prompt hash are in each `judge_meta.json`. If two judges agree on
+almost every item, the second adds nothing; the inter-judge kappa below shows whether that happens.
+
+### Protocol
+
+One script runs all three providers with the same prompt, items, A/B assignment and rounds. Only
+the model changes: `python -m src.judge.run_judge --judge gemini|groq|ollama ...`.
+
+| Round | The judge sees | Purpose |
+|---|---|---|
+| 1 | Kazakh source, A, B (system names hidden) | first decision: A / B / tie / review |
+| 2 | same items, A and B swapped, in a new request | position bias: does the same text win? |
+| 3 | source, A, B and the human reference | does the reference change the decision? |
+
+- **A/B assignment:** seeded (13), made with `src.eval.calibration.make_mapping` and stored in
+  `results/judge/<a>__vs__<b>/mapping.json`. The human labelling sheets use the same mapping. No
+  analysis code reads it until all judges and rounds are finished.
+- **Items:** the 300 ids in `data/sets/judge_ids.txt` (they contain the 100 calibration ids).
+- **Requests:** 10 items per request, in a new random order each time; every request is a separate
+  call with no chat history, so round 2 really is a new session. `temperature=0`. 300 items x 3
+  rounds = 90 requests per judge and comparison.
+- **Strict JSON:** the answer must be a list with the exact ids. A wrong answer is asked again
+  (at most 3 retries); after that the items are stored as `review` with `parse_failed = true` and the
+  retries are counted in `judge_meta.json`. Runs resume where they stopped (free-tier quota).
+- **Prompt:** `prompts/judge_v1.txt`. It names the text as legal, makes the judge check facts first
+  (parties, negation, obligation, numbers, dates, durations, conditions) and fluency second, and
+  forbids choosing by position or length. It was developed on `dev` only and never tuned on test.
+  Any change makes it `judge_v2` and all rounds are rerun. In round 3 one sentence is added: the
+  reference is a human translation and can also contain errors.
+- **Keys** are read from the environment only (`GEMINI_API_KEYS`, `GROQ_API_KEY`); several Gemini
+  keys are used in turn when one hits its limit.
+
+### Definitions
+
+| Term | Definition |
+|---|---|
+| decision | round 1 and round 2 pick the same system (or both say tie); otherwise `review` |
+| position flip rate | items where the winning text changed after the swap / items judged in both rounds |
+| review share | items whose decision is `review` (flips included) / items judged |
+| conflict | round 3 picks another system or tie than the decision of rounds 1-2 (items already `review` are not counted); written to `conflicts.tsv` for bilingual reading |
+| council decision | majority of the three judges' decisions, `review` when there is no majority |
+
+### Outputs and reproduction
+
+```bash
+python -m src.judge.run_judge --judge gemini --a nllb600m_direct --b nllb600m_pivot_en \
+    --split test --ids data/sets/judge_ids.txt --round 1    # then --round 2, --round 3
+python -m src.judge.summarize                                 # after all judges and rounds
+python -m src.eval.calibration report --a nllb600m_direct --b nllb600m_pivot_en
+```
+
+- `results/judge/<a>__vs__<b>/<judge>/round{1,2,3}.jsonl`, `conflicts.tsv`, `judge_meta.json`
+- `results/judge_summary.json` and `results/records/judge_summary.csv`: wins per system, ties,
+  review share, position flip rate, conflicts, council result, inter-judge kappa and kappa against
+  the human labels (with and without the `tie`/`review` labels).
+
+### Results
+
+`TODO(Zeynep, Batuhan, 12 Dec)`: copy the numbers from `results/judge_summary.json` only.
+
+| Judge | Wins direct | Wins pivot | Tie | Review share | Position flip rate | Conflicts | kappa vs humans |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| J1 | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` |
+| J2 | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` |
+| J3 | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` |
+| Council | `[X]` | `[X]` | `[X]` | `[X]` | n/a | n/a | `[X]` |
+
+Inter-judge kappa (J1-J2, J1-J3, J2-J3): `[X]`. Did the reference change decisions (round 3)? `[X]`.
+Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Batuhan)`.
+
+### Limits of the judges
+
+- Nobody on the team reads Kazakh, and the judges may read it less well than Turkish. A low kappa
+  against humans is a finding, not a bug, and is reported as it is.
+- Free-tier quota limited the number of items (300 of the test split, not all of it).
+- Human labels come from the English and Russian professional translations of the same source, so
+  the calibration is only as good as those witnesses.
+- Position bias is measured per judge with one swap; it is not removed, only reported.
+
 ## 5. Results
 
 `TODO(Batuhan, 12 Dec)`: `results/benchmark.csv`, `results/figures/chrf_by_system.svg`,
