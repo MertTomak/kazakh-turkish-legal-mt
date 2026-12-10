@@ -11,7 +11,7 @@ Exact duplicates: of rows with identical (kk, tr), one is kept (an official test
 if there is one, otherwise the first) and the others are dropped and logged.
 
 Usage (standalone report of group counts for several thresholds):
-    python -m src.data.dedup --input data/clean/cleaned.jsonl
+    python -m src.data.dedup --input data/clean/cleaned.jsonl.gz
 """
 from __future__ import annotations
 
@@ -155,7 +155,7 @@ def main(argv: list[str] | None = None) -> None:
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="configs/clean.yaml")
-    ap.add_argument("--input", default="data/clean/cleaned.jsonl")
+    ap.add_argument("--input", default="data/clean/cleaned.jsonl.gz")
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
     rows = read_jsonl(args.input)

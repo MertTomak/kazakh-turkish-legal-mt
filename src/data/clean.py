@@ -8,12 +8,13 @@ counted exactly once. Every non-``keep`` decision is written to
 
 Usage:
     python -m src.data.clean --fit-thresholds   # once: fit bands on train+valid, draw histograms
-    python -m src.data.clean                    # raw -> cleaned.jsonl (+ dedup, + split)
+    python -m src.data.clean                    # raw -> cleaned.jsonl.gz (+ dedup, + split)
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import re
 import sys
@@ -30,18 +31,51 @@ LANGS = ("kk", "tr", "en", "ru")
 TRAIN_SPLITS = ("train", "valid")
 SPLIT_ALIASES = {"validation": "valid", "dev": "valid", "val": "valid"}
 FITTED_MARKER = "# --- fitted:"
+# gzip because the full cleaned file is over GitHub's 100 MB limit
+CLEANED_FILE = "cleaned.jsonl.gz"
 
 # --------------------------------------------------------------------------- io
 
 
+def open_text(path: str | Path, mode: str = "r"):
+    """Open a UTF-8 text file; ``.gz`` files are (de)compressed transparently."""
+    if str(path).endswith(".gz"):
+        # mtime=0 keeps the compressed bytes (and so their SHA256) the same on every run
+        if "w" in mode:
+            raw = open(path, "wb")
+            gz = gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0)
+            return _ClosingTextWrapper(gz, raw)
+        return gzip.open(path, mode + "t", encoding="utf-8")
+    return open(path, mode, encoding="utf-8", newline="\n" if "w" in mode else None)
+
+
+class _ClosingTextWrapper:
+    """Text writer over a GzipFile that also closes the underlying file."""
+
+    def __init__(self, gz, raw):
+        import io  # noqa: PLC0415
+        self._gz, self._raw = gz, raw
+        self._text = io.TextIOWrapper(gz, encoding="utf-8", newline="\n")
+
+    def write(self, s: str) -> int:
+        return self._text.write(s)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self._text.close()
+        self._raw.close()
+
+
 def read_jsonl(path: str | Path) -> list[dict]:
-    with open(path, encoding="utf-8") as f:
+    with open_text(path) as f:
         return [json.loads(line) for line in f if line.strip()]
 
 
 def write_jsonl(rows: Iterable[dict], path: str | Path) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    with open_text(path, "w") as f:
         for row in rows:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
@@ -86,8 +120,17 @@ def lower(text: str, lang: str) -> str:
     return text.lower()
 
 
+# Latin acronyms and Roman numerals ("VII бөлім", "ЮНИСЕФ, UNFPA") are normal in Kazakh text
+_LATIN_ACRONYM = re.compile(r"\b[A-Z][A-Z0-9]{0,7}\b")
+
+
 def script_ratio(text: str, script: str) -> float:
-    """Share of alphabetic characters whose Unicode name starts with ``script``."""
+    """Share of alphabetic characters whose Unicode name starts with ``script``.
+
+    Upper-case Latin acronyms and Roman numerals are ignored for Cyrillic.
+    """
+    if script == "CYRILLIC":
+        text = _LATIN_ACRONYM.sub(" ", text)
     letters = [c for c in text if c.isalpha()]
     if not letters:
         return 0.0
@@ -167,12 +210,40 @@ def number_words(text: str, lang: str) -> set[str]:
     return found
 
 
+def _strip0(d: str) -> str:
+    return d.lstrip("0") or "0"
+
+
+def number_items(text: str) -> list[tuple[str, tuple[str, ...]]]:
+    """Each number as (merged value, its digit runs).
+
+    "1 000" gives ("1000", ("1", "0")). A list such as "286,297" also looks like a
+    thousand group, so the other side may match either the merged value or every run.
+    """
+    items, end = [], 0
+    for m in _GROUPED_NUMBER.finditer(text):
+        items += [(_strip0(d), (_strip0(d),)) for d in _DIGITS.findall(text[end:m.start()])]
+        runs = tuple(_strip0(d) for d in _DIGITS.findall(m.group()))
+        items.append((_strip0(re.sub(r"\D", "", m.group())), runs))
+        end = m.end()
+    items += [(_strip0(d), (_strip0(d),)) for d in _DIGITS.findall(text[end:])]
+    return items
+
+
+def _available(text: str, lang: str) -> set[str]:
+    merged = {v for v, _ in number_items(text)}
+    runs = {r for _, rs in number_items(text) for r in rs}
+    return merged | runs | number_words(text, lang)
+
+
+def _missing(a: str, b: str, b_lang: str) -> list[str]:
+    have = _available(b, b_lang)
+    return sorted({v for v, runs in number_items(a) if v not in have and not set(runs) <= have})
+
+
 def number_mismatch(src: str, src_lang: str, tgt: str, tgt_lang: str) -> tuple[list[str], list[str]]:
-    """Digits of one side that the other side has neither as digits nor as words."""
-    src_nums, tgt_nums = numbers(src), numbers(tgt)
-    missing_in_tgt = src_nums - tgt_nums - number_words(tgt, tgt_lang)
-    missing_in_src = tgt_nums - src_nums - number_words(src, src_lang)
-    return sorted(missing_in_tgt), sorted(missing_in_src)
+    """Numbers of one side that the other side has neither as digits nor as words."""
+    return _missing(src, tgt, tgt_lang), _missing(tgt, src, src_lang)
 
 
 def char_ratio(a: str, b: str) -> float:
@@ -485,7 +556,7 @@ def main(argv: list[str] | None = None) -> None:
     kept, log = clean_rows(raw, cfg, scorer, review_path=clean_dir / "ibm1_review.tsv")
     kept, dedup_log, dedup_report = dedup.apply(kept, cfg)
     log += dedup_log
-    write_jsonl(kept, clean_dir / "cleaned.jsonl")
+    write_jsonl(kept, clean_dir / CLEANED_FILE)
     write_log(log, clean_dir / "cleaning_log.csv")
     summary = summarise(len(raw), len(kept), log, {
         "ibm1_threshold": cfg.get("_ibm1_threshold"),

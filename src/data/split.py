@@ -18,7 +18,7 @@ import random
 from collections import Counter
 from pathlib import Path
 
-from src.data.clean import load_config, read_jsonl, write_jsonl
+from src.data.clean import CLEANED_FILE, load_config, read_jsonl, write_jsonl
 from src.data.dedup import jaccard, normalise_for_dedup, shingles
 
 # Section 7.1 contract (official_split is kept as an extra field so that Tilmash can be
@@ -149,7 +149,7 @@ def main(argv: list[str] | None = None) -> None:
     cfg = load_config(args.config)
     clean_dir = Path(cfg["paths"]["clean_dir"])
 
-    rows = read_jsonl(clean_dir / "cleaned.jsonl")
+    rows = read_jsonl(clean_dir / CLEANED_FILE)
     splits, report = make_split(rows, cfg)
     for name in SPLITS:
         write_jsonl(splits[name], clean_dir / f"{name}.jsonl")

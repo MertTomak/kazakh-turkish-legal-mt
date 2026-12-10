@@ -141,3 +141,33 @@ def test_dedup_groups_near_copies_and_drops_exact_duplicates(cfg):
     assert ids["3"]["leaked_in_official_split"] is True
     assert ids["4"]["leaked_in_official_split"] is False
     assert report["exact_duplicates_dropped"] == 1
+
+
+def test_jsonl_gz_round_trip_is_byte_identical(tmp_path):
+    rows = [dict(GOOD, official_split=None), dict(GOOD, id="2", official_split="valid")]
+    a, b = tmp_path / "a.jsonl.gz", tmp_path / "b.jsonl.gz"
+    clean.write_jsonl(rows, a)
+    clean.write_jsonl(rows, b)
+    assert clean.read_jsonl(a) == rows
+    assert a.read_bytes() == b.read_bytes()          # same SHA256 on every run
+
+
+def test_null_official_split_is_kept_but_not_used_for_fitting(cfg):
+    r = clean.prepare_row(dict(GOOD, official_split=None))
+    assert r["official_split"] == ""
+    assert r["official_split"] not in clean.TRAIN_SPLITS
+
+
+@pytest.mark.parametrize("kk, tr", [
+    ("VII бөлім", "Bölüm VII"),                                   # Roman numeral
+    ("MICS 6 (ЮНИСЕФ, UNFPA) зерттеуі", "MICS 6 (UNICEF, UNFPA) araştırması"),  # acronyms
+])
+def test_rule_3_ignores_latin_acronyms_and_roman_numerals(kk, tr, cfg):
+    assert clean.rule_3(row(kk=kk, tr=tr), cfg)[0] == KEEP
+
+
+def test_rule_5_accepts_comma_separated_article_lists(cfg):
+    kk = "Кодекстің 286-297-баптарында көзделген шарттар."
+    tr = "Kanunun 286,297 maddelerinde öngörülen şartlar."
+    assert clean.rule_5(row(kk=kk, tr=tr), cfg)[0] == KEEP
+    assert clean.rule_5(row(kk=kk, tr=tr.replace("297", "298")), cfg)[0] == DROP

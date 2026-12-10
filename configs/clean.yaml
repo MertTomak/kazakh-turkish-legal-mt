@@ -4,7 +4,7 @@
 # which writes them back into this file and draws the histograms in results/figures/.
 
 paths:
-  raw: data/raw/kazparc_legal.jsonl
+  raw: data/raw/kazparc_legal.jsonl.gz   # gzip: the plain file is 103 MB, over GitHub's 100 MB limit
   clean_dir: data/clean
   figures_dir: results/figures
 
