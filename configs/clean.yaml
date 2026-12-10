@@ -8,18 +8,22 @@ paths:
   clean_dir: data/clean
   figures_dir: results/figures
 
-# Rule 2: empty / too short / source copied into target
+# Rule 2: empty / too short / source copied into target.
+# One-word rows are glossary entries ("donor" -> "bağışçı"), not sentences: they test
+# nothing about sentence translation and give degenerate sentence-level BLEU/chrF.
 min_tokens: 2
 
 # Rule 3: script check (share of alphabetic characters in the expected script)
 min_cyrillic_ratio_kk: 0.8
 min_latin_ratio_tr: 0.8
 
-# Rule 4: character length ratio len(tr)/len(kk) must lie inside the
+# Rule 4: character length ratio len(tr)/len(kk) outside the
 # [low_percentile, high_percentile] band of train+valid (band stored under `fitted`)
+# only FLAGS the row. The row is dropped (by rule 6) only if a witness also disagrees.
 length_ratio:
   low_percentile: 0.5
   high_percentile: 99.5
+  drop_if_witness_disagrees: true
 
 # Rule 6: four-language consistency. tr is compared with en and ru ("witnesses"):
 # length ratio inside the fitted band and the same numbers.
@@ -27,30 +31,48 @@ witness:
   # both witnesses disagree with tr -> drop, only one disagrees -> flag
   drop_if_both_disagree: true
 
-# Rule 7: IBM Model 1 alignment score (Zeynep's src/models/ibm1.py)
-ibm1:
-  enabled: true
-  model_path: null          # path to a trained IBM1 model, see src/data/clean.py
-  flag_quantile: 0.02       # lowest 2% (computed on train+valid) are flagged
-  action: flag              # switch to "drop" only after the 50-example manual review
-  review_size: 50
+# Rule 7 (IBM Model 1 alignment score) was removed in plan v5 together with the
+# IBM1 model. The other rule numbers stay as they were.
 
 # Rule 8: near-duplicate groups (character 5-gram MinHash on normalised kk)
 dedup:
   shingle_size: 5
   num_perm: 128
   jaccard_threshold: 0.8
+  # LSH only proposes candidate pairs; the exact Jaccard check decides. With the LSH
+  # threshold equal to 0.8, about half of the pairs at Jaccard 0.80-0.85 are never
+  # proposed (Görkem's PR #1 review), so the LSH threshold is set lower.
+  lsh_threshold: 0.6
   report_thresholds: [0.7, 0.8, 0.9]
   mask_digits: false
   seed: 13
   # which official splits count as "seen during training" for the leak measurement
   leak_reference_splits: [train, valid]
 
-# Split (section 4.3)
+# Split (plan v5, section 5): test = official test rows after cleaning, nothing else.
+# Official train/valid rows in the same near-duplicate group as a test row are dropped
+# (rule 8_test_near_copy). The remaining groups are split 90/10 into train and dev.
 split:
   seed: 13
   dev_fraction: 0.10
-  min_test_rows: 0          # if > 0 and the test set is smaller, extra groups are added
+
+# Fixed item sets inside test (plan v5, section 5), frozen with test.
+# judge contains calib: the first calib_size ids of one seeded shuffle are calib,
+# the first judge_size are judge.
+sets:
+  seed: 13
+  calib_size: 100
+  judge_size: 300
+  out_dir: data/sets
 
 # --- fitted: written by `python -m src.data.clean --fit-thresholds`; do not edit by hand ---
-fitted: null
+fitted:
+  fitted_on:
+    rows: 75970
+    splits: [train, valid]
+    after_rules: 1-3
+    percentiles: [0.5, 99.5]
+  length_ratio_tr_kk: [0.5532, 1.5361]
+  length_ratio_tr_en: [0.6043, 1.3761]
+  length_ratio_tr_ru: [0.5395, 1.5]
+  script_rows_below_threshold: {kk_cyrillic: 10, tr_latin: 0}

@@ -25,8 +25,10 @@ def synthetic_rows(n=300, seed=0):
 
 
 @pytest.fixture
-def cfg():
-    return clean.load_config("configs/clean.yaml")
+def cfg(tmp_path):
+    c = clean.load_config("configs/clean.yaml")
+    c["sets"].update(calib_size=5, judge_size=15, out_dir=str(tmp_path / "sets"))
+    return c
 
 
 @pytest.fixture
@@ -52,13 +54,28 @@ def test_train_and_test_ids_disjoint_and_nothing_lost(grouped, cfg):
     assert sorted(sum(ids.values(), [])) == sorted(r["id"] for r in grouped)
 
 
-def test_official_test_rows_and_their_near_copies_go_to_test(grouped, cfg):
-    splits, report = split.make_split(grouped, cfg)
-    test_ids = {r["id"] for r in splits["test"]}
-    assert all(r["id"] in test_ids for r in grouped if r["official_split"] == "test")
-    # the near copies we planted were official train rows; they must now be in test
-    assert report["splits"]["test"]["official_split_counts"].get("train", 0) > 0
-    assert report["official_split_leakage"]["leaked"] > 0
+def test_test_is_exactly_the_official_test_rows(cfg):
+    rows = [clean.prepare_row(r) for r in synthetic_rows()]
+    kept, log, _ = dedup.apply(rows, cfg)
+    splits, report = split.make_split(kept, cfg)
+    official_test = {r["id"] for r in rows if r["official_split"] == "test"}
+    assert {r["id"] for r in splits["test"]} == official_test
+    assert report["checks"]["test_rows_not_official_test"] == 0
+    # the near copies we planted were official train rows: dropped and logged, not moved to test
+    near = [e for e in log if e["rule"] == "8_test_near_copy"]
+    assert len(near) == 30    # every test row (i % 10 == 0) also got a near copy (i % 5 == 0)
+    assert report["official_split_leakage"]["leaked"] == 30
+
+
+def test_split_refuses_groups_that_mix_test_and_train(cfg):
+    rows = [clean.prepare_row(r) for r in synthetic_rows()]
+    sets = [dedup.shingles(dedup.normalise_for_dedup(r["kk"]), 5) for r in rows]
+    hashes = dedup.minhashes(sets, 128, 13)
+    groups = dedup.build_groups(sets, hashes, 0.8, 128, 0.6)
+    for r, g in zip(rows, groups):
+        r["group"], r["leaked_in_official_split"] = g, False
+    with pytest.raises(ValueError):
+        split.make_split(rows, cfg)
 
 
 def test_same_seed_same_split(grouped, cfg):
@@ -74,16 +91,7 @@ def test_dev_is_about_ten_percent(grouped, cfg):
     assert abs(len(splits["dev"]) / n_rest - cfg["split"]["dev_fraction"]) < 0.03
 
 
-def test_min_test_rows_adds_whole_groups(grouped, cfg):
-    cfg["split"]["min_test_rows"] = 120
-    splits, report = split.make_split(grouped, cfg)
-    assert len(splits["test"]) >= 120
-    assert report["test_extra"]["groups"] > 0
-    groups = {k: {r["group"] for r in v} for k, v in splits.items()}
-    assert not groups["train"] & groups["test"]
-
-
-def test_main_writes_gzipped_train_and_plain_dev_test(grouped, cfg, tmp_path):
+def test_main_writes_gzipped_splits_and_item_sets(grouped, cfg, tmp_path):
     import json
 
     import yaml
@@ -96,9 +104,15 @@ def test_main_writes_gzipped_train_and_plain_dev_test(grouped, cfg, tmp_path):
     split.main(["--config", str(config)])
 
     assert sorted(p.name for p in tmp_path.glob("*.jsonl*")) == \
-        sorted([clean.CLEANED_FILE, "train.jsonl.gz", "dev.jsonl", "test.jsonl"])
-    assert (tmp_path / "train.jsonl.gz").read_bytes()[:2] == b"\x1f\x8b"   # gzip magic
+        sorted([clean.CLEANED_FILE, "train.jsonl.gz", "dev.jsonl.gz", "test.jsonl.gz"])
+    for name in split.SPLIT_FILES.values():
+        assert (tmp_path / name).read_bytes()[:2] == b"\x1f\x8b"   # gzip magic
     n = sum(len(clean.read_jsonl(tmp_path / f)) for f in split.SPLIT_FILES.values())
     assert n == len(grouped)
     report = json.loads((tmp_path / "split_report.json").read_text(encoding="utf-8"))
     assert set(report["sha256"]) == set(split.SPLIT_FILES.values())
+    calib = (tmp_path / "sets" / "calib_ids.txt").read_text().split()
+    judge = (tmp_path / "sets" / "judge_ids.txt").read_text().split()
+    test_ids = [r["id"] for r in clean.read_jsonl(tmp_path / "test.jsonl.gz")]
+    assert len(calib) == 5 and len(judge) == 15 and set(calib) <= set(judge) <= set(test_ids)
+    assert report["sets"]["judge_ids.txt"]["ids"] == 15

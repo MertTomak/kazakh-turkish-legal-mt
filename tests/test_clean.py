@@ -35,7 +35,7 @@ def row(**changes):
 
 
 @pytest.mark.parametrize("rule", [clean.rule_1, clean.rule_2, clean.rule_3, clean.rule_4,
-                                  clean.rule_5, clean.rule_6, clean.rule_7])
+                                  clean.rule_5, clean.rule_6])
 def test_good_row_passes_every_rule(rule, cfg):
     assert rule(row(), cfg)[0] == KEEP
 
@@ -61,9 +61,26 @@ def test_rule_3_drops_wrong_script(cfg):
     assert clean.rule_3(row(kk=GOOD["tr"], tr=GOOD["kk"]), cfg)[0] == DROP  # swapped columns
 
 
-def test_rule_4_drops_bad_length_ratio(cfg):
-    assert clean.rule_4(row(tr=GOOD["tr"] + " " + GOOD["tr"]), cfg)[0] == DROP
-    assert clean.rule_4(row(tr="Bu madde uygulanır."), cfg)[0] == DROP
+def test_rule_4_only_flags_bad_length_ratio(cfg):
+    assert clean.rule_4(row(tr=GOOD["tr"] + " " + GOOD["tr"]), cfg)[0] == FLAG
+    assert clean.rule_4(row(tr="Bu madde uygulanır."), cfg)[0] == FLAG
+
+
+def test_rule_4_flag_is_kept_unless_a_witness_disagrees(cfg):
+    # a correct but short translation: length band says no, en and ru agree with tr
+    short = {"kk": "Дәрілік заттарды өндіру мәселелері туралы.", "tr": "İlaç üretimi.",
+             "en": "Production of medicines.", "ru": "Производство лекарств."}
+    cfg["fitted"]["length_ratio_tr_en"] = [0.3, 1.6]
+    cfg["fitted"]["length_ratio_tr_ru"] = [0.3, 1.6]
+    kept, log = clean.clean_rows([dict(GOOD, id="s", **short)], cfg)
+    assert [r["id"] for r in kept] == ["s"]
+    assert [(e["rule"], e["action"]) for e in log] == [("4_length_ratio", FLAG)]
+    assert clean.LENGTH_FLAG not in kept[0]
+
+    # the same row with one witness that disagrees is dropped by rule 6
+    kept, log = clean.clean_rows([dict(GOOD, id="s", **dict(short, en="Production of 5 medicines."))], cfg)
+    assert kept == []
+    assert log[-1]["rule"] == "6_witness" and log[-1]["action"] == DROP
 
 
 def test_rule_4_needs_fitted_thresholds(cfg):
@@ -100,23 +117,6 @@ def test_rule_6_ignores_missing_witness(cfg):
     assert clean.rule_6(row(en="", ru=""), cfg)[0] == KEEP
 
 
-def test_rule_7_flags_low_ibm1_score(cfg):
-    cfg["_ibm1_threshold"] = -5.0
-    assert clean.rule_7(row(_ibm1=-9.0), cfg)[0] == FLAG
-    assert clean.rule_7(row(_ibm1=-1.0), cfg)[0] == KEEP
-    cfg["ibm1"]["action"] = "drop"
-    assert clean.rule_7(row(_ibm1=-9.0), cfg)[0] == DROP
-
-
-def test_ibm1_threshold_comes_from_train_rows_only(cfg):
-    rows = [row(id=str(i), official_split="train") for i in range(10)]
-    rows.append(row(id="t", official_split="test", tr="Bu madde 2. fıkra 1 Ocak 2020 uygulanır."))
-    scores = {r["tr"]: s for r, s in zip(rows, range(10))}
-    scorer = lambda kk, tr: -100.0 if tr not in scores else -float(scores[tr])  # noqa: E731
-    clean.apply_ibm1(rows, cfg, scorer, review_path=None)
-    assert cfg["_ibm1_threshold"] > -100.0
-
-
 def test_log_counts_add_up(cfg):
     raw = [GOOD, dict(GOOD, id="2", tr=""), dict(GOOD, id="3", tr=GOOD["tr"].replace("2020", "1999")),
            dict(GOOD, id="4", tr=GOOD["tr"].replace(" Bu ", "  Bu​ "))]
@@ -135,12 +135,39 @@ def test_dedup_groups_near_copies_and_drops_exact_duplicates(cfg):
                  tr="Bu Kanun ilk resmi yayımı tarihinden sonra yürürlüğe girer.")
     kept, log, report = dedup.apply([base, near, exact_test, other], cfg)
     ids = {r["id"]: r for r in kept}
-    assert set(ids) == {"2", "3", "4"}                 # "1" is an exact copy of the test row "3"
-    assert log[0]["id"] == "1" and log[0]["rule"] == "8_dedup"
-    assert ids["2"]["group"] == ids["3"]["group"] != ids["4"]["group"]
+    assert set(ids) == {"3", "4"}
+    # "1" is an exact copy of the test row "3", "2" a near copy of it
+    assert [(e["id"], e["rule"]) for e in log] == [("1", "8_dedup"), ("2", "8_test_near_copy")]
+    assert ids["3"]["group"] != ids["4"]["group"]
     assert ids["3"]["leaked_in_official_split"] is True
     assert ids["4"]["leaked_in_official_split"] is False
     assert report["exact_duplicates_dropped"] == 1
+    assert report["test_near_copies_dropped"] == 1
+    assert report["final"]["official_test_leaked"] == 1   # the one leak number, from the field
+
+
+def test_lsh_finds_pairs_just_above_the_jaccard_threshold(cfg):
+    """With LSH at the Jaccard threshold about half of these pairs are missed (PR #1 review)."""
+    import random
+
+    rng = random.Random(13)
+    letters = "абвгдеждзийклмнопрстуфхцчшщыэюяәғқңөұүһі"
+    d = cfg["dedup"]
+    found = tried = 0
+    while tried < 100:
+        base = "".join(rng.choice(letters) for _ in range(400))
+        sb = dedup.shingles(base, d["shingle_size"])
+        other = list(base)
+        while dedup.jaccard(sb, dedup.shingles("".join(other), d["shingle_size"])) >= 0.85:
+            other[rng.randrange(len(other))] = rng.choice(letters)
+        sets = [sb, dedup.shingles("".join(other), d["shingle_size"])]
+        if dedup.jaccard(*sets) < 0.8:   # overshot below the threshold: try another pair
+            continue
+        tried += 1
+        hashes = dedup.minhashes(sets, d["num_perm"], d["seed"])
+        g = dedup.build_groups(sets, hashes, 0.8, d["num_perm"], dedup.lsh_threshold_for(0.8, d))
+        found += g[0] == g[1]
+    assert found >= 95
 
 
 def test_jsonl_gz_round_trip_is_byte_identical(tmp_path):

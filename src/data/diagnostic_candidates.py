@@ -1,6 +1,6 @@
 """Diagnostic set: negation, obligation and numbers (plan section 4.4).
 
-Step 1, select ~200 candidates from test.jsonl and write a sheet to label by hand:
+Step 1, select ~200 candidates from test.jsonl.gz and write a sheet to label by hand:
     python -m src.data.diagnostic_candidates select
   -> data/diagnostic/candidates.tsv
      The sug_* columns are automatic hints from the English witness. Fill in
@@ -212,7 +212,7 @@ def measure(labels: Path, test_path: Path) -> dict:
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=["select", "finalize", "measure"])
-    ap.add_argument("--test", default="data/clean/test.jsonl")
+    ap.add_argument("--test", default="data/clean/test.jsonl.gz")
     ap.add_argument("--n-negation", type=int, default=80)
     ap.add_argument("--n-obligation", type=int, default=70)
     ap.add_argument("--n-numbers", type=int, default=50)

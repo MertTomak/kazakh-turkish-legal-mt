@@ -10,6 +10,14 @@ row and its group also contains an official train/valid row.
 Exact duplicates: of rows with identical (kk, tr), one is kept (an official test copy
 if there is one, otherwise the first) and the others are dropped and logged.
 
+Test near copies: every row that is not an official test row but shares a group with
+one is dropped and logged as ``8_test_near_copy``. Test is then exactly the official
+test rows, and no train/dev row is a near copy of a test row.
+
+The LSH index only proposes candidate pairs (``lsh_threshold``, lower than the
+Jaccard threshold so that pairs just above it are not missed); the exact Jaccard
+of every candidate decides.
+
 Usage (standalone report of group counts for several thresholds):
     python -m src.data.dedup --input data/clean/cleaned.jsonl.gz
 """
@@ -68,10 +76,16 @@ def minhashes(sets: list[set[str]], num_perm: int, seed: int) -> list[MinHash]:
     return out
 
 
+def lsh_threshold_for(threshold: float, cfg_dedup: dict) -> float:
+    """Candidate threshold: the configured LSH threshold, and at least 0.2 below ``threshold``."""
+    return round(min(cfg_dedup.get("lsh_threshold", threshold - 0.2), threshold - 0.2), 4)
+
+
 def build_groups(sets: list[set[str]], hashes: list[MinHash], threshold: float,
-                 num_perm: int) -> list[int]:
+                 num_perm: int, lsh_threshold: float | None = None) -> list[int]:
     """Group ids 0..G-1, numbered in order of first appearance."""
-    lsh = MinHashLSH(threshold=threshold, num_perm=num_perm)
+    lsh = MinHashLSH(threshold=threshold if lsh_threshold is None else lsh_threshold,
+                     num_perm=num_perm)
     for i, m in enumerate(hashes):
         lsh.insert(i, m)
     uf = UnionFind(len(sets))
@@ -88,9 +102,12 @@ def leak_flags(rows: list[dict], groups: list[int], reference_splits) -> list[bo
     return [r["official_split"] == "test" and g in seen for r, g in zip(rows, groups)]
 
 
-def group_stats(rows: list[dict], groups: list[int], reference_splits) -> dict:
+def group_stats(rows: list[dict], groups: list[int], reference_splits,
+                leaked: list[bool] | None = None) -> dict:
+    """Group sizes and the official-test leak count (recomputed unless ``leaked`` is given)."""
     sizes = Counter(groups)
-    leaked = leak_flags(rows, groups, reference_splits)
+    if leaked is None:
+        leaked = leak_flags(rows, groups, reference_splits)
     n_test = sum(r["official_split"] == "test" for r in rows)
     return {
         "groups": len(sizes),
@@ -103,8 +120,30 @@ def group_stats(rows: list[dict], groups: list[int], reference_splits) -> dict:
     }
 
 
+def drop_test_near_copies(rows: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Drop every non-test row whose group contains an official test row."""
+    test_groups = {r["group"] for r in rows if r["official_split"] == "test"}
+    first_test = {}
+    for r in rows:
+        if r["official_split"] == "test":
+            first_test.setdefault(r["group"], r["id"])
+    kept, log = [], []
+    for r in rows:
+        if r["official_split"] != "test" and r["group"] in test_groups:
+            log.append({"id": r["id"], "rule": "8_test_near_copy", "action": "drop",
+                        "detail": f"near copy of test row {first_test[r['group']]} "
+                                  f"(official {r['official_split'] or 'none'})"})
+        else:
+            kept.append(r)
+    return kept, log
+
+
 def apply(rows: list[dict], cfg: dict) -> tuple[list[dict], list[dict], dict]:
-    """Add ``group`` and ``leaked_in_official_split``; drop exact duplicates.
+    """Add ``group`` and ``leaked_in_official_split``; drop exact duplicates and test near copies.
+
+    ``leaked_in_official_split`` is decided once, on all cleaned rows before any row is
+    dropped here: it describes KazParC's official split, not ours. Every leak count in
+    the reports is the sum of this field.
 
     Returns (rows, log entries, report).
     """
@@ -113,10 +152,11 @@ def apply(rows: list[dict], cfg: dict) -> tuple[list[dict], list[dict], dict]:
     sets = [shingles(normalise_for_dedup(r["kk"], d["mask_digits"]), d["shingle_size"]) for r in rows]
     hashes = minhashes(sets, d["num_perm"], d["seed"])
 
-    report = {"jaccard_threshold": d["jaccard_threshold"], "by_threshold": {}}
+    report = {"jaccard_threshold": d["jaccard_threshold"],
+              "lsh_threshold": lsh_threshold_for(d["jaccard_threshold"], d), "by_threshold": {}}
     groups = None
     for thr in sorted(set(d["report_thresholds"]) | {d["jaccard_threshold"]}):
-        g = build_groups(sets, hashes, thr, d["num_perm"])
+        g = build_groups(sets, hashes, thr, d["num_perm"], lsh_threshold_for(thr, d))
         report["by_threshold"][str(thr)] = group_stats(rows, g, ref)
         if thr == d["jaccard_threshold"]:
             groups = g
@@ -146,7 +186,12 @@ def apply(rows: list[dict], cfg: dict) -> tuple[list[dict], list[dict], dict]:
            for i, keeper_id in sorted(drop.items())]
     kept = [r for i, r in enumerate(out) if i not in drop]
     report["exact_duplicates_dropped"] = len(drop)
-    report["after_exact_dedup"] = group_stats(kept, [r["group"] for r in kept], ref)
+
+    kept, near_log = drop_test_near_copies(kept)
+    log += near_log
+    report["test_near_copies_dropped"] = len(near_log)
+    report["final"] = group_stats(kept, [r["group"] for r in kept], ref,
+                                  leaked=[r["leaked_in_official_split"] for r in kept])
     return kept, log, report
 
 

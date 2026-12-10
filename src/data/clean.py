@@ -1,10 +1,18 @@
-"""Cleaning pipeline for the KazParC legal subset (rules 1-8, plan section 4.2).
+"""Cleaning pipeline for the KazParC legal subset (plan v5, section 5).
 
 Every rule is a separate function ``rule_N(row, cfg) -> (action, detail)`` where
 action is one of ``keep``, ``fix``, ``flag`` or ``drop``. Rules run in order; a row
 that is dropped by rule N is not seen by later rules, so every removed row is
 counted exactly once. Every non-``keep`` decision is written to
 ``data/clean/cleaning_log.csv`` as ``id, rule, action, detail``.
+
+Rules 1-6 work on single rows (this file), rule 8 on groups of rows (``dedup.py``).
+Rule 7 (an IBM Model 1 alignment score) was dropped in plan v5 together with the
+IBM1 model, so there is no rule 7; the numbers of the other rules are kept so that
+old logs and the PR discussion still match.
+
+Rule 4 (length ratio) only flags. A flagged row is dropped by rule 6 if one of the
+EN/RU witnesses also disagrees with the Turkish (``length_ratio.drop_if_witness_disagrees``).
 
 Usage:
     python -m src.data.clean --fit-thresholds   # once: fit bands on train+valid, draw histograms
@@ -297,12 +305,20 @@ def _band(cfg: dict, key: str) -> tuple[float, float]:
     return float(low), float(high)
 
 
+LENGTH_FLAG = "_rule4_flag"  # temporary marker read by rule 6, removed before writing
+
+
 def rule_4(row: dict, cfg: dict) -> tuple[str, str]:
-    """Character length ratio len(tr)/len(kk) outside the fitted percentile band."""
+    """Character length ratio len(tr)/len(kk) outside the fitted percentile band: flag.
+
+    The band drops ~1% of rows by construction, and most of them are correct
+    (short terms, headings), so the ratio alone never removes a row.
+    """
     low, high = _band(cfg, "length_ratio_tr_kk")
     ratio = char_ratio(row["tr"], row["kk"])
     if ratio < low or ratio > high:
-        return DROP, f"len ratio tr/kk={ratio:.3f} outside [{low:.3f}, {high:.3f}]"
+        row[LENGTH_FLAG] = True
+        return FLAG, f"len ratio tr/kk={ratio:.3f} outside [{low:.3f}, {high:.3f}]"
     return KEEP, ""
 
 
@@ -336,18 +352,9 @@ def rule_6(row: dict, cfg: dict) -> tuple[str, str]:
     detail = "; ".join(f"{k}: {v}" for k, v in reasons.items())
     if len(reasons) == 2 and cfg["witness"]["drop_if_both_disagree"]:
         return DROP, "both witnesses disagree: " + detail
+    if row.get(LENGTH_FLAG) and cfg["length_ratio"].get("drop_if_witness_disagrees", True):
+        return DROP, "rule 4 length flag and a witness disagrees: " + detail
     return FLAG, "one witness disagrees: " + detail
-
-
-def rule_7(row: dict, cfg: dict) -> tuple[str, str]:
-    """IBM Model 1 score below the train+valid quantile (score precomputed in ``_ibm1``)."""
-    score = row.get("_ibm1")
-    threshold = cfg.get("_ibm1_threshold")
-    if score is None or threshold is None:
-        return KEEP, ""
-    if score < threshold:
-        return cfg["ibm1"]["action"], f"ibm1 score={score:.3f} < {threshold:.3f}"
-    return KEEP, ""
 
 
 ROW_RULES: list[tuple[str, Callable[[dict, dict], tuple[str, str]]]] = [
@@ -357,63 +364,18 @@ ROW_RULES: list[tuple[str, Callable[[dict, dict], tuple[str, str]]]] = [
     ("4_length_ratio", rule_4),
     ("5_numbers", rule_5),
     ("6_witness", rule_6),
-    ("7_ibm1", rule_7),
 ]
-
-# ------------------------------------------------------------------ rule 7 io
-
-
-def load_ibm1_scorer(model_path: str | None) -> Callable[[str, str], float] | None:
-    """Zeynep's IBM1 scorer, or None if it is not available yet.
-
-    Expected interface in ``src/models/ibm1.py`` (agree with Zeynep):
-        load(path) -> model with model.score(kk, tr) -> float
-    where the score is the length-normalised log P(tr | kk) (higher = better aligned).
-    """
-    if not model_path:
-        return None
-    try:
-        from src.models import ibm1  # noqa: PLC0415  (optional dependency on Zeynep's code)
-    except ImportError:
-        print("[rule 7] src/models/ibm1.py not found, rule 7 skipped", file=sys.stderr)
-        return None
-    model = ibm1.load(model_path)
-    return model.score
-
-
-def apply_ibm1(rows: list[dict], cfg: dict, scorer: Callable[[str, str], float] | None,
-               review_path: Path | None) -> None:
-    """Score rows, set the train+valid quantile threshold and write the manual review file."""
-    if scorer is None or not cfg["ibm1"]["enabled"]:
-        cfg["_ibm1_threshold"] = None
-        return
-    for row in rows:
-        row["_ibm1"] = float(scorer(row["kk"], row["tr"]))
-    train = [r for r in rows if r["official_split"] in TRAIN_SPLITS]
-    scores = np.array([r["_ibm1"] for r in train])
-    cfg["_ibm1_threshold"] = float(np.quantile(scores, cfg["ibm1"]["flag_quantile"]))
-    if review_path is not None:
-        lowest = sorted(train, key=lambda r: r["_ibm1"])[: cfg["ibm1"]["review_size"]]
-        with open(review_path, "w", encoding="utf-8", newline="") as f:
-            w = csv.writer(f, delimiter="\t")
-            w.writerow(["id", "score", "kk", "tr", "en", "really_bad", "note"])
-            for r in lowest:
-                w.writerow([r["id"], f"{r['_ibm1']:.4f}", r["kk"], r["tr"], r["en"], "", ""])
-
 
 # --------------------------------------------------------------------- pipeline
 
 
-def clean_rows(rows: list[dict], cfg: dict, ibm1_scorer=None, review_path: Path | None = None,
-               rules: list | None = None) -> tuple[list[dict], list[dict]]:
-    """Apply rules 1-7. Returns (kept rows, log entries)."""
+def clean_rows(rows: list[dict], cfg: dict, rules: list | None = None) -> tuple[list[dict], list[dict]]:
+    """Apply rules 1-6. Returns (kept rows, log entries)."""
     rules = ROW_RULES if rules is None else rules
     rows = [prepare_row(r) for r in rows]
     log: list[dict] = []
     alive = rows
     for name, fn in rules:
-        if fn is rule_7:
-            apply_ibm1(alive, cfg, ibm1_scorer, review_path)
         survivors = []
         for row in alive:
             action, detail = fn(row, cfg)
@@ -423,7 +385,7 @@ def clean_rows(rows: list[dict], cfg: dict, ibm1_scorer=None, review_path: Path 
                 survivors.append(row)
         alive = survivors
     for row in alive:
-        row.pop("_ibm1", None)
+        row.pop(LENGTH_FLAG, None)
     return alive, log
 
 
@@ -534,7 +496,6 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--config", default="configs/clean.yaml")
     ap.add_argument("--fit-thresholds", action="store_true",
                     help="fit length-ratio bands on train+valid and draw histograms, then exit")
-    ap.add_argument("--ibm1-model", default=None, help="trained IBM1 model for rule 7 (overrides config)")
     ap.add_argument("--no-split", action="store_true", help="stop after cleaning + dedup")
     args = ap.parse_args(argv)
 
@@ -552,14 +513,12 @@ def main(argv: list[str] | None = None) -> None:
 
     from src.data import dedup  # noqa: PLC0415
 
-    scorer = load_ibm1_scorer(args.ibm1_model or cfg["ibm1"]["model_path"])
-    kept, log = clean_rows(raw, cfg, scorer, review_path=clean_dir / "ibm1_review.tsv")
+    kept, log = clean_rows(raw, cfg)
     kept, dedup_log, dedup_report = dedup.apply(kept, cfg)
     log += dedup_log
     write_jsonl(kept, clean_dir / CLEANED_FILE)
     write_log(log, clean_dir / "cleaning_log.csv")
     summary = summarise(len(raw), len(kept), log, {
-        "ibm1_threshold": cfg.get("_ibm1_threshold"),
         "dedup": dedup_report,
     })
     with open(clean_dir / "cleaning_summary.json", "w", encoding="utf-8") as f:
