@@ -43,3 +43,46 @@ def test_build_provider_needs_model_and_keys(monkeypatch):
     monkeypatch.setenv("GROQ_MODEL", "some-model")
     with pytest.raises(SystemExit):
         pv.build_provider("groq", None)  # model set, key missing
+
+
+class _Err(Exception):
+    def __init__(self, code):
+        super().__init__(f"{code} error")
+        self.code = code
+
+
+def _gemini_with(outcomes, monkeypatch):
+    """GeminiProvider whose client plays back the given outcomes (exceptions or text)."""
+    prov = pv.GeminiProvider.__new__(pv.GeminiProvider)
+    prov.model, prov._keys, prov._idx = "m", ["k1", "k2"], 0
+    outcomes = list(outcomes)
+
+    class Models:
+        def generate_content(self, **kwargs):
+            out = outcomes.pop(0)
+            if isinstance(out, Exception):
+                raise out
+            return types.SimpleNamespace(text=out)
+
+    prov._client = lambda: types.SimpleNamespace(models=Models())
+    monkeypatch.setattr(pv.time, "sleep", lambda s: None)
+    return prov
+
+
+def test_gemini_retries_server_errors_then_succeeds(monkeypatch):
+    prov = _gemini_with([_Err(503), _Err(500), "[]"], monkeypatch)
+    assert prov.complete("s", "u") == "[]"
+
+
+def test_gemini_server_errors_stop_gracefully(monkeypatch):
+    import pytest
+
+    prov = _gemini_with([_Err(503)] * (pv.SERVER_ERROR_RETRIES + 1), monkeypatch)
+    with pytest.raises(pv.QuotaExhausted):
+        prov.complete("s", "u")
+
+
+def test_gemini_rotates_key_on_rate_limit(monkeypatch):
+    prov = _gemini_with([_Err(429), "[]"], monkeypatch)
+    assert prov.complete("s", "u") == "[]"
+    assert prov._idx == 1

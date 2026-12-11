@@ -1,0 +1,30 @@
+{"id": "LD005463LD", "verdict": "B", "reason": "A has severe translation errors ('rakamlı rakamlı', 'yasal şahıslara'). B correctly captures the legal terms and structure.", "parse_failed": false}
+{"id": "LD001215LD", "verdict": "B", "reason": "A misses 'aylık hesap miktarında' (AEK) and translates poorly. B is much closer to correct legal phrasing.", "parse_failed": false}
+{"id": "LD006598LD", "verdict": "A", "reason": "A translates the amount correctly ('yüz aylık hesap miktarında'). B completely distorts the number (bir aylık).", "parse_failed": false}
+{"id": "LD005417LD", "verdict": "B", "reason": "A has awkward repetition ('rakamlı rakamlı'). B properly translates AEK as 'hesap miktarında'.", "parse_failed": false}
+{"id": "LD000024LD", "verdict": "A", "reason": "A captures the fine amount better, whereas B uses nonsensical phrasing ('iki yüz aylık hissede').", "parse_failed": false}
+{"id": "LD007227LD", "verdict": "B", "reason": "A mistranslates administrative penalty as 'işkence cezası' (torture punishment). B is correct.", "parse_failed": false}
+{"id": "LD008465LD", "verdict": "B", "reason": "A uses awkward phrasing ('rakamlı'). B accurately translates the legal text.", "parse_failed": false}
+{"id": "LD005188LD", "verdict": "A", "reason": "B is completely garbled ('yüz kişilik bir ceza ve iki yüz aylık...'). A makes sense.", "parse_failed": false}
+{"id": "LD013868LD", "verdict": "A", "reason": "B mistranslates administrative penalty as 'işkence cezası' (torture penalty). A is correct.", "parse_failed": false}
+{"id": "LD000001LD", "verdict": "B", "reason": "B correctly captures the subjects and structure of the sentence, whereas A is garbled.", "parse_failed": false}
+{"id": "LD009290LD", "verdict": "A", "reason": "A translates the legal terms correctly, whereas B contains nonsensical repetitions like 'rakamlı rakamlı'.", "parse_failed": false}
+{"id": "LD006200LD", "verdict": "A", "reason": "A accurately preserves the fine amount and penalties, while B mistranslates the amount and uses odd wording.", "parse_failed": false}
+{"id": "LD000023LD", "verdict": "A", "reason": "A provides a coherent and accurate legal translation, whereas B is syntactically broken and confusing.", "parse_failed": false}
+{"id": "LD014303LD", "verdict": "A", "reason": "A is accurate and natural, whereas B translates 'әкімшілік' as 'işkence' (torture), which is a severe legal error.", "parse_failed": false}
+{"id": "LD015034LD", "verdict": "A", "reason": "A correctly translates the provision, while B uses awkward phrasing for 'есептік көрсеткіш'.", "parse_failed": false}
+{"id": "LD007267LD", "verdict": "B", "reason": "B accurately translates the fine and conditions, whereas A garbles the fine amount ('bir aylık hesap göstergesi olarak on beş').", "parse_failed": false}
+{"id": "LD003518LD", "verdict": "A", "reason": "A is clear and correct, whereas B uses the mistranslation 'rakamlı rakamlı'.", "parse_failed": false}
+{"id": "LD004629LD", "verdict": "A", "reason": "A is reasonably accurate, while B mistranslates 'әкімшілік жаза' as 'işkence cezası' (torture penalty).", "parse_failed": false}
+{"id": "LD000002LD", "verdict": "A", "reason": "Both are acceptable, but A translates 'құрметті азаматтар' and related clauses slightly more naturally.", "parse_failed": false}
+{"id": "LD001913LD", "verdict": "B", "reason": "B correctly identifies 'auditör' (denetçi) and fine terms, whereas A mistranslates auditor as 'gözcü' and uses broken terminology.", "parse_failed": false}
+{"id": "LD015942LD", "verdict": "B", "reason": "A'da 'rakamlı rakamlı' gibi hatalı tekrarlar var. B daha anlaşılır ve doğruya yakın.", "parse_failed": false}
+{"id": "LD009531LD", "verdict": "A", "reason": "A, hukuki anlamı ve 'on beş aylık' ceza miktarını B'ye kıyasla daha doğru aktarmıştır.", "parse_failed": false}
+{"id": "LD015519LD", "verdict": "B", "reason": "B, 'yedi aylık bir para cezası' şeklinde daha akıcı ve doğru bir hukuki ifade kullanmıştır.", "parse_failed": false}
+{"id": "LD019958LD", "verdict": "A", "reason": "B çevirisinde ciddi tekrarlar ve bozuk ifadeler var. A daha derli toplu.", "parse_failed": false}
+{"id": "LD010614LD", "verdict": "A", "reason": "B'de 'işkence cezası' gibi fahiş bir çeviri hatası var, A çok daha doğru.", "parse_failed": false}
+{"id": "LD003244LD", "verdict": "B", "reason": "A'da 'rakamlı rakamlı' tekrarı var. B daha düzgün bir hukuki Türkçe kullanmış.", "parse_failed": false}
+{"id": "LD015541LD", "verdict": "A", "reason": "B'de 'işkence cezası' ifadesi tekrar yanlış kullanılmış. A doğru çeviriye sahip.", "parse_failed": false}
+{"id": "LD003658LD", "verdict": "A", "reason": "A, kaynak metnin anlamını ve miktarını daha düzgün bir Türkçeyle aktarmıştır.", "parse_failed": false}
+{"id": "LD009118LD", "verdict": "A", "reason": "A, B'deki garip 'rakamlı rakamlı' tekrarından kaçınarak daha doğru bir çeviri sunmuştur.", "parse_failed": false}
+{"id": "LD000019LD", "verdict": "B", "reason": "B, 'бюрократиясыздандыруға' kelimesini (bürokrasi dışılaştırılması/arındırılması anlamında) A'nın aksine zıddına çevirmemiştir.", "parse_failed": false}

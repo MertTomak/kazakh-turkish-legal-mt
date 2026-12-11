@@ -12,6 +12,7 @@ import os
 import time
 
 TEMPERATURE = 0
+SERVER_ERROR_RETRIES = 4
 DEFAULT_OLLAMA_URL = "http://localhost:11434/v1"
 GROQ_URL = "https://api.groq.com/openai/v1"
 
@@ -55,8 +56,14 @@ class GeminiProvider(Provider):
         text = str(exc)
         return getattr(exc, "code", None) == 429 or "RESOURCE_EXHAUSTED" in text or "429" in text
 
+    @staticmethod
+    def _is_server_error(exc: Exception) -> bool:
+        """Temporary overload on Google's side (500, 503, 504): wait and ask again."""
+        return getattr(exc, "code", None) in (500, 503, 504)
+
     def complete(self, system: str, user: str) -> str:
         failures = 0
+        server_errors = 0
         while True:
             try:
                 resp = self._client().models.generate_content(
@@ -70,6 +77,12 @@ class GeminiProvider(Provider):
                 )
                 return resp.text or ""
             except Exception as exc:  # noqa: BLE001 - SDK raises several error types
+                if self._is_server_error(exc):
+                    server_errors += 1
+                    if server_errors > SERVER_ERROR_RETRIES:
+                        raise QuotaExhausted("Gemini is overloaded (5xx), run again later") from exc
+                    time.sleep(15 * server_errors)
+                    continue
                 if not self._is_rate_limit(exc):
                     raise
                 failures += 1

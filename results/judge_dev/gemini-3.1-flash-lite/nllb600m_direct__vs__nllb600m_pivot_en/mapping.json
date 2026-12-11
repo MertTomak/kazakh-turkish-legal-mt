@@ -1,0 +1,373 @@
+{
+ "systems": [
+  "nllb600m_direct",
+  "nllb600m_pivot_en"
+ ],
+ "seed": 13,
+ "round1": {
+  "LD000001LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD000002LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD000019LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD000023LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD000024LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD001215LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD001913LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD003244LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD003518LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD003658LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD004629LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD005188LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD005417LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD005463LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD006200LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD006598LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD007227LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD007267LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD008465LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD009118LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD009290LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD009531LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD010614LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD013868LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD014303LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD015034LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD015519LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD015541LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD015942LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD019958LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  }
+ },
+ "round2": {
+  "LD000001LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD000002LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD000019LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD000023LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD000024LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD001215LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD001913LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD003244LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD003518LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD003658LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD004629LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD005188LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD005417LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD005463LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD006200LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD006598LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD007227LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD007267LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD008465LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD009118LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD009290LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD009531LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD010614LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD013868LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD014303LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD015034LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD015519LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD015541LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD015942LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD019958LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  }
+ },
+ "round3": {
+  "LD000001LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD000002LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD000019LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD000023LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD000024LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD001215LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD001913LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD003244LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD003518LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD003658LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD004629LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD005188LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD005417LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD005463LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD006200LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD006598LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD007227LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD007267LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD008465LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD009118LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD009290LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD009531LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD010614LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD013868LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD014303LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD015034LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD015519LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD015541LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  },
+  "LD015942LD": {
+   "A": "nllb600m_direct",
+   "B": "nllb600m_pivot_en"
+  },
+  "LD019958LD": {
+   "A": "nllb600m_pivot_en",
+   "B": "nllb600m_direct"
+  }
+ }
+}

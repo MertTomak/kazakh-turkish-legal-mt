@@ -164,14 +164,50 @@ humans (section 4, calibration). The compared systems are `nllb600m_direct` and 
 
 | Judge | Provider | Model | Vendor | Runs on |
 |---|---|---|---|---|
-| J1 (main) | Gemini API, free key | `TODO(Zeynep)` | Google | Zeynep |
+| J1 (main) | Gemini API, free key | `gemini-3.8-flash` (chosen on `dev`, see below) | Google | Zeynep |
 | J2 | Groq, free key (OpenAI-compatible API) | `TODO(Zeynep)` | `TODO` | Zeynep |
 | J3 | Ollama, local (OpenAI-compatible API) | `TODO(Batuhan)` | `TODO` | Batuhan's GPU |
 
-Three vendors, so the judges do not share one training history. J2 and J3 were chosen on the 30
-`dev` items by how well they handle Kazakh source text (`TODO`: which models were tried and why).
+Three vendors, so the judges do not share one training history. J1 was chosen on the first 30 `dev`
+items (next section). J2 and J3 are chosen on the same items by how well they handle Kazakh source
+text (`TODO`: which models were tried and why).
 Exact model names, dates and the prompt hash are in each `judge_meta.json`. If two judges agree on
 almost every item, the second adds nothing; the inter-judge kappa below shows whether that happens.
+
+### Choosing J1 (dev only, no test data)
+
+The free Gemini tier limits requests **per project and per day**, and the limits differ a lot by model.
+On the AI Studio rate-limit page (11 Dec 2026) the text models with a non-zero limit were:
+
+| Model | RPM | TPM | RPD |
+|---|---:|---:|---:|
+| `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite` | 15 | 250K | 500 |
+| `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-2.5-flash-lite` and others | 5-10 | 250K | 20 |
+
+One comparison needs 90 requests (300 items x 3 rounds / 10 per request), so the 20-per-day models
+need several keys. We tried one strong model and both Lite models on the first 30 `dev` items,
+rounds 1 and 2, with `prompts/judge_v1.txt` (`results/judge_dev/`, produced by
+`run_judge.py --split dev --limit 30 --out-root results/judge_dev/<model>` and `summarize.py`):
+
+| 30 dev items | `gemini-3.1-flash-lite` | `gemini-3.5-flash-lite` | `gemini-3.8-flash` |
+|---|---:|---:|---:|
+| items lost to JSON errors (after 3 retries) | 10 per round | 0 | 0 |
+| position flip rate | 0.43 | 0.30 | 0.13 |
+| review share of decisions | 0.57 | 0.30 | 0.13 |
+| wins direct / pivot_en / review | 3 / 10 / 17 | 2 / 19 / 9 | 4 / 22 / 4 |
+
+`gemini-3.8-flash` was by far the most consistent, so it is J1. Agreement between runs comes from
+`python -m src.judge.compare_judges --a <run> --b <run> --rounds 1 2`: `gemini-3.5-flash-lite` and
+`gemini-3.8-flash` gave the same decision on 21 of 30 items, and on 18 of the 20 items where both
+decided (`gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`: 10 of 30). Two things to keep in mind:
+
+- This is a consistency check on 30 items without human labels. It shows which model is steadier,
+  not which is right; accuracy against humans is the calibration kappa.
+- Quota forces a deviation from the 10-items rule: J1 uses 20 items per request (45 requests per
+  comparison, several keys of different team members, each from its own account). On the same 30
+  `dev` items, round 1 with 20 items per request gave the same winner as with 10 on 27 of 30
+  (`results/judge_dev/gemini-3.8-flash_batch20/`, `compare_judges --rounds 1`). `judge_meta.json`
+  records `items_per_request`.
 
 ### Protocol
 
@@ -188,9 +224,9 @@ the model changes: `python -m src.judge.run_judge --judge gemini|groq|ollama ...
   `results/judge/<a>__vs__<b>/mapping.json`. The human labelling sheets use the same mapping. No
   analysis code reads it until all judges and rounds are finished.
 - **Items:** the 300 ids in `data/sets/judge_ids.txt` (they contain the 100 calibration ids).
-- **Requests:** 10 items per request, in a new random order each time; every request is a separate
+- **Requests:** 10 items per request (J1: 20, see "Choosing J1"), in a new random order each time; every request is a separate
   call with no chat history, so round 2 really is a new session. `temperature=0`. 300 items x 3
-  rounds = 90 requests per judge and comparison.
+  rounds = 90 requests per judge and comparison (45 for J1 with 20 items per request).
 - **Strict JSON:** the answer must be a list with the exact ids. A wrong answer is asked again
   (at most 3 retries); after that the items are stored as `review` with `parse_failed = true` and the
   retries are counted in `judge_meta.json`. Runs resume where they stopped (free-tier quota).
@@ -244,7 +280,7 @@ Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Ba
 
 - Nobody on the team reads Kazakh, and the judges may read it less well than Turkish. A low kappa
   against humans is a finding, not a bug, and is reported as it is.
-- Free-tier quota limited the number of items (300 of the test split, not all of it).
+- Free-tier quota limited the number of items (300 of the test split, not all of it) and made J1 use 20 items per request.
 - Human labels come from the English and Russian professional translations of the same source, so
   the calibration is only as good as those witnesses.
 - Position bias is measured per judge with one swap; it is not removed, only reported.
@@ -261,6 +297,13 @@ Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Ba
 ## 7. Limitations
 
 `TODO(all)`.
+
+- **NLLB's own training data.** We measured leakage inside KazParC (section 2.3), but NLLB was
+  pretrained on a large web crawl and we cannot check whether it saw these Kazakh laws or their
+  Turkish translations, because such texts are openly available. A high score on a test sentence
+  may therefore partly be memory. The same question applies to every pretrained model we compare,
+  and to the fine-tuned model, which starts from the same checkpoint. We report it as a limit,
+  not as a measured number.
 
 ## 8. Folder structure
 

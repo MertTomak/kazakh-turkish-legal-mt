@@ -1,0 +1,30 @@
+{"id": "LD005463LD", "verdict": "B", "reason": "A contains repetitive typos ('rakamlı rakamlı') and B correctly identifies the legal entities.", "parse_failed": false}
+{"id": "LD001215LD", "verdict": "B", "reason": "A is poorly phrased and misses the 'administrative penalty' context in the first clause.", "parse_failed": false}
+{"id": "LD006598LD", "verdict": "A", "reason": "B is factually incorrect, translating 'one hundred' as 'one' (bir aylık).", "parse_failed": false}
+{"id": "LD005417LD", "verdict": "B", "reason": "A contains repetitive typos ('rakamlı rakamlı').", "parse_failed": false}
+{"id": "LD000024LD", "verdict": "A", "reason": "B uses 'hissede' which is incorrect for 'aylık есептік көрсеткіш' (monthly calculation index).", "parse_failed": false}
+{"id": "LD007227LD", "verdict": "B", "reason": "A incorrectly translates 'administrative penalty' as 'torture penalty' (işkence cezası).", "parse_failed": false}
+{"id": "LD008465LD", "verdict": "B", "reason": "B is more accurate and uses better legal terminology than A.", "parse_failed": false}
+{"id": "LD005188LD", "verdict": "A", "reason": "B is grammatically broken and confusing regarding the entities and amounts.", "parse_failed": false}
+{"id": "LD013868LD", "verdict": "A", "reason": "B incorrectly translates 'administrative penalty' as 'torture penalty' (işkence cezası).", "parse_failed": false}
+{"id": "LD000001LD", "verdict": "B", "reason": "B is much clearer and more accurate in its translation of the legal procedure.", "parse_failed": false}
+{"id": "LD009290LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD006200LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD000023LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD014303LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD015034LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD007267LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD003518LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD004629LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD000002LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD001913LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD015942LD", "verdict": "B", "reason": "A contains repetitive and nonsensical phrasing ('rakamlı rakamlı'). B is clearer despite minor terminology issues.", "parse_failed": false}
+{"id": "LD009531LD", "verdict": "A", "reason": "B contains a nonsensical translation of 'айлық есептік көрсеткіш' (monthly calculation indicator). A is more accurate.", "parse_failed": false}
+{"id": "LD015519LD", "verdict": "B", "reason": "B is more fluent and correctly identifies the structure of the legal provision.", "parse_failed": false}
+{"id": "LD019958LD", "verdict": "A", "reason": "B is completely incoherent and repetitive, making it impossible to understand the legal meaning.", "parse_failed": false}
+{"id": "LD010614LD", "verdict": "A", "reason": "B uses the word 'işkence' (torture) instead of 'idari' (administrative), which is a severe error.", "parse_failed": false}
+{"id": "LD003244LD", "verdict": "B", "reason": "A contains repetitive and awkward phrasing ('rakamlı rakamlı'). B is more professional.", "parse_failed": false}
+{"id": "LD015541LD", "verdict": "A", "reason": "B incorrectly translates 'idari' as 'işkence' (torture) twice, which is a critical error.", "parse_failed": false}
+{"id": "LD003658LD", "verdict": "B", "reason": "B is more concise and avoids the awkward phrasing found in A.", "parse_failed": false}
+{"id": "LD009118LD", "verdict": "A", "reason": "B contains repetitive and nonsensical phrasing ('rakamlı rakamlı'). A is much clearer.", "parse_failed": false}
+{"id": "LD000019LD", "verdict": "B", "reason": "A translates 'bureaucracy-free' as 'bureaucratized', which is the opposite of the source meaning.", "parse_failed": false}
