@@ -17,7 +17,9 @@ Role: the NLLB translation systems (direct, English pivot, fine-tuning) and the 
   `.meta.json`), run on an RTX 4050 Laptop GPU after the test freeze.
 - Pivot step analysis on dev (`results/pivot_steps__dev.json`).
 - Memory and speed measurements that set the fine-tuning batch size (peak 8.9 GB at batch 8,
-  5.8 GB at batch 2) and moved the full fine-tuning runs to an 8 GB RTX 4070.
+  5.8 GB at batch 2).
+- `nllb600m_ft` seed 13 on the RTX 4050 Laptop GPU: 12,000 train pairs, 1 epoch, 69.8 min of
+  training; dev and test predictions with `.meta.json`.
 
 ## Reviews
 

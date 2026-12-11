@@ -207,17 +207,23 @@ settings: beam 4, `max_length` 256, batch 16, fp16 on GPU. Each prediction file 
 
 **Our contribution (trained by us)**
 
-| System | Route | Training | Hardware | Training time |
-|---|---|---|---|---|
-| `nllb600m_ft` | kk → tr | fine-tuned on our clean train split (67,394 pairs), seeds 13, 42, 2026 | `TODO`: from `train_summary.json` | `TODO`: from `train_summary.json` |
+| System | Route | Training | Hardware | Training time | Inference dev / test |
+|---|---|---|---|---|---|
+| `nllb600m_ft` | kk → tr | 12,000 pairs sampled from our clean train split, 1 epoch, seed 13 | RTX 4050 Laptop 6 GB | 69.8 min | 250.1 / 3.1 min |
 
-Fine-tuning (`src/finetune_nllb.py`, settings in `configs/finetune.yaml`): Adafactor, learning rate
-1e-4, effective batch 32 (4 × 8 gradient accumulation), 5% warm-up, at most 2 epochs, bf16 on
-RTX 30/40 cards and fp16 on others. The shared 256k-token embedding stays frozen, so 352.7M of
-the 615M weights are trained and the run fits an 8 GB GPU. After every epoch a fixed 500-row dev
-sample (seed 13) is translated with the baseline decoding settings, and the epoch with the best
-dev chrF++ is kept. The kept model then translates dev and test through the same code as the
-baselines, so the fine-tuned system differs from `nllb600m_direct` only in its weights.
+Fine-tuning (`src/finetune_nllb.py`, defaults in `configs/finetune.yaml`): Adafactor, learning rate
+1e-4, 5% warm-up, bf16 on RTX 30/40 cards and fp16 on others. The shared 256k-token embedding
+stays frozen, so 352.7M of the 615M weights are trained (peak training memory 5.8 GB). After every
+epoch a fixed dev sample (seed 13) is translated with the baseline decoding settings, and the epoch
+with the best dev chrF++ is kept. The kept model then translates dev and test through the same code
+as the baselines, so the fine-tuned system differs from `nllb600m_direct` only in its weights.
+
+The submitted run was cut down to fit the time we had on one laptop GPU: 12,000 of the 67,394
+train pairs (seeded sample), 1 epoch, batch 2 × 16 gradient accumulation (effective 32), and a
+200-row dev check. The command is in section 9; the record is
+`checkpoints/nllb600m_ft_seed13/train_summary.json`, copied into the `.meta.json` of each
+prediction file. Only seed 13 was trained. Dev inference took longer than for the baselines
+(250 vs 48 min) on the same laptop; we did not find out why.
 
 Why fine-tuning counts as our contribution and the pretrained routes do not: the baselines are
 someone else's model run as published; `nllb600m_ft` is a model we trained on data we cleaned and
@@ -521,7 +527,8 @@ python -m src.data.diagnostic_candidates measure   # diagnostic pattern check
 #    For a CUDA build of torch: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
 python -m src.translate_nllb --route direct   --split dev     # and --split test
 python -m src.translate_nllb --route pivot_en --split dev     # and --split test
-python -m src.finetune_nllb --seed 13 --splits dev test       # then --seed 42, --seed 2026
+python -m src.finetune_nllb --seed 13 --max-train-rows 12000 --epochs 1 --batch-size 2 \
+    --grad-accum 16 --dev-eval-rows 200 --splits test dev     # the submitted run
 python -m src.pivot_analysis steps --split dev                # English-step scores of the pivot
 
 # 4. Scoring (one command per prediction file), then the table and figures
