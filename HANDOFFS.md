@@ -16,7 +16,7 @@ Herkes kendi bölümünü okusun, bu dosyayı + `TODO.md` + PDF'i kendi agent'ı
 | Dosya | İçerik | Üreten |
 |---|---|---|
 | `data/raw/kazparc_legal.jsonl.gz` | id, kk, ru, en, tr, domain, official_split (77.183 satır) | Batuhan ✅ |
-| `data/clean/{train,dev,test}.jsonl.gz` | id, kk, tr, en, ru, domain, group, leaked_in_official_split, official_split. Satır sırası sabit, gzip zorunlu. **test = 722 resmî hukuk test satırı.** | Mert |
+| `data/clean/{train,dev,test}.jsonl.gz` | id, kk, tr, en, ru, domain, group, leaked_in_official_split, official_split. Satır sırası sabit, gzip zorunlu. **test = 737 resmî hukuk test satırı (38 sızan).** | Mert |
 | `data/sets/{calib,judge}_ids.txt` | calib 100, judge 300 (calib dahil), seed 13 | Mert |
 | `results/predictions/<sistem>__seed<n>__<bölme>.txt` | Satır başına bir çeviri, bölme dosyasıyla aynı sıra. Deterministik sistemlerde seed 0. Pivotta ara metin `….en.txt`. | Görkem |
 | `….meta.json` | role, architecture, model_id, revision, hardware, n_params, decoding, date, train_minutes, infer_minutes | Görkem |
@@ -89,3 +89,24 @@ aggregate (PR #2, 36 test).
 Sırada: Ollama kurulumu ve J3 koşusu, `src/eval/kappa.py` ve `calibration.py`, etiketleme sayfası (calib 100:
 herkese 25 + 20 ortak), 12 Aralık final koşuları, README, teslim.
 **Herkesten lazım:** ad soyad, öğrenci no, GitHub kullanıcı adı, Gemini günlük limiti.
+
+---
+
+## Kalibrasyon etiketleri (Batuhan, Mert, Zeynep, Görkem) — 11 Aralık
+
+Sayfan hazır: `data/calibration/sheets/<ad>.tsv` (30 madde: 25'i yalnızca sende, 5'i başka biriyle ortak).
+Excel ya da Google Sheets ile aç (sekme ile ayrılmış). Sütunlar: `id, kk, en, ru, A, B, choice, note`.
+
+1. Kaynağın anlamını `en` ve `ru` sütunlarından çıkar: kim, neyi, hangi koşulla yapmalı/yapmamalı? Sayılar?
+2. A ve B'de olguları kontrol et: olumsuzluk, zorunluluk, sayı/tarih/madde, taraflar, süre. Bir olguyu
+   kaybeden ya da tersine çeviren kaybeder.
+3. İkisi de olguları koruyorsa daha doğal Türkçe hukuk dili kazanır; fark çok küçükse `tie`.
+4. Emin değilsen ya da ikisi farklı yerlerde yanlışsa `review`.
+5. `choice` sütununa yalnızca `A`, `B`, `tie` veya `review` yaz. `tie`/`review` için `note`'a bir cümle.
+6. Hakem sonuçlarına, Türkçe referansa ve başkasının sayfasına bakma; ortak maddeler bağımsız olmalı.
+7. Dosyayı aynı adla, sekme ile ayrılmış (TSV) kaydet ve kendi hesabından commit'le. Batuhan
+   `python -m src.eval.calibration collect` ile birleştirir (geçersiz etiket hata verir).
+
+**Zeynep için:** A/B eşlemesi repoda: `results/judge/nllb600m_direct__vs__nllb600m_pivot_en/mapping.json`
+(`judge_ids.txt`'in 300 maddesi, seed 13; `ensure_mapping` ile üretildi, senin script'inin ilk koşuda
+üreteceğiyle aynı). **Silme ya da yeniden üretme**: etiketleme sayfaları bu eşlemeye göre yazıldı.
