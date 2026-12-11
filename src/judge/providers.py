@@ -89,6 +89,11 @@ class OpenAICompatibleProvider(Provider):
         self._client = OpenAI(base_url=base_url, api_key=api_key)
         self._max_rate_retries = max_rate_retries
 
+    def _extra_kwargs(self) -> dict:
+        """Ollama: switch reasoning off. A reasoning model (qwen3) otherwise spends thousands
+        of tokens per 10-item request and the JSON answer often does not arrive."""
+        return {"extra_body": {"think": False}} if self.name == "ollama" else {}
+
     def complete(self, system: str, user: str) -> str:
         from openai import RateLimitError
 
@@ -101,6 +106,7 @@ class OpenAICompatibleProvider(Provider):
                         {"role": "system", "content": system},
                         {"role": "user", "content": user},
                     ],
+                    **self._extra_kwargs(),
                 )
                 return resp.choices[0].message.content or ""
             except RateLimitError as exc:

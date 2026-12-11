@@ -7,10 +7,12 @@ matplotlib==3.11.2
 pytest==9.2.0
 # Evaluation (Batuhan)
 sacrebleu==2.6.0
-# Models (Zeynep, Gorkem): add exact versions when your code lands
-# torch==...
-# transformers==...
-# sentencepiece==...
+# Models (Gorkem): NLLB translation and fine-tuning. For a CUDA build of torch use
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1
+transformers==5.27.0
+sentencepiece==0.2.3
+accelerate==1.16.0
 # LLM judges (Zeynep)
 google-genai==3.9.0
 openai==3.66.0

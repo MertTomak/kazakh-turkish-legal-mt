@@ -75,6 +75,13 @@ def test_parse_response_variants():
             rj.parse_response(bad, ids)
 
 
+def test_parse_response_strips_think_block():
+    text = '<think>maybe [A] or {"x": [1]} hmm</think>\n[{"id":"a","verdict":"B","reason":"r"}]'
+    assert rj.parse_response(text, ["a"]) == {"a": ("B", "r")}
+    multi = "<think>\nline [1]\nline ]</think>[{\"id\":\"a\",\"verdict\":\"tie\"}]"
+    assert rj.parse_response(multi, ["a"])["a"][0] == "tie"
+
+
 def test_round1_batches_blind_payload_and_files(setup):
     prov = FakeProvider(prefer="X")
     summary = rj.run(setup, prov)

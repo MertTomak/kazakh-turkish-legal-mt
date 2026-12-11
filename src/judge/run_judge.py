@@ -98,7 +98,8 @@ def load_items(args) -> tuple[list[dict], dict[str, dict]]:
 
 def parse_response(text: str, expected_ids: list[str]) -> dict[str, tuple[str, str]]:
     """Parse the judge answer into {id: (verdict, reason)} or raise ParseError."""
-    text = text.strip()
+    # reasoning models (e.g. qwen3 on Ollama) may put a <think>...</think> block before the answer
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
     try:
         data = json.loads(text)
