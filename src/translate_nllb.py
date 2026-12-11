@@ -301,6 +301,12 @@ def main(argv: list[str] | None = None) -> None:
         rows = rows[: args.limit]
     out = args.out or prediction_path(system, seed, args.split)
 
+    import torch  # noqa: PLC0415
+
+    if not args.cpu and not torch.cuda.is_available():
+        sys.exit("no CUDA GPU visible to PyTorch; fix the driver/power setting, "
+                 "or pass --cpu to run (very slowly) on the CPU")
+
     checkpoint = args.checkpoint or MODEL_ID
     revision = None if args.checkpoint else REVISION
     print(f"{system}: loading {checkpoint}", file=sys.stderr)
