@@ -1,0 +1,30 @@
+{"id": "LD014303LD", "verdict": "tie", "reason": "Both distort key terms; neither preserves exact meaning.", "parse_failed": false}
+{"id": "LD007227LD", "verdict": "tie", "reason": "Both misinterpret \"idari ceza\" and numeric values.", "parse_failed": false}
+{"id": "LD000001LD", "verdict": "tie", "reason": "Both translations misplace subject and verb; facts lost.", "parse_failed": false}
+{"id": "LD015541LD", "verdict": "tie", "reason": "Both lose negation and numeric details.", "parse_failed": false}
+{"id": "LD007267LD", "verdict": "tie", "reason": "Both distort \"action (inaction)\" and penalty amounts.", "parse_failed": false}
+{"id": "LD015942LD", "verdict": "tie", "reason": "Both misrepresent penalty duration and wording.", "parse_failed": false}
+{"id": "LD006200LD", "verdict": "tie", "reason": "Both lose negation and duration details.", "parse_failed": false}
+{"id": "LD001215LD", "verdict": "tie", "reason": "Both misstate penalty amount and structure.", "parse_failed": false}
+{"id": "LD019958LD", "verdict": "tie", "reason": "Both misplace parties and verb; facts unclear.", "parse_failed": false}
+{"id": "LD009290LD", "verdict": "tie", "reason": "Both distort penalty amount and structure.", "parse_failed": false}
+{"id": "LD003518LD", "verdict": "review", "reason": "Both translations distort numbers and terms; unclear which is correct.", "parse_failed": false}
+{"id": "LD010614LD", "verdict": "review", "reason": "Both translations misrepresent 'two hundred monthly' and use wrong terms.", "parse_failed": false}
+{"id": "LD004629LD", "verdict": "review", "reason": "Both translations confuse 'twenty' and 'forty' and misstate roles.", "parse_failed": false}
+{"id": "LD005417LD", "verdict": "review", "reason": "Both translations misrepresent 'fifteen monthly' and use wrong phrasing.", "parse_failed": false}
+{"id": "LD015519LD", "verdict": "review", "reason": "Both translations misstate 'seven monthly' and have grammatical errors.", "parse_failed": false}
+{"id": "LD015034LD", "verdict": "review", "reason": "Both translations misrepresent 'one hundred monthly' and use wrong wording.", "parse_failed": false}
+{"id": "LD000024LD", "verdict": "review", "reason": "Both translations distort 'two hundred monthly' and have errors.", "parse_failed": false}
+{"id": "LD000002LD", "verdict": "review", "reason": "Both translations change meaning of qualifications and use incorrect terms.", "parse_failed": false}
+{"id": "LD006598LD", "verdict": "review", "reason": "Both translations misstate 'one hundred monthly' and have errors.", "parse_failed": false}
+{"id": "LD005463LD", "verdict": "review", "reason": "Both translations misrepresent multiple amounts and roles.", "parse_failed": false}
+{"id": "LD003658LD", "verdict": "A", "reason": "Preserves \"one year after administrative penalty\" and exact penalty amount.", "parse_failed": false}
+{"id": "LD009118LD", "verdict": "A", "reason": "Keeps \"after administrative penalty\" and 30‑month penalty; B misplaces order.", "parse_failed": false}
+{"id": "LD008465LD", "verdict": "A", "reason": "Accurately reflects 15‑month penalty after penalty; B repeats wording.", "parse_failed": false}
+{"id": "LD009531LD", "verdict": "A", "reason": "Includes (non‑action) and correct 15‑month penalty; B omits non‑action.", "parse_failed": false}
+{"id": "LD001913LD", "verdict": "A", "reason": "Specifies auditor and 200‑month penalty; B uses \"watchman\" incorrectly.", "parse_failed": false}
+{"id": "LD003244LD", "verdict": "A", "reason": "Keeps 15‑month penalty and correct article; B repeats phrase.", "parse_failed": false}
+{"id": "LD000023LD", "verdict": "B", "reason": "B correctly states full location and refusal to extend; A misplaces clauses.", "parse_failed": false}
+{"id": "LD005188LD", "verdict": "B", "reason": "Accurately distinguishes 100‑month for officials and 200‑month for legal persons; A misstates.", "parse_failed": false}
+{"id": "LD013868LD", "verdict": "B", "reason": "Correctly states 300‑month penalty for legal person; A uses \"torture\" incorrectly.", "parse_failed": false}
+{"id": "LD000019LD", "verdict": "tie", "reason": "Both convey same meaning; A slightly more natural.", "parse_failed": false}

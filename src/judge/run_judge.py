@@ -193,6 +193,17 @@ def ensure_mapping(comp_dir: Path, args, ids: list[str]) -> dict:
     return mapping
 
 
+def drop_parse_failed(path: Path) -> int:
+    """Remove rows stored as parse failures so a rerun asks for those items again."""
+    if not path.exists():
+        return 0
+    rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    keep = [r for r in rows if not r.get("parse_failed")]
+    if len(keep) != len(rows):
+        path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep), encoding="utf-8")
+    return len(rows) - len(keep)
+
+
 def update_meta(out_dir: Path, args, provider: Provider, prompt_path: Path, n_items: int,
                 n_requests: int, n_retries: int) -> None:
     path = out_dir / "judge_meta.json"
@@ -203,6 +214,7 @@ def update_meta(out_dir: Path, args, provider: Provider, prompt_path: Path, n_it
         "prompt_version": prompt_path.stem,
         "prompt_sha256": hashlib.sha256(prompt_path.read_bytes()).hexdigest(),
         "items_per_request": args.batch_size, "temperature": TEMPERATURE,
+        "provider_settings": getattr(provider, "settings", lambda: {})(),
     })
     prev = meta["rounds"].get(str(args.round), {"n_requests": 0, "n_parse_retries": 0})
     meta["rounds"][str(args.round)] = {
@@ -241,6 +253,8 @@ def run(args, provider: Provider, sleep=time.sleep) -> dict:
     prompt_path = Path(args.prompt)
     system = build_system_prompt(prompt_path, args.round)
     round_path = out_dir / f"round{args.round}.jsonl"
+    if args.retry_parse_failed:
+        drop_parse_failed(round_path)
     done = read_round(round_path)
     todo = [i for i in items if i["id"] not in done]
     random.Random(f"{args.seed}:round{args.round}:{len(done)}").shuffle(todo)
@@ -271,8 +285,9 @@ def run(args, provider: Provider, sleep=time.sleep) -> dict:
     update_meta(out_dir, args, provider, prompt_path, len(done), n_requests, n_retries)
     n_conflicts = None
     if args.round == 3 and not stopped:
-        n_conflicts = write_conflicts(out_dir, mapping, ids)
-    return {"done": len(done), "total": len(ids), "stopped": stopped,
+        # all mapped ids, not only this run's: the file must cover every run of the comparison
+        n_conflicts = write_conflicts(out_dir, mapping, sorted(mapping["round1"]))
+    return {"done": len(set(done) & set(ids)), "total": len(ids), "stopped": stopped,
             "requests": n_requests, "parse_retries": n_retries, "conflicts": n_conflicts}
 
 
@@ -293,6 +308,8 @@ def parse_args(argv=None):
     p.add_argument("--batch-size", type=int, default=10)
     p.add_argument("--max-retries", type=int, default=MAX_RETRIES)
     p.add_argument("--sleep", type=float, default=0.0, help="seconds to wait between requests")
+    p.add_argument("--retry-parse-failed", action="store_true",
+                   help="drop rows stored as parse failures first, so those items are asked again")
     p.add_argument("--limit", type=int, default=0, help="only the first N ids (smoke tests)")
     p.add_argument("--prompt", default="prompts/judge_v1.txt")
     p.add_argument("--data-dir", default="data/clean")

@@ -1,0 +1,32 @@
+{
+ "rounds": {
+  "1": {
+   "n_items": 300,
+   "n_requests": 17,
+   "n_parse_retries": 2,
+   "date": "2026-12-12"
+  },
+  "2": {
+   "n_items": 300,
+   "n_requests": 16,
+   "n_parse_retries": 1,
+   "date": "2026-12-12"
+  },
+  "3": {
+   "n_items": 300,
+   "n_requests": 17,
+   "n_parse_retries": 2,
+   "date": "2026-12-12"
+  }
+ },
+ "judge": "J1",
+ "provider": "gemini",
+ "vendor": "Google",
+ "model": "gemini-3.8-flash",
+ "comparison": "nllb600m_direct__vs__nllb600m_pivot_en",
+ "prompt_version": "judge_v1",
+ "prompt_sha256": "a60bf6fccb6aacbed94d4fba57edcb792b36293a5e8bbb0d07ac44fffb48368e",
+ "items_per_request": 20,
+ "temperature": 0,
+ "provider_settings": {}
+}

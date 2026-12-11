@@ -1,0 +1,244 @@
+{
+  "nllb600m_direct__vs__nllb600m_pivot_en": {
+    "systems": [
+      "nllb600m_direct",
+      "nllb600m_pivot_en"
+    ],
+    "judges": {
+      "gemini": {
+        "n": 300,
+        "position_flips": 55,
+        "position_flip_rate": 0.18333333333333332,
+        "missing_round2": 0,
+        "decisions": {
+          "nllb600m_pivot_en": 123,
+          "nllb600m_direct": 92,
+          "review": 66,
+          "tie": 19
+        },
+        "judge_code": "J1",
+        "vendor": "Google",
+        "model": "gemini-3.8-flash",
+        "prompt_version": "judge_v1",
+        "wins": {
+          "nllb600m_direct": 92,
+          "nllb600m_pivot_en": 123,
+          "tie": 19,
+          "review": 66
+        },
+        "win_rate_of_decided": {
+          "nllb600m_direct": 0.42790697674418604,
+          "nllb600m_pivot_en": 0.5720930232558139
+        },
+        "review_share": 0.22,
+        "per_round": {
+          "1": {
+            "nllb600m_pivot_en": 142,
+            "nllb600m_direct": 114,
+            "review": 22,
+            "tie": 22
+          },
+          "2": {
+            "nllb600m_pivot_en": 141,
+            "nllb600m_direct": 113,
+            "review": 20,
+            "tie": 26
+          },
+          "3": {
+            "nllb600m_pivot_en": 150,
+            "nllb600m_direct": 105,
+            "tie": 26,
+            "review": 19
+          }
+        },
+        "n_round3": 300,
+        "n_conflicts": 13,
+        "conflict_ids": [
+          "LD007088LD",
+          "LD009860LD",
+          "LD015868LD",
+          "LD019921LD",
+          "LD028714LD",
+          "LD037241LD",
+          "LD048719LD",
+          "LD055997LD",
+          "LD058805LD",
+          "LD062936LD",
+          "LD063069LD",
+          "LD067927LD",
+          "LD071589LD"
+        ],
+        "parse_failures": 0
+      },
+      "groq": {
+        "n": 300,
+        "position_flips": 102,
+        "position_flip_rate": 0.34,
+        "missing_round2": 0,
+        "decisions": {
+          "nllb600m_pivot_en": 78,
+          "nllb600m_direct": 51,
+          "tie": 66,
+          "review": 105
+        },
+        "judge_code": "J2",
+        "vendor": "OpenAI",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "judge_v1",
+        "wins": {
+          "nllb600m_direct": 51,
+          "nllb600m_pivot_en": 78,
+          "tie": 66,
+          "review": 105
+        },
+        "win_rate_of_decided": {
+          "nllb600m_direct": 0.3953488372093023,
+          "nllb600m_pivot_en": 0.6046511627906976
+        },
+        "review_share": 0.35,
+        "per_round": {
+          "1": {
+            "tie": 104,
+            "nllb600m_pivot_en": 100,
+            "nllb600m_direct": 75,
+            "review": 21
+          },
+          "2": {
+            "nllb600m_pivot_en": 111,
+            "tie": 95,
+            "review": 12,
+            "nllb600m_direct": 82
+          },
+          "3": {
+            "nllb600m_pivot_en": 103,
+            "nllb600m_direct": 78,
+            "review": 17,
+            "tie": 102
+          }
+        },
+        "n_round3": 300,
+        "n_conflicts": 41,
+        "conflict_ids": [
+          "LD001302LD",
+          "LD001623LD",
+          "LD005330LD",
+          "LD008411LD",
+          "LD008425LD",
+          "LD009821LD",
+          "LD009860LD",
+          "LD010877LD",
+          "LD012045LD",
+          "LD012890LD",
+          "LD014738LD",
+          "LD018920LD",
+          "LD019411LD",
+          "LD021944LD",
+          "LD023067LD",
+          "LD027454LD",
+          "LD028714LD",
+          "LD029890LD",
+          "LD031671LD",
+          "LD032586LD",
+          "LD032826LD",
+          "LD032974LD",
+          "LD036617LD",
+          "LD037449LD",
+          "LD043149LD",
+          "LD046779LD",
+          "LD046996LD",
+          "LD048488LD",
+          "LD049605LD",
+          "LD053949LD",
+          "LD056862LD",
+          "LD059102LD",
+          "LD061921LD",
+          "LD063061LD",
+          "LD064156LD",
+          "LD068724LD",
+          "LD068867LD",
+          "LD069467LD",
+          "LD071606LD",
+          "LD074675LD",
+          "LD075252LD"
+        ],
+        "parse_failures": 0
+      }
+    },
+    "inter_judge": {
+      "gemini|groq": {
+        "all_labels": {
+          "n": 300,
+          "kappa": 0.33807196801421585,
+          "kappa_ci95": [
+            0.26692493778422577,
+            0.4067642344028416
+          ],
+          "agreement": 0.5033333333333333,
+          "confusion": {
+            "nllb600m_pivot_en": {
+              "nllb600m_pivot_en": 63,
+              "tie": 19,
+              "nllb600m_direct": 6,
+              "review": 35
+            },
+            "nllb600m_direct": {
+              "nllb600m_direct": 39,
+              "review": 34,
+              "tie": 15,
+              "nllb600m_pivot_en": 4
+            },
+            "review": {
+              "tie": 16,
+              "review": 33,
+              "nllb600m_pivot_en": 11,
+              "nllb600m_direct": 6
+            },
+            "tie": {
+              "tie": 16,
+              "review": 3
+            }
+          }
+        },
+        "systems_only": {
+          "n": 112,
+          "kappa": 0.8128967591045773,
+          "kappa_ci95": [
+            0.7028052786127972,
+            0.9090909090909092
+          ],
+          "agreement": 0.9107142857142857,
+          "confusion": {
+            "nllb600m_pivot_en": {
+              "nllb600m_pivot_en": 63,
+              "nllb600m_direct": 6
+            },
+            "nllb600m_direct": {
+              "nllb600m_direct": 39,
+              "nllb600m_pivot_en": 4
+            }
+          }
+        }
+      }
+    },
+    "council": {
+      "members": [
+        "gemini",
+        "groq"
+      ],
+      "decisions": {
+        "nllb600m_pivot_en": 63,
+        "nllb600m_direct": 39,
+        "review": 182,
+        "tie": 16
+      },
+      "wins": {
+        "nllb600m_direct": 39,
+        "nllb600m_pivot_en": 63,
+        "tie": 16,
+        "review": 182
+      },
+      "review_share": 0.6066666666666667,
+      "n_items": 300
+    }
+  }
+}

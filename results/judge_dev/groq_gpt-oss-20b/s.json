@@ -1,0 +1,49 @@
+{
+  "nllb600m_direct__vs__nllb600m_pivot_en": {
+    "systems": [
+      "nllb600m_direct",
+      "nllb600m_pivot_en"
+    ],
+    "judges": {
+      "groq": {
+        "n": 30,
+        "position_flips": 18,
+        "position_flip_rate": 0.6,
+        "missing_round2": 0,
+        "decisions": {
+          "review": 26,
+          "tie": 4
+        },
+        "judge_code": "J2",
+        "vendor": "OpenAI",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": "judge_v1",
+        "wins": {
+          "nllb600m_direct": 0,
+          "nllb600m_pivot_en": 0,
+          "tie": 4,
+          "review": 26
+        },
+        "win_rate_of_decided": null,
+        "review_share": 0.8666666666666667,
+        "per_round": {
+          "1": {
+            "review": 20,
+            "tie": 10
+          },
+          "2": {
+            "tie": 11,
+            "review": 10,
+            "nllb600m_pivot_en": 6,
+            "nllb600m_direct": 3
+          }
+        },
+        "n_round3": 0,
+        "n_conflicts": 0,
+        "conflict_ids": [],
+        "parse_failures": 0
+      }
+    },
+    "inter_judge": {}
+  }
+}

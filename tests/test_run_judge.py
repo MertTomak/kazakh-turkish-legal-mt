@@ -54,7 +54,7 @@ def setup(tmp_path):
         judge="gemini", a="sysx", b="sysy", split="test", ids=None, round=1,
         comparison="sysx__vs__sysy", vendor="Google", seed=13, seed_a=0, seed_b=0,
         batch_size=10, max_retries=3, sleep=0, limit=0, prompt=str(prompt),
-        data_dir=str(data), pred_dir=str(pred), out_root=str(tmp_path / "out"),
+        data_dir=str(data), pred_dir=str(pred), out_root=str(tmp_path / "out"), retry_parse_failed=False,
     )
 
 
@@ -204,3 +204,34 @@ def test_ids_file_selects_subset(setup, tmp_path):
 def test_vendor_required_for_groq():
     with pytest.raises(SystemExit):
         rj.parse_args(["--judge", "groq", "--a", "x", "--b", "y", "--split", "dev", "--round", "1"])
+
+
+def test_conflicts_cover_all_runs_and_done_counts_only_this_run(setup, tmp_path):
+    # run 1: items 0-9 in all three rounds (round 3 disagrees); run 2: items 10-24 the same way
+    first, second = tmp_path / "a.txt", tmp_path / "b.txt"
+    first.write_text("\n".join(f"i{k:03d}" for k in range(10)) + "\n")
+    second.write_text("\n".join(f"i{k:03d}" for k in range(10, N)) + "\n")
+    # the mapping must exist for every id from the first run on (as in the real runs)
+    rj.ensure_mapping(rj.Path(setup.out_root) / setup.comparison, setup, [f"i{k:03d}" for k in range(N)])
+    results = []
+    for ids in (first, second):
+        setup.ids = str(ids)
+        for rnd, pref in ((1, "X"), (2, "X"), (3, "Y")):
+            setup.round = rnd
+            results.append(rj.run(setup, FakeProvider(prefer=pref)))
+    assert results[0]["done"] == 10 and results[3]["done"] == N - 10  # only the items of that run
+    rows = (rj.Path(setup.out_root) / "sysx__vs__sysy" / "gemini" / "conflicts.tsv").read_text().splitlines()
+    assert len(rows) == N + 1  # header + every item of both runs
+
+
+def test_retry_parse_failed_asks_those_items_again(setup):
+    setup.limit = 10
+    bad = FakeProvider(replies=["bad"] * 4)
+    assert rj.run(setup, bad)["parse_retries"] == 3
+    assert all(r["parse_failed"] for r in lines(setup, 1))
+    # without the flag the failed rows count as done
+    assert rj.run(setup, FakeProvider(prefer="X"))["requests"] == 0
+    setup.retry_parse_failed = True
+    summary = rj.run(setup, FakeProvider(prefer="X"))
+    assert summary["requests"] == 1 and summary["done"] == 10
+    assert not any(r["parse_failed"] for r in lines(setup, 1))

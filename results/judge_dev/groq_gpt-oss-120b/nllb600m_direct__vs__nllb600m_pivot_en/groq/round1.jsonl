@@ -1,0 +1,30 @@
+{"id": "LD005463LD", "verdict": "B", "reason": "Preserves amounts and parties; more natural legal phrasing.", "parse_failed": false}
+{"id": "LD001215LD", "verdict": "A", "reason": "Accurately states 15‑month fine with clear legal wording.", "parse_failed": false}
+{"id": "LD006598LD", "verdict": "A", "reason": "Correctly conveys 100‑month fine; B gives wrong amount.", "parse_failed": false}
+{"id": "LD005417LD", "verdict": "B", "reason": "Accurate 15‑month fine; clearer style than A.", "parse_failed": false}
+{"id": "LD000024LD", "verdict": "A", "reason": "Correct 200‑month fine; B contains erroneous term.", "parse_failed": false}
+{"id": "LD007227LD", "verdict": "B", "reason": "Accurately states 60‑month fine for officials; A misstates penalty type.", "parse_failed": false}
+{"id": "LD008465LD", "verdict": "tie", "reason": "Both translations correctly convey 15‑month fine.", "parse_failed": false}
+{"id": "LD005188LD", "verdict": "A", "reason": "Accurately gives 100‑month for officials and 200‑month for legal entities.", "parse_failed": false}
+{"id": "LD013868LD", "verdict": "A", "reason": "Correctly states 300‑month fine for legal entity; B misuses term.", "parse_failed": false}
+{"id": "LD000001LD", "verdict": "B", "reason": "Accurately reflects verification within three days by tax authorities.", "parse_failed": false}
+{"id": "LD009290LD", "verdict": "A", "reason": "Both keep facts; A is clearer and more natural.", "parse_failed": false}
+{"id": "LD006200LD", "verdict": "A", "reason": "Accurately states 30‑month fine or up to 10‑day detention.", "parse_failed": false}
+{"id": "LD000023LD", "verdict": "A", "reason": "Correctly reflects condition and refusal to extend license.", "parse_failed": false}
+{"id": "LD014303LD", "verdict": "A", "reason": "Accurately conveys 30‑month fine for officials.", "parse_failed": false}
+{"id": "LD015034LD", "verdict": "tie", "reason": "Both preserve 100‑month fine correctly.", "parse_failed": false}
+{"id": "LD007267LD", "verdict": "B", "reason": "Correctly states 15‑month fine; A’s wording is ambiguous.", "parse_failed": false}
+{"id": "LD003518LD", "verdict": "A", "reason": "Accurately conveys 50‑month fine.", "parse_failed": false}
+{"id": "LD004629LD", "verdict": "A", "reason": "Correctly distinguishes 20 for individuals, 40 for officials.", "parse_failed": false}
+{"id": "LD000002LD", "verdict": "tie", "reason": "Both retain all required qualifications and respectfulness.", "parse_failed": false}
+{"id": "LD001913LD", "verdict": "B", "reason": "Uses correct term ‘denetçi’ (auditor) and 200‑month fine.", "parse_failed": false}
+{"id": "LD015942LD", "verdict": "A", "reason": "Preserves 40‑monthly fine, includes admin penalty context; B redundant wording.", "parse_failed": false}
+{"id": "LD009531LD", "verdict": "A", "reason": "Conveys 15‑monthly fine correctly; B wording confusing.", "parse_failed": false}
+{"id": "LD015519LD", "verdict": "B", "reason": "Clear, natural phrasing of 7‑monthly fine.", "parse_failed": false}
+{"id": "LD019958LD", "verdict": "review", "reason": "Both translations garble parties and procedure.", "parse_failed": false}
+{"id": "LD010614LD", "verdict": "A", "reason": "Accurately states 200‑monthly fine to legal entity.", "parse_failed": false}
+{"id": "LD003244LD", "verdict": "B", "reason": "Clear natural Turkish, correct 15‑monthly fine.", "parse_failed": false}
+{"id": "LD015541LD", "verdict": "A", "reason": "Correctly includes fine or up‑to‑15‑day detention.", "parse_failed": false}
+{"id": "LD003658LD", "verdict": "A", "reason": "Accurate 15‑monthly fine expression.", "parse_failed": false}
+{"id": "LD009118LD", "verdict": "A", "reason": "Correct 30‑monthly fine, simple style.", "parse_failed": false}
+{"id": "LD000019LD", "verdict": "B", "reason": "Accurately reflects deregulation cause; A reverses meaning.", "parse_failed": false}

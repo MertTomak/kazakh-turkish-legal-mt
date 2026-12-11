@@ -1,0 +1,2 @@
+judge,model,comparison,n_items,wins_nllb600m_direct,wins_nllb600m_pivot_en,wins_tie,wins_review,review_share,position_flip_rate,n_conflicts,kappa_vs_human,kappa_vs_human_systems_only
+groq,openai/gpt-oss-120b,nllb600m_direct__vs__nllb600m_pivot_en,30,5,16,2,7,0.23333333333333334,0.23333333333333334,0,,

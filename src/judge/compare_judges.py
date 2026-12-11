@@ -49,10 +49,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--b", required=True, help="root of the second run")
     p.add_argument("--rounds", nargs="+", type=int, default=[1, 2], choices=[1, 2])
     p.add_argument("--comparison", default="nllb600m_direct__vs__nllb600m_pivot_en")
-    p.add_argument("--judge", default="gemini")
+    p.add_argument("--judge", default="gemini", help="judge folder of run --a")
+    p.add_argument("--judge-b", help="judge folder of run --b (default: same as --judge)")
     args = p.parse_args(argv)
     la = labels(Path(args.a), args.comparison, args.judge, args.rounds)
-    lb = labels(Path(args.b), args.comparison, args.judge, args.rounds)
+    lb = labels(Path(args.b), args.comparison, args.judge_b or args.judge, args.rounds)
     print(json.dumps(compare(la, lb)))
     return 0
 

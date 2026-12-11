@@ -165,12 +165,11 @@ humans (section 4, calibration). The compared systems are `nllb600m_direct` and 
 | Judge | Provider | Model | Vendor | Runs on |
 |---|---|---|---|---|
 | J1 (main) | Gemini API, free key | `gemini-3.8-flash` (chosen on `dev`, see below) | Google | Zeynep |
-| J2 | Groq, free key (OpenAI-compatible API) | `TODO(Zeynep)` | `TODO` | Zeynep |
+| J2 | Groq, free key (OpenAI-compatible API) | `openai/gpt-oss-120b` (chosen on `dev`, see below) | OpenAI | Zeynep |
 | J3 | Ollama, local (OpenAI-compatible API) | `TODO(Batuhan)` | `TODO` | Batuhan's GPU |
 
 Three vendors, so the judges do not share one training history. J1 was chosen on the first 30 `dev`
-items (next section). J2 and J3 are chosen on the same items by how well they handle Kazakh source
-text (`TODO`: which models were tried and why).
+items (next section). J2 was chosen on the same items; J3 is chosen by Batuhan.
 Exact model names, dates and the prompt hash are in each `judge_meta.json`. If two judges agree on
 almost every item, the second adds nothing; the inter-judge kappa below shows whether that happens.
 
@@ -208,6 +207,25 @@ decided (`gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`: 10 of 30). Two thi
   `dev` items, round 1 with 20 items per request gave the same winner as with 10 on 27 of 30
   (`results/judge_dev/gemini-3.8-flash_batch20/`, `compare_judges --rounds 1`). `judge_meta.json`
   records `items_per_request`.
+
+### Choosing J2 (dev only, no test data)
+
+On Groq we tried `openai/gpt-oss-120b` and `openai/gpt-oss-20b` on the same first 30 `dev` items,
+rounds 1 and 2, with the same prompt (`results/judge_dev/groq_gpt-oss-*`). Both are reasoning models.
+With default settings `gpt-oss-120b` spent its whole token budget on reasoning and returned empty
+answers, so J2 runs with `reasoning_effort: low` (recorded as `provider_settings` in
+`judge_meta.json`).
+
+| 30 dev items | `gpt-oss-20b` | `gpt-oss-120b` |
+|---|---:|---:|
+| position flip rate | 0.60 | 0.23 |
+| review share of decisions | 0.87 | 0.23 |
+| wins direct / pivot_en / tie / review | 0 / 0 / 4 / 26 | 5 / 16 / 2 / 7 |
+
+`gpt-oss-20b` sent 87% of the items to review and is useless as a judge. `gpt-oss-120b` gave the
+same decision as `gemini-3.8-flash` on 18 of the 20 items where both decided. Its vendor (OpenAI)
+differs from J1 (Google). The free tier allows about 200K tokens per day per organization, so the
+real run used three keys from separate accounts in turn and 10 items per request.
 
 ### Protocol
 
@@ -264,16 +282,25 @@ python -m src.eval.calibration report --a nllb600m_direct --b nllb600m_pivot_en
 
 ### Results
 
-`TODO(Zeynep, Batuhan, 12 Dec)`: copy the numbers from `results/judge_summary.json` only.
+Numbers are copied from `results/judge_summary.json` (300 items, `nllb600m_direct` vs
+`nllb600m_pivot_en`, `judge_v1`). J3 and the council need Batuhan's Ollama run, and kappa against
+humans needs the calibration labels; both are still open (`TODO(Batuhan)`, `TODO(Zeynep)`).
 
 | Judge | Wins direct | Wins pivot | Tie | Review share | Position flip rate | Conflicts | kappa vs humans |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| J1 | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` |
-| J2 | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` |
+| J1 | 92 | 123 | 19 | 0.22 | 0.18 | 13 | `[X]` |
+| J2 | 51 | 78 | 66 | 0.35 | 0.34 | 41 | `[X]` |
 | J3 | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` |
 | Council | `[X]` | `[X]` | `[X]` | `[X]` | n/a | n/a | `[X]` |
 
-Inter-judge kappa (J1-J2, J1-J3, J2-J3): `[X]`. Did the reference change decisions (round 3)? `[X]`.
+Wins exclude `review` (J1: 66 items, J2: 105). Among the decided items J1 prefers the pivot in 57%
+and J2 in 60%. J2 says `tie` far more often than J1 and is less stable under the A/B swap.
+
+Inter-judge kappa J1-J2: 0.34 (95% CI 0.27-0.41, agreement 0.50) over all four labels, but 0.81
+(95% CI 0.70-0.91, agreement 0.91, n=112) on the items where both picked a system. They disagree
+mostly on whether an item is a tie or needs review, not on which system is better. J1-J3 and J2-J3:
+`[X]`. Did the reference change decisions (round 3)? J1 contradicted its own round 1-2 decision on
+13 items and J2 on 41; the items are in each judge's `conflicts.tsv` for bilingual reading.
 Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Batuhan)`.
 
 ### Limits of the judges

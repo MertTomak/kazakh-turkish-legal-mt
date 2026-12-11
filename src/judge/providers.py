@@ -2,7 +2,8 @@
 
 Keys are read from environment variables only:
   GEMINI_API_KEYS  comma separated list (several keys share the quota)
-  GROQ_API_KEY
+  GROQ_API_KEYS    comma separated list, one key per Groq account (limits are per organization)
+  GROQ_API_KEY     a single key (also used when GROQ_API_KEYS is set)
 Ollama needs no key (local OpenAI-compatible server).
 """
 
@@ -92,40 +93,65 @@ class GeminiProvider(Provider):
 
 
 class OpenAICompatibleProvider(Provider):
-    """Groq and Ollama both speak the OpenAI chat API."""
+    """Groq and Ollama both speak the OpenAI chat API.
 
-    def __init__(self, name: str, model: str, base_url: str, api_key: str, max_rate_retries: int = 5):
+    api_key may be one key or a list. With several keys (Groq, one per account because the free
+    limits are per organization) a rate-limit error moves on to the next key at once; only when
+    every key has been tried is there a pause, and after a few rounds of that the run stops.
+    """
+
+    def __init__(self, name: str, model: str, base_url: str, api_key, max_rate_retries: int = 5):
         from openai import OpenAI
 
+        keys = [api_key] if isinstance(api_key, str) else list(api_key)
+        if not keys:
+            raise ValueError("no API key given")
         self.name = name
         self.model = model
-        self._client = OpenAI(base_url=base_url, api_key=api_key)
+        self._clients = [OpenAI(base_url=base_url, api_key=k, max_retries=0 if len(keys) > 1 else 2) for k in keys]
+        self._idx = 0
         self._max_rate_retries = max_rate_retries
 
     def _extra_kwargs(self) -> dict:
         """Ollama: switch reasoning off. A reasoning model (qwen3) otherwise spends thousands
         of tokens per 10-item request and the JSON answer often does not arrive."""
-        return {"extra_body": {"think": False}} if self.name == "ollama" else {}
+        return {"extra_body": self.settings()} if self.settings() else {}
+
+    def settings(self) -> dict:
+        """Provider-specific request settings, stored in judge_meta.json.
+
+        ollama: thinking off (see above).
+        groq + gpt-oss: reasoning_effort=low. With the default effort the model spends its whole
+        completion budget on reasoning (finish_reason=length) and returns an empty answer.
+        """
+        if self.name == "ollama":
+            return {"think": False}
+        if self.name == "groq" and self.model.startswith("openai/gpt-oss"):
+            return {"reasoning_effort": "low"}
+        return {}
 
     def complete(self, system: str, user: str) -> str:
         from openai import RateLimitError
 
+        n = len(self._clients)
         for attempt in range(1, self._max_rate_retries + 1):
-            try:
-                resp = self._client.chat.completions.create(
-                    model=self.model,
-                    temperature=TEMPERATURE,
-                    messages=[
-                        {"role": "system", "content": system},
-                        {"role": "user", "content": user},
-                    ],
-                    **self._extra_kwargs(),
-                )
-                return resp.choices[0].message.content or ""
-            except RateLimitError as exc:
-                if attempt == self._max_rate_retries:
-                    raise QuotaExhausted(f"{self.name} rate limit") from exc
-                time.sleep(20 * attempt)
+            for _ in range(n):  # try every key once before pausing
+                try:
+                    resp = self._clients[self._idx].chat.completions.create(
+                        model=self.model,
+                        temperature=TEMPERATURE,
+                        messages=[
+                            {"role": "system", "content": system},
+                            {"role": "user", "content": user},
+                        ],
+                        **self._extra_kwargs(),
+                    )
+                    return resp.choices[0].message.content or ""
+                except RateLimitError:
+                    self._idx = (self._idx + 1) % n
+            if attempt == self._max_rate_retries:
+                raise QuotaExhausted(f"{self.name} rate limit")
+            time.sleep(20 * attempt)
         raise QuotaExhausted(f"{self.name} rate limit")  # pragma: no cover
 
 
@@ -141,10 +167,12 @@ def build_provider(judge: str, model: str | None) -> Provider:
             raise SystemExit("Set GEMINI_API_KEYS (comma separated) in the environment")
         return GeminiProvider(model, keys)
     if judge == "groq":
-        key = os.environ.get("GROQ_API_KEY")
-        if not key:
-            raise SystemExit("Set GROQ_API_KEY in the environment")
-        return OpenAICompatibleProvider("groq", model, GROQ_URL, key)
+        keys = [k.strip() for k in (os.environ.get("GROQ_API_KEYS", "") + "," + os.environ.get("GROQ_API_KEY", "")).split(",")
+                if k.strip()]
+        keys = list(dict.fromkeys(keys))  # drop duplicates, keep order
+        if not keys:
+            raise SystemExit("Set GROQ_API_KEYS (comma separated, one per account) or GROQ_API_KEY")
+        return OpenAICompatibleProvider("groq", model, GROQ_URL, keys)
     if judge == "ollama":
         url = os.environ.get("OLLAMA_BASE_URL", DEFAULT_OLLAMA_URL)
         return OpenAICompatibleProvider("ollama", model, url, "ollama")
