@@ -117,6 +117,22 @@ def test_rule_6_ignores_missing_witness(cfg):
     assert clean.rule_6(row(en="", ru=""), cfg)[0] == KEEP
 
 
+def test_rule_6_length_alone_never_drops(cfg):
+    # both witnesses far too long for tr, but the numbers agree: flag, not drop
+    r = row(en=GOOD["en"] + " " + GOOD["en"], ru=GOOD["ru"] + " " + GOOD["ru"])
+    action, detail = clean.rule_6(r, cfg)
+    assert action == FLAG and detail.startswith("both witnesses disagree")
+    # the same with a rule 4 flag: still kept
+    r[clean.LENGTH_FLAG] = True
+    assert clean.rule_6(r, cfg)[0] == FLAG
+
+
+def test_rule_6_rule4_flag_plus_one_number_witness_drops(cfg):
+    r = row(en=GOOD["en"].replace("2020", "2019"))
+    r[clean.LENGTH_FLAG] = True
+    assert clean.rule_6(r, cfg)[0] == DROP
+
+
 def test_log_counts_add_up(cfg):
     raw = [GOOD, dict(GOOD, id="2", tr=""), dict(GOOD, id="3", tr=GOOD["tr"].replace("2020", "1999")),
            dict(GOOD, id="4", tr=GOOD["tr"].replace(" Bu ", "  Bu​ "))]
