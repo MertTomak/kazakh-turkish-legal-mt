@@ -87,7 +87,20 @@ row is counted once; raw = kept + dropped is checked on every run. Every decisio
   ("İlaç üretimi.", "Genel oy hakkı"). Length disagreements are now only flagged.
 - **There is no rule 7.** It was an IBM Model 1 alignment score; plan v5 removed the IBM1 model,
   and the rule went with it. The other rules keep their numbers so the logs stay comparable.
-- Manual audit of rules 4 and 5 (50 rows each): `TODO(Mert, 12 Dec)`.
+- **Manual audit of rules 4 and 5.** `python -m src.data.audit sample` draws 50 rows of each rule's
+  decisions (seed 13) into `data/audit/`; every row was read against the EN and RU witnesses and marked
+  `really_wrong` yes/no with a note. `python -m src.data.audit summarize` counts them in
+  `data/audit/audit_summary.json`.
+  - Rule 4 (flag): **5 of 50** flagged rows are real translation errors (a wrong term, a missing
+    clause, a broken sentence). 45 are correct translations that are just short or long. One of the 5
+    is dropped later by rule 5; the other 4 stay in the data, so about 8% of the flagged rows that we
+    keep are bad. This supports flagging instead of dropping.
+  - Rule 5 (drop): **38 of 50** dropped rows really disagree on numbers: misaligned sentence pairs,
+    numbers left out or added by the Turkish (often from a different law version), or broken dates.
+    12 are false alarms: Roman numerals (`XXI` = 21, 3 rows), numbers written as words
+    (`он сегіз`, `yüzde on beş`, 5 rows), units (`m2`, `m3`, 2 rows), `90-шы жылдар` = 1990s and a
+    list marker `3)`. So about a quarter of rule 5's drops are correct pairs; we accept this loss
+    (under 1% of the data) to keep number errors out of the references.
 
 ### 2.3 Leakage measurement and group split
 
@@ -202,7 +215,10 @@ pip install -r requirements.txt
 python -m src.data.import_kazparc --kazparc <folder>
 python -m src.data.import_kazparc --kazparc <folder> --check   # rebuilds and compares checksums
 
-# 2. Cleaning and split: TODO(Mert)
+# 2. Cleaning and split (thresholds are already in configs/clean.yaml; refit only on purpose)
+python -m src.data.clean --fit-thresholds   # optional: refit bands on official train+valid
+python -m src.data.clean                    # clean + dedup + split + item sets -> data/clean, data/sets
+python -m src.data.diagnostic_candidates measure   # diagnostic pattern check
 # 3. Training and translation: TODO(Zeynep, Görkem)
 
 # 4. Scoring (one command per prediction file), then the table and figures
