@@ -1,0 +1,201 @@
+id	has_negation	has_obligation	numbers	ref_ok	note
+LD000511LD	1	1		1	
+LD000566LD	0	0	1;2	1	
+LD001095LD	0	0	12;28;127;886;2017	1	
+LD001118LD	0	0	1;2012	1	istisna (қоспағанда) olumsuzluk sayılmadı; TR cümle yapısı karışık ama sayılar doğru
+LD001302LD	0	0	6	1	
+LD001850LD	0	0		1	міндеттемелер = yükümlülükler (isim)
+LD002498LD	0	1		1	
+LD003118LD	1	0	42	1	koşullu olumsuzluk: geri çekilmediği sürece
+LD003283LD	0	1		1	
+LD003356LD	0	1		1	жол бермеу = önleme (sözcüksel), olumsuzluk sayılmadı
+LD003433LD	0	0	3	1	3 есе = üç kat (yazıyla)
+LD003962LD	1	1	21	1	
+LD004101LD	0	0	2;6	1	
+LD004534LD	0	0		1	міндетті төлемдер = zorunlu ödemeler (sıfat)
+LD005011LD	1	0		1	olmaması durumunda
+LD005356LD	0	0	1;4;7;20;227;461;2023	1	
+LD005506LD	0	0	294	1	
+LD005894LD	0	1		1	
+LD006170LD	1	0	3	1	sınır: 'кем емес' (-den az olmamak üzere) = TR 'minimum'
+LD006510LD	0	1		1	
+LD007294LD	0	1		1	
+LD007788LD	1	0		1	koşullu olumsuzluk; TR cümle yapısı karışık
+LD008048LD	0	0		1	міндеттер = görevler (isim)
+LD009264LD	0	0		1	retorik soru ('емес пе?!'), anlam olumlu
+LD009821LD	0	0	156	1	
+LD010611LD	1	1		1	
+LD010834LD	0	0		1	тыйым салулар = yasaklar (isim); TR sonu kopuk
+LD011249LD	0	1		1	
+LD011274LD	1	0	1;2;4;5	1	yasaklama (тыйым салынады) = TR 'yasaklamaktadır'
+LD011631LD	0	1		1	
+LD011854LD	1	0	1;3;4;5;30	1	
+LD012045LD	0	1	4	1	zorunluluk TR'de gelecek zamanla ('iade edilecektir')
+LD012491LD	0	0	30	1	
+LD012812LD	0	0	7;11;91;427;2017	1	
+LD012890LD	1	0	1;2;6	1	TR 'yerine getirilemeyebilir'
+LD012991LD	1	0		1	міндетті еңбек = zorunlu çalışma (sıfat)
+LD013053LD	0	0	10;28;268;2019	1	
+LD013513LD	0	0		1	резидент емес = yerleşik olmayan (sözcüksel)
+LD014738LD	0	1	10	1	
+LD014906LD	0	1		1	zorunluluk TR'de gelecek zamanla ('içerecektir')
+LD015372LD	0	0	2050	1	
+LD016441LD	0	0	50;2050	1	кем дегенде = en az
+LD017192LD	1	1		1	
+LD017406LD	0	1		1	zorunluluk TR'de gelecek zamanla ('yapılacaktır')
+LD017715LD	1	0	4	1	
+LD017767LD	1	0		1	sınır: 'аспайтын' (aşmayan) = TR 'fazla değildir'
+LD018298LD	0	0	23	1	
+LD018475LD	1	1		1	TR 'gerekecektir' KK'daki 'мүмкін' (olabilir) kipini düşürüyor
+LD018756LD	0	1		1	
+LD019411LD	1	1		1	
+LD020919LD	0	1		1	
+LD021967LD	0	0	2000;2008	1	міндеттемелер = yükümlülükler (isim)
+LD022125LD	0	1		1	
+LD022302LD	0	0	1;7;11;245;2014;2015	1	TR 'Anayasa Kanununun dışındadır' yanlış (KK: kanunla çıkarıldı), sayılar doğru
+LD022568LD	1	1		1	sınır: 'аспауға тиіс' (aşmamalı) = TR 'geçemez'
+LD022578LD	0	0		1	көрінбейтін = görünmez (sözcüksel)
+LD023067LD	1	0		1	olumsuz sıfat-fiil: amortismana tabi olmayan
+LD023487LD	1	1	4;703	1	TR cümle yapısı karışık ama anlam ve sayılar korunuyor
+LD023612LD	1	0		1	
+LD024927LD	1	0		1	
+LD025015LD	0	1		1	
+LD025080LD	0	1		1	кәмелетке толмаған = reşit olmayan (sözcüksel)
+LD025160LD	0	1		1	
+LD025441LD	1	0	602	1	TR sonu kopuk
+LD025648LD	0	0		1	қажетті = gerekli (sıfat)
+LD025794LD	0	0	300	1	
+LD026518LD	0	0		1	міндеттер = görevler (isim)
+LD026934LD	1	0		1	sınır: 'аспайтын' = TR 'geçmemek üzere'
+LD027287LD	0	0	5;15;19;21;24;27;2015	1	
+LD027547LD	0	1		1	міндеттенеді = taahhüt eder
+LD028087LD	0	0	200	1	
+LD029193LD	0	1		1	
+LD030054LD	1	0		1	'қажеттігі жоқ' = gerek yok: zorunluluğun olumsuzu, zorunluluk sayılmadı
+LD030276LD	0	0		1	
+LD030328LD	1	0		1	yasaklama + öngörülmeyen
+LD030704LD	0	1		1	
+LD031034LD	0	0		1	азаматтығы жоқ = vatansız (sözcüksel); TR 'para cezası' kelimesini düşürmüş
+LD032182LD	0	1		1	
+LD032334LD	0	0	2	1	
+LD032392LD	1	1		1	
+LD032586LD	0	0	2;3;157;163;174;216;217;233;242;254;278;288;297;306;322;328;362;367;378	1	istisna olumsuzluk sayılmadı; TR yapısı karışık ama bütün madde numaraları var
+LD033483LD	0	0	1;1927	1	
+LD034067LD	1	0		1	
+LD034344LD	0	1	1	1	міндеттенеді = taahhüt eder
+LD034491LD	1	0		1	
+LD034924LD	0	1		1	кем дегенде = en az
+LD035244LD	1	0		1	
+LD035492LD	1	1		1	'тиіс емес' = yapmamalı (yasak); TR gelecek zaman olumsuz ('etmeyecek')
+LD035782LD	0	0	1;2;3;5;6;7;15;63;211;262;2017;2019;2020	1	
+LD035817LD	0	0	189	1	
+LD036104LD	0	0	2;12;27;88;292;477;2019;2021	1	
+LD036174LD	1	0		1	
+LD036273LD	0	1		0	zorunluluk kayboldu: TR geniş zaman 'içerir' (KK 'қамтылуға тиіс' = içermelidir)
+LD036482LD	1	0		1	
+LD036651LD	0	1		0	zorunluluk kayboldu: TR 'tartışacak ve kabul edecek' (KK 'қажет' = gerekir)
+LD036879LD	1	0		1	TR 'Avrasya Ekonomik Birliği tarafından belirlenen şartlar' diyor, KK 'KC mevzuatı'
+LD037160LD	0	1		1	
+LD037712LD	1	0		1	
+LD038153LD	0	1	5;2050	1	
+LD038275LD	0	0	8	1	TR kaynakta olmayan 'uymak zorundadır' ekliyor
+LD038870LD	1	1		1	
+LD040219LD	1	0		1	
+LD040620LD	1	0		1	
+LD040759LD	1	0	2;1937	1	'төмен емес' (-den az olmayan) = TR 'az olmayan'; 'өнеркәсіптік емес' sözcüksel
+LD042129LD	1	0		1	
+LD042294LD	1	0		1	TR koşulu bozuyor ('ihtiyacı karşılanmıyorsa'), ama olumsuzluk duruyor
+LD042637LD	1	0		1	қажетті = gerekli (sıfat)
+LD042806LD	0	0	1;12;30;45;95;2021;2023	1	
+LD043351LD	1	0	1	1	
+LD043755LD	0	0	2021	1	TR geçmiş zaman ('belirlendi'), KK gelecek
+LD044003LD	0	0	1932	1	'өнеркәсіптік емес' sözcüksel
+LD044331LD	0	0	5;10;25	1	
+LD045625LD	0	1		1	TR eksik cümle ama 'mutlaka' zorunluluğu taşıyor
+LD046067LD	0	0		1	адамгершілікке жатпайтын = insanlık dışı (sözcüksel)
+LD046996LD	0	0	7;12;54;180;2018	1	
+LD048146LD	0	1		1	
+LD048250LD	0	1		1	
+LD048378LD	0	0	1998	1	
+LD049150LD	0	0	1;36	1	жатады = tabidir; TR 'değiştirilebilir' anlamı kaydırıyor
+LD049966LD	0	1		1	KK'da olumsuzluk yok (bağlantı olduğunda), TR 'temasa geçemediği' EN'den geliyor
+LD050242LD	0	1		1	
+LD050263LD	1	0		1	TR yapısı karışık ama 'içermiyorsa' duruyor
+LD050787LD	0	0		1	
+LD052351LD	1	1		1	zorunluluk TR'de gelecek zamanla ('teslim edilecektir')
+LD053214LD	0	1		1	
+LD053781LD	1	1		1	'міндетті емес' = zorunlu değil; zorunluluk ifadesi var, olumsuzlanmış
+LD054440LD	0	1		1	
+LD055155LD	0	1	2;5;2007;2010;2011	1	TR 'sağlanacak' (gelecek); 2,5 korunmuş
+LD055184LD	0	1		1	болдырмау/жол бермеу = önleme (sözcüksel); 'шақырады' çağrı, 'қажет' koşul içinde
+LD055755LD	1	0		1	міндетті = zorunlu (sıfat)
+LD056165LD	0	1		1	
+LD056225LD	1	0	3	1	'кешіктірмей' = geciktirmeden / en geç
+LD056823LD	1	0		1	TR sonu karışık ('tahkim anlaşması reddedilemez') ama olumsuzluk duruyor
+LD057220LD	0	0		1	
+LD058436LD	0	0	17;140	1	
+LD058528LD	0	1		1	soru; 'керек' = ihtiyaç
+LD058805LD	1	0		1	
+LD058977LD	1	0		1	
+LD059024LD	0	1	30;2030	1	
+LD059496LD	1	0		1	
+LD060643LD	1	0		1	
+LD060648LD	0	1	833	1	zorunluluk TR'de gelecek zamanla ('yer alacak')
+LD061921LD	1	0		1	
+LD062171LD	1	0		1	
+LD062316LD	0	1		1	міндеттенетін = taahhüt ettiği
+LD062662LD	1	0		1	
+LD062936LD	0	1		1	'қажет етіледі' = gerektirir
+LD063005LD	0	1		1	
+LD063321LD	0	0	7;18	1	кәмелетке толмаған sözcüksel
+LD063620LD	0	1		1	
+LD064558LD	0	1	2;3	1	
+LD065414LD	0	1		1	
+LD065576LD	0	0		1	'бинарлы емес' sözcüksel; қажетті sıfat; TR cümle yapısı karışık
+LD065783LD	0	1		1	
+LD066907LD	0	1		1	үкіметтік емес = sivil toplum (sözcüksel)
+LD067085LD	1	0		1	sınır: 'аспайтын' = TR 'aşmayan'
+LD067224LD	0	1		1	zorunluluk TR'de gelecek zamanla ('içerecektir')
+LD067726LD	0	0	1	1	
+LD067737LD	1	0		1	
+LD067927LD	0	1	2050	1	
+LD068816LD	1	0		1	'дұрыс емес' = yanlış
+LD068935LD	0	1		1	
+LD069219LD	0	1		1	
+LD069467LD	0	0		1	жол бермеу = önleme (sözcüksel); emir kipi
+LD069584LD	1	0		1	'тапсырмаса немесе бермесе' = etmedikçe; TR sonu karışık
+LD069817LD	1	1		1	zorunluluk TR'de gelecek zamanla ('sahip olacaktır')
+LD069917LD	0	0		1	'міндетті түрде' = mutlaka (zarf), zorunluluk değil
+LD070100LD	0	0	40	1	
+LD070364LD	1	1		1	sınır: 'кешіктірмейтін' = en geç; TR sonuna 'teslim edebilir' eklenmiş
+LD070674LD	0	1		1	'толық емес жұмыс' = yarı zamanlı (sözcüksel)
+LD071022LD	0	0	17;87;182;1999	1	тыйым салу = yasaklanması (isim, başlık)
+LD071346LD	1	0		1	'ешбір кемсітушіліксіз' = hiçbir ayrım gözetilmeksizin
+LD071592LD	1	0		1	
+LD071606LD	1	0		1	
+LD071681LD	0	0		1	орынбасарлары = yardımcıları, olumsuzluk değil (yanlış ipucu)
+LD071744LD	0	1		1	TR sonu kopuk
+LD071930LD	0	0	4	1	қайталанбау кепілдігі = tekrarlanmama garantisi (isim); TR 'iade edilmeme' yanlış
+LD072482LD	0	0	13;95;1977;2076	1	
+LD072658LD	0	1		1	міндеттенеді = taahhüt eder
+LD072857LD	0	0	1	1	ажыратылмайтын = ayrılmaz (sözcüksel)
+LD072948LD	0	0	2016	1	
+LD073105LD	1	1		1	sınır: zorunluluk TR'de 'yük ... devletin omuzlarındadır' olarak dolaylı
+LD073546LD	1	0		1	жоқтығы = olmayışı; алмау = başarısızlık
+LD073550LD	0	0		1	
+LD074361LD	1	1		0	olumsuzluk kayboldu: KK 'тұрақты мекеме құрмай' (işyeri kurmadan) TR'de yok
+LD074560LD	0	0		1	міндеттеріміз = hedeflerimiz (isim)
+LD074561LD	1	0	4;5;147;217;218;231;234;248;249	1	
+LD074572LD	0	0	2;3;6;8;9;97	1	бас тарту = reddetme (sözcüksel)
+LD074675LD	0	0		1	
+LD074892LD	0	1	1;3;4;40	1	
+LD075252LD	0	0	10;2030	1	
+LD075425LD	0	1		1	zorunluluk TR'de gelecek zamanla ('içerecektir')
+LD075452LD	1	1	31	1	
+LD075634LD	0	1		1	
+LD075922LD	1	0		1	
+LD076394LD	1	0		1	
+LD076401LD	1	0		1	
+LD076502LD	0	0	1;647	1	'аударылуға жатады' = aktarılır (tabidir), işaretli zorunluluk değil
+LD076845LD	0	0	1	1	
+LD076861LD	1	0	1;2;3;5	1	sınır: 'дұрыс қолданбау' = TR 'yanlış uygulanması'

@@ -1,4 +1,4 @@
-"""Diagnostic set: negation, obligation and numbers (plan section 4.4).
+"""Diagnostic set: negation, obligation and numbers (plan v5, sections 5 and 7).
 
 Step 1, select ~200 candidates from test.jsonl.gz and write a sheet to label by hand:
     python -m src.data.diagnostic_candidates select
@@ -10,7 +10,8 @@ Step 2, check the sheet and write the final labels:
     python -m src.data.diagnostic_candidates finalize
   -> data/diagnostic/negation_modality.tsv  (id, has_negation, has_obligation, numbers, ref_ok, note)
 
-Step 3, measure the Turkish patterns (used by src/eval/diagnostics.py) on the references:
+Step 3, measure the Turkish patterns that the evaluation uses (src/eval/diagnostics.py)
+on the references:
     python -m src.data.diagnostic_candidates measure
   -> data/diagnostic/pattern_precision.json
 
@@ -44,7 +45,10 @@ KK_NEGATION = re.compile(
     r"(?:й(?:ды|ді|тын|тін|ынша|інше|мын|мін)|у(?:ға|ге|ы|і|ына|іне|да|де|)?|ған\w*|ген\w*"
     r"|са(?:\w*)|се(?:\w*)|сқа|ске|стан|стен|ңыз|ңдар)\b"
 )
-KK_NEGATION_EXCLUDE = {"басқа", "басқаға", "басқасы"}
+# words that only look like a negative suffix: "басқа" (other), "немесе" (or),
+# "қарамастан" (regardless of), "қамау-" (arrest, detention)
+KK_NEGATION_EXCLUDE = {"басқа", "басқаға", "басқасы", "немесе", "қарамастан"}
+KK_NEGATION_EXCLUDE_PREFIXES = ("қамау",)
 KK_OBLIGATION = re.compile(r"\b(?:тиіс|міндетт\w*|қажет\w*|керек\w*)\b")
 
 # ---------------------------------------------------------------- English hints
@@ -56,8 +60,8 @@ EN_OBLIGATION = re.compile(
     r"is\s+to\s+be|are\s+to\s+be|duty|duties)\b", re.I)
 
 # ---------------------------------------------------------------- Turkish patterns
-# Single source of truth: src/eval/diagnostics.py (Batuhan) imports these after both PRs
-# are merged. Measured on the references with `measure`.
+# Used only for the sug_ref_ok hint in the candidate sheet. The evaluation uses the
+# patterns in src/eval/diagnostics.py, and `measure` scores those.
 TR_NEGATION_PATTERNS = [
     r"\bdeğil\w*",
     r"\byok(?:tur|tu|sa|ken)?\b",
@@ -88,7 +92,8 @@ TR_OBLIGATION_RE = re.compile("|".join(TR_OBLIGATION_PATTERNS))
 
 
 def kk_negation_cues(text: str) -> list[str]:
-    return [m.group() for m in KK_NEGATION.finditer(lower(text, "kk")) if m.group() not in KK_NEGATION_EXCLUDE]
+    return [m.group() for m in KK_NEGATION.finditer(lower(text, "kk"))
+            if m.group() not in KK_NEGATION_EXCLUDE and not m.group().startswith(KK_NEGATION_EXCLUDE_PREFIXES)]
 
 
 def kk_obligation_cues(text: str) -> list[str]:
@@ -192,7 +197,9 @@ def _prf(pred: list[bool], gold: list[bool]) -> dict:
 
 
 def measure(labels: Path, test_path: Path) -> dict:
-    """Patterns on the Turkish references. Gold = label is 1 and the reference keeps it (ref_ok=1)."""
+    """Evaluation patterns on the Turkish references. Gold = label is 1 and the reference keeps it (ref_ok=1)."""
+    from src.eval.diagnostics import has_negation, has_obligation  # noqa: PLC0415
+
     test = {r["id"]: r for r in read_jsonl(test_path)}
     rows = [r for r in read_tsv(labels) if r["id"] in test]
     usable = [r for r in rows if r["ref_ok"] == "1" or (r["has_negation"] == "0" and r["has_obligation"] == "0")]
@@ -200,8 +207,9 @@ def measure(labels: Path, test_path: Path) -> dict:
     result = {
         "n_labelled": len(rows),
         "n_used": len(usable),
-        "negation": _prf([tr_has_negation(t) for t in refs], [r["has_negation"] == "1" for r in usable]),
-        "obligation": _prf([tr_has_obligation(t) for t in refs], [r["has_obligation"] == "1" for r in usable]),
+        "patterns": "src/eval/diagnostics.py",
+        "negation": _prf([has_negation(t) for t in refs], [r["has_negation"] == "1" for r in usable]),
+        "obligation": _prf([has_obligation(t) for t in refs], [r["has_obligation"] == "1" for r in usable]),
         "number_match_on_references": round(
             sum(number_match(test[r["id"]]["kk"], test[r["id"]]["tr"]) for r in rows) / len(rows), 3)
         if rows else None,
