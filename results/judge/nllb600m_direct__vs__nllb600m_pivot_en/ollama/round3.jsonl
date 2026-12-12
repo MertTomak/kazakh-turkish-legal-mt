@@ -1,0 +1,300 @@
+{"id": "LD033483LD", "verdict": "A", "reason": "A, tarih ve 1927 tarihli tarih daha doğru ifade edilmiştir.", "parse_failed": false}
+{"id": "LD023487LD", "verdict": "tie", "reason": "Her iki çeviride de önemli detaylar eksik kalıyor.", "parse_failed": false}
+{"id": "LD075696LD", "verdict": "B", "reason": "B, referansla daha uyumlu ve daha doğal bir ifade sunar.", "parse_failed": false}
+{"id": "LD022302LD", "verdict": "B", "reason": "B, referansla daha uyumlu ve daha doğal bir ifade sunar.", "parse_failed": false}
+{"id": "LD004305LD", "verdict": "B", "reason": "B, referansla daha uyumlu ve daha doğal bir ifade sunar.", "parse_failed": false}
+{"id": "LD043053LD", "verdict": "A", "reason": "A, referansla daha uyumlu ve daha doğal bir ifade sunar.", "parse_failed": false}
+{"id": "LD014110LD", "verdict": "B", "reason": "B, referansla daha uyumlu ve daha doğal bir ifade sunar.", "parse_failed": false}
+{"id": "LD012739LD", "verdict": "A", "reason": "A, referansla daha uyumlu ve daha doğal bir ifade sunar.", "parse_failed": false}
+{"id": "LD063155LD", "verdict": "B", "reason": "B, referansla daha uyumlu ve daha doğal bir ifade sunar.", "parse_failed": false}
+{"id": "LD032248LD", "verdict": "B", "reason": "B, referansla daha uyumlu ve daha doğal bir ifade sunar.", "parse_failed": false}
+{"id": "LD076093LD", "verdict": "A", "reason": "A, 'Taraf' kelimesiyle daha doğru terim kullanılmıştır.", "parse_failed": false}
+{"id": "LD041714LD", "verdict": "B", "reason": "B, dava sürecini daha doğru ve doğal bir şekilde ifade etmiştir.", "parse_failed": false}
+{"id": "LD062221LD", "verdict": "tie", "reason": "A ve B aynı ifadeyi kullanmışlar.", "parse_failed": false}
+{"id": "LD048451LD", "verdict": "review", "reason": "A ve B çok uzun ve karışık, anlamını kaybetmişler.", "parse_failed": false}
+{"id": "LD058332LD", "verdict": "B", "reason": "B, 'bir Devlet'in gemisinde' ifadesi daha doğru.", "parse_failed": false}
+{"id": "LD005356LD", "verdict": "B", "reason": "B, tarih ve kanun numarasını daha doğru ifade etmiştir.", "parse_failed": false}
+{"id": "LD065109LD", "verdict": "B", "reason": "B, 'arama yapılabilir' ifadesi daha doğal.", "parse_failed": false}
+{"id": "LD062936LD", "verdict": "A", "reason": "A, ifade daha doğal ve akıcıdır.", "parse_failed": false}
+{"id": "LD054242LD", "verdict": "B", "reason": "B, ifade daha doğal ve akıcıdır.", "parse_failed": false}
+{"id": "LD043351LD", "verdict": "B", "reason": "B, ifade daha doğal ve akıcıdır.", "parse_failed": false}
+{"id": "LD065002LD", "verdict": "B", "reason": "B, 'kullanılır' daha doğal ve meşru hukuki ifade eder.", "parse_failed": false}
+{"id": "LD069917LD", "verdict": "B", "reason": "B, 'gelmeliyiz' daha güçlü ve meşru hukuki ifade eder.", "parse_failed": false}
+{"id": "LD067085LD", "verdict": "B", "reason": "B, 'askıya alınabilir' daha doğal ve meşru hukuki ifade eder.", "parse_failed": false}
+{"id": "LD051679LD", "verdict": "B", "reason": "B, 'özel olarak dikkat çekmesi gerektiğine dikkat çekti' daha doğal ifade eder.", "parse_failed": false}
+{"id": "LD038275LD", "verdict": "A", "reason": "A, 'gümrük deposu' daha doğru ve meşru hukuki ifade eder.", "parse_failed": false}
+{"id": "LD034065LD", "verdict": "B", "reason": "B, 'tarımsal kullanım alanları' daha doğal ve meşru hukuki ifade eder.", "parse_failed": false}
+{"id": "LD007809LD", "verdict": "B", "reason": "B, 'gözaltında bulunan anneleriyle birlikte' daha doğal ifade eder.", "parse_failed": false}
+{"id": "LD054219LD", "verdict": "tie", "reason": "Her iki çeviride de meşru hukuki ifade edilmiştir.", "parse_failed": false}
+{"id": "LD025080LD", "verdict": "B", "reason": "B, 'genç suçlularla ilgili' daha doğal ve meşru hukuki ifade eder.", "parse_failed": false}
+{"id": "LD072482LD", "verdict": "B", "reason": "B, '2076 Ekonomik ve Sosyal Konseyin kararına uygun olarak' daha doğal ifade eder.", "parse_failed": false}
+{"id": "LD007309LD", "verdict": "B", "reason": "B, 'Kamu Hizmeti Ajansı' ile referans örtüşür ve 'tam anlamıyla' ifadesi daha doğal", "parse_failed": false}
+{"id": "LD046996LD", "verdict": "B", "reason": "B, tarih formatı ve ifade daha doğru ve doğal", "parse_failed": false}
+{"id": "LD061921LD", "verdict": "tie", "reason": "Her iki çeviride temel anlam korunmuş, ancak ifade farklı", "parse_failed": false}
+{"id": "LD064454LD", "verdict": "B", "reason": "B, 'hâkimleri' ifadesi daha doğru ve referansla örtüşür", "parse_failed": false}
+{"id": "LD004881LD", "verdict": "B", "reason": "B, 'akıllıca yatırım' ifadesi daha doğal ve referansla örtüşür", "parse_failed": false}
+{"id": "LD007606LD", "verdict": "A", "reason": "A, 'yerel içeriği' ifadesi daha doğru ve referansla örtüşür", "parse_failed": false}
+{"id": "LD049825LD", "verdict": "A", "reason": "A, 'yetkili makam' ifadesi daha doğru ve referansla örtüşür", "parse_failed": false}
+{"id": "LD027945LD", "verdict": "B", "reason": "B, tarih ifadeleri daha doğru ve referansla örtüşür", "parse_failed": false}
+{"id": "LD060256LD", "verdict": "A", "reason": "A, 'tercüme' ifadesi daha doğal ve referansla örtüşür", "parse_failed": false}
+{"id": "LD042585LD", "verdict": "B", "reason": "B, 'ilk danışma' ifadesi daha doğal ve referansla örtüşür", "parse_failed": false}
+{"id": "LD034421LD", "verdict": "B", "reason": "B, 'taahhüt etmek' ile 'gerekli ve uygun önlemleri almayı taahhüt etmek' daha iyi ifade eder.", "parse_failed": false}
+{"id": "LD049171LD", "verdict": "B", "reason": "B, 'Sonsuz Toprak' ve 'Kazakistan 2050' daha doğru terimlerdir.", "parse_failed": false}
+{"id": "LD017503LD", "verdict": "B", "reason": "B, 'mülkiyetten çıkarılmamış topraklar' daha doğru ifade eder.", "parse_failed": false}
+{"id": "LD061408LD", "verdict": "A", "reason": "A, daha doğal ve daha iyi ifade eder.", "parse_failed": false}
+{"id": "LD005330LD", "verdict": "B", "reason": "B, 'yetkili, yetkili bir görevli kişi' daha doğru ifade eder.", "parse_failed": false}
+{"id": "LD038049LD", "verdict": "B", "reason": "B, 'devlet fonlarının yönetimi ve harcama verimliliğini' daha iyi ifade eder.", "parse_failed": false}
+{"id": "LD070100LD", "verdict": "B", "reason": "B, 'imalatın toplam sanayi içindeki payı' daha doğru ifade eder.", "parse_failed": false}
+{"id": "LD050787LD", "verdict": "tie", "reason": "Her iki çeviride de bazı hatalar var, ancak ikisi de yeterince doğru.", "parse_failed": false}
+{"id": "LD076882LD", "verdict": "A", "reason": "A, 'erişilebilirliği sağlamak' daha doğru ifade eder.", "parse_failed": false}
+{"id": "LD055821LD", "verdict": "B", "reason": "B, 'ayın son gününde' daha doğru ifade eder.", "parse_failed": false}
+{"id": "LD050869LD", "verdict": "A", "reason": "A, 'gerekiyor' ile daha iyi uyumlu. B, 'sağlasın' daha zayıf.", "parse_failed": false}
+{"id": "LD015464LD", "verdict": "tie", "reason": "Her ikisi de 'modern ve rekabetçi bir devlet' ifadesini doğru yansıtmakta.", "parse_failed": false}
+{"id": "LD008015LD", "verdict": "tie", "reason": "Her ikisi de 'öncelikler' ifadesini doğru yansıtmakta.", "parse_failed": false}
+{"id": "LD064156LD", "verdict": "B", "reason": "B, 'dağılmasına' ile daha doğal ve hukuki dil kullanır.", "parse_failed": false}
+{"id": "LD015512LD", "verdict": "B", "reason": "B, 'harcanan maliyetleri dahildir' ifadesi daha doğal.", "parse_failed": false}
+{"id": "LD054440LD", "verdict": "tie", "reason": "Her ikisi de 'stratejik projeler' ve 'destek mekanizmaları' ifadelerini doğru yansıtmakta.", "parse_failed": false}
+{"id": "LD077063LD", "verdict": "A", "reason": "A, 'destekliyor' daha doğal ve hukuki dil kullanır.", "parse_failed": false}
+{"id": "LD004428LD", "verdict": "B", "reason": "B, 'toplumsal kontrolü' ifadesi daha doğru ve doğal.", "parse_failed": false}
+{"id": "LD049292LD", "verdict": "B", "reason": "B, 'İlk yönlendirme' daha doğal ve hukuki dil kullanır.", "parse_failed": false}
+{"id": "LD069467LD", "verdict": "B", "reason": "B, 'cinsiyet kimliği temelinde ayrımcılık olmasın' daha doğal ve hukuki dil kullanır.", "parse_failed": false}
+{"id": "LD014969LD", "verdict": "B", "reason": "B, mevcut belgelerde değişikliklerin ve eklemelerin çevre etkisi olabileceğini daha iyi yansıtır.", "parse_failed": false}
+{"id": "LD070784LD", "verdict": "B", "reason": "B, 'braconierler' teriminin 'kaçak avcı' olarak çevrildiğini ve suç grubunun gözaltına alındığını daha doğru yansıtır.", "parse_failed": false}
+{"id": "LD014887LD", "verdict": "tie", "reason": "Her iki terim de 'özel durumlar' veya 'özel işler' anlamında kullanılabilir, ancak referans daha net bir terim kullanır.", "parse_failed": false}
+{"id": "LD014738LD", "verdict": "B", "reason": "B, 'sonsuzca geçtiğini anlamak zorundayız' ifadesi referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD050980LD", "verdict": "B", "reason": "B, 'Çerçeve İşbirliği Programı' ifadesi referansla daha uyumlu ve daha doğal bir terimdir.", "parse_failed": false}
+{"id": "LD031666LD", "verdict": "A", "reason": "A, 'Küresel Eğitim İzleme Raporu' ifadesi referansla tam olarak eşleşir.", "parse_failed": false}
+{"id": "LD013053LD", "verdict": "A", "reason": "A, 'ilk resmi yayın tarihinden itibaren on takvim günü sona erdiğinde yürürlüğe girecektir' ifadesi referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD001602LD", "verdict": "A", "reason": "A, 'tam bir şekilde entegre edilmesini sağladı' ifadesi referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD063620LD", "verdict": "B", "reason": "B, 'çalışma yoğunlaşmalı ve koordine edilmelidir' ifadesi referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD009318LD", "verdict": "review", "reason": "Her iki terim de referansla uyumsuz, daha fazla bilgi gereklidir.", "parse_failed": false}
+{"id": "LD029799LD", "verdict": "B", "reason": "B, yetkili organın kendi hakkını bildirmesi ve fırsat sunması daha doğru. A, 'onun hakkını bildirmesi' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD030328LD", "verdict": "B", "reason": "B, 'ortadan kaldırma planında öngörülmeyen katı maden madenlerin çıkarılması' ifadesi daha doğru. A, 'katı maden madenler' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD029890LD", "verdict": "tie", "reason": "Her iki çeviride de 'geçiş meseleleri' ve 'sonuçların her biri' ifadeleri hatalı. A, 'MDİ' yerine 'MDG' kullanıyor.", "parse_failed": false}
+{"id": "LD041394LD", "verdict": "A", "reason": "A, 'bütçeden ayrılmış her tengeyi elde etmesini' ifadesi daha doğru. B, 'tahsis edilmesi' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD039765LD", "verdict": "B", "reason": "B, 'konuyu ve bu Devlet tarafından uygulanabilecek tüm önlemleri belirleyen' ifadesi daha doğru. A, 'kabul edilebilecek bir konu' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD019411LD", "verdict": "B", "reason": "B, 'mahkeme oturumu protokolünde' ifadesi daha doğru. A, 'duruşma tutanakları' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD063849LD", "verdict": "B", "reason": "B, 'para-kredit politikasının teşvikçi rolünü düzeltmek' ifadesi daha doğru. A, 'para politikasının teşvik rolünü normalleştirmek' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD074361LD", "verdict": "B", "reason": "B, 'Kazakistan Cumhuriyeti'nde faaliyet gösteren mukim olmayan tüzel kişi' ifadesi daha doğru. A, 'mukim olmayan kişi' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD002563LD", "verdict": "A", "reason": "A, 'başta alt ve orta rütbeli personel olmak üzere memurların maaşları' ifadesi daha doğru. B, 'sınıf çalışanlar' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD073035LD", "verdict": "B", "reason": "B, 'Organizasyon haklarını korumak' ifadesi daha doğru. A, 'Teşkilatın haklarını korumak' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD024331LD", "verdict": "B", "reason": "B, mevzuat ihlali ve ek anlaşmalar yasaklanmasının daha doğru şekilde ifade edilmesi nedeniyle daha iyi.", "parse_failed": false}
+{"id": "LD031034LD", "verdict": "B", "reason": "B, mevzuat ihlali ve cezai sonuçların daha doğru ve doğal bir şekilde ifade edilmesi nedeniyle daha iyi.", "parse_failed": false}
+{"id": "LD048719LD", "verdict": "B", "reason": "B, üç tematik alan ve altı yön ifadesi daha doğal ve akıcı bir şekilde sunulmuştur.", "parse_failed": false}
+{"id": "LD015789LD", "verdict": "B", "reason": "B, istismar mağdurlarının ifadesi daha doğru ve doğal bir şekilde sunulmuştur.", "parse_failed": false}
+{"id": "LD036617LD", "verdict": "B", "reason": "B, duruşma öncesi tutukluluk süresi ve istismar riski ifadesi daha doğru ve doğal bir şekilde sunulmuştur.", "parse_failed": false}
+{"id": "LD005548LD", "verdict": "tie", "reason": "A ve B, tarih ifadesi açısından eşit şekilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD065736LD", "verdict": "B", "reason": "B, yerel yönetimlerin başkan seçimleri ifadesi daha doğru ve doğal bir şekilde sunulmuştur.", "parse_failed": false}
+{"id": "LD070364LD", "verdict": "B", "reason": "B, gümrük beyannamesi ve teslimat süresi ifadesi daha doğru ve doğal bir şekilde sunulmuştur.", "parse_failed": false}
+{"id": "LD069817LD", "verdict": "B", "reason": "B, müfettişle konuşma hakkının ifadesi daha doğru ve doğal bir şekilde sunulmuştur.", "parse_failed": false}
+{"id": "LD005968LD", "verdict": "B", "reason": "B, \"Nur Otan\" partisinin görevleri ifadesi daha doğru ve doğal bir şekilde sunulmuştur.", "parse_failed": false}
+{"id": "LD066298LD", "verdict": "B", "reason": "B, 'indirimden geçerlidir' ifadesi, 'kesintiye tabidir' anlamına gelir ve daha doğru terimdir.", "parse_failed": false}
+{"id": "LD046779LD", "verdict": "B", "reason": "B, 'etkili ve süreli önlemler' ifadesi, referans metindeki 'etkili ve süreli önlemler' ile daha uyumlu.", "parse_failed": false}
+{"id": "LD008411LD", "verdict": "B", "reason": "B, 'durum daha iyiye gitmedi' ifadesi, referans metnindeki 'durum hala daha iyiye doğru değişmiyor' ile daha uyumlu.", "parse_failed": false}
+{"id": "LD059775LD", "verdict": "A", "reason": "A, 'formunu belirleyen Komisyon tarafından belirlenen bir gümrük belgesinin oluşturulması' ifadesi, referans metnindeki 'şekli Komisyonca belirlenecek bir gümrük belgesi' ile daha uyumlu.", "parse_failed": false}
+{"id": "LD030276LD", "verdict": "A", "reason": "A, 'toplumsal çevresel inceleme obyekti' ifadesi, referans metnindeki 'kamu çevre uzmanlığının konusu' ile daha uyumlu.", "parse_failed": false}
+{"id": "LD012890LD", "verdict": "B", "reason": "B, 'Anayasa Kanununun 6. maddesinin 2. noktasının şartlarını yerine getiren' ifadesi, referans metnindeki 'Anayasa Kanununun 6. maddesinin 2. fıcrasındaki koşulları sağlayan' ile daha uyumlu.", "parse_failed": false}
+{"id": "LD008425LD", "verdict": "A", "reason": "A, 'Komite'nin ona ilişkin yetkisinin tanınmasını talep eden Taraf Devleti tarafından sunulduğu takdirde' ifadesi, referans metnindeki 'Komite'nin yetkisini kendisi açısından tanıyan bir beyanda bulunan bir Taraf Devlet tarafından sunulması halinde' ile daha uyumlu.", "parse_failed": false}
+{"id": "LD074365LD", "verdict": "A", "reason": "A, 'Yapımına başlayacağımız' ifadesi, referans metnindeki 'Yapımına başlayacağımız' ile tam olarak aynı.", "parse_failed": false}
+{"id": "LD020315LD", "verdict": "B", "reason": "B, 'damar içi madde kullanan kişiler (PWID)' ifadesi, referans metnindeki 'damar içi madde kullanan kişiler (PWID)' ile tam olarak aynı.", "parse_failed": false}
+{"id": "LD038722LD", "verdict": "A", "reason": "A, 'bölge bölgesinde bulunan meclislerin deputatları' ifadesi, referans metnindeki 'bölge alanlarında bulunan meclis milletvekilleri' ile daha uyumlu.", "parse_failed": false}
+{"id": "LD059616LD", "verdict": "B", "reason": "B, 'жер мен суға' деген нұсқаулықты дұрыс қамтиды, A қате түсіндірді.", "parse_failed": false}
+{"id": "LD049329LD", "verdict": "B", "reason": "B, 'тауарларды әкелу (әкету)' деген нұсқаулықты дұрыс қамтиды, A қате түсіндірді.", "parse_failed": false}
+{"id": "LD017192LD", "verdict": "B", "reason": "B, 'өз функцияларын жүзеге асырған кезде' деген нұсқаулықты дұрыс қамтиды, A қате түсіндірді.", "parse_failed": false}
+{"id": "LD008804LD", "verdict": "B", "reason": "B, 'өз азаматының қылмысқа қатысы бар деген себеппен' деген нұсқаулықты дұрыс қамтиды, A қате түсіндірді.", "parse_failed": false}
+{"id": "LD068772LD", "verdict": "tie", "reason": "A және B бірдей қате түсіндірді, өйткені 'актілердің ресми аудармасын' деген нұсқаулықты қате түсіндірді.", "parse_failed": false}
+{"id": "LD054918LD", "verdict": "B", "reason": "B, 'Солтүстік Қазақстан – Ақтөбе облысы' деген нұсқаулықты дұрыс қамтиды, A қате түсіндірді.", "parse_failed": false}
+{"id": "LD058436LD", "verdict": "B", "reason": "B, '140 этнос пен 17 конфессияның өкілдері' деген нұсқаулықты дұрыс қамтиды, A қате түсіндірді.", "parse_failed": false}
+{"id": "LD027974LD", "verdict": "B", "reason": "B, 'тұрақты даму мақсаттары бойынша статистика басқармасы' деген нұсқаулықты дұрыс қамтиды, A қате түсіндірді.", "parse_failed": false}
+{"id": "LD035298LD", "verdict": "A", "reason": "A, 'баяндамаларда' деген нұсқаулықты дұрыс қамтиды, B қате түсіндірді.", "parse_failed": false}
+{"id": "LD066907LD", "verdict": "B", "reason": "B, 'үкіметтік емес ұйымдардың мәртебесі мен құқықтары' деген нұсқаулықты дұрыс қамтиды, A қате түсіндірді.", "parse_failed": false}
+{"id": "LD042107LD", "verdict": "B", "reason": "B, 'insani olmayan' ve 'onuru ezilen' ifadelerini daha doğru şekilde yansıtmıştır.", "parse_failed": false}
+{"id": "LD056463LD", "verdict": "B", "reason": "B, 'bir dereceye kadar yukarıdaki' ifadesini daha doğru şekilde kullanmıştır.", "parse_failed": false}
+{"id": "LD040208LD", "verdict": "B", "reason": "B, 'zorla kaybetmeyi yönlendiren' ifadesini daha doğru şekilde yansıtmıştır.", "parse_failed": false}
+{"id": "LD037241LD", "verdict": "tie", "reason": "A ve B, 'birbiriyle bağlantılıdır' ifadesini aynı şekilde yansıtmıştır.", "parse_failed": false}
+{"id": "LD052453LD", "verdict": "B", "reason": "B, 'gümrük rejimine tabi mallar' ifadesini daha doğru şekilde kullanmıştır.", "parse_failed": false}
+{"id": "LD007088LD", "verdict": "A", "reason": "A, 'evlat edinme dönemindeki' ifadesini daha doğru şekilde yansıtmıştır.", "parse_failed": false}
+{"id": "LD072071LD", "verdict": "B", "reason": "B, 'kaliteli ve hızlı bir şekilde gözden geçirmesi' ifadesini daha doğru şekilde kullanmıştır.", "parse_failed": false}
+{"id": "LD002498LD", "verdict": "B", "reason": "B, 'sosyal yardım ve velayet tedbirlerine tabi' ifadesini daha doğru şekilde yansıtmıştır.", "parse_failed": false}
+{"id": "LD068724LD", "verdict": "B", "reason": "B, 'silah altına alınmaya ve çatışmalarda kullanılmaya karşı' ifadesini daha doğru şekilde kullanmıştır.", "parse_failed": false}
+{"id": "LD067927LD", "verdict": "B", "reason": "B, 'önümüzdeki hedeflerin gerçekleştirilmesine uygun' ifadesini daha doğru şekilde yansıtmıştır.", "parse_failed": false}
+{"id": "LD042896LD", "verdict": "B", "reason": "B, 'evlat edinme hakkına sahip ve uygun olduğunu belirlerse' daha iyi ifade eder.", "parse_failed": false}
+{"id": "LD001927LD", "verdict": "B", "reason": "B, 'temiz kıyafetlerin verilmesi ve yıkanması' daha doğru ve tam ifade eder.", "parse_failed": false}
+{"id": "LD024741LD", "verdict": "tie", "reason": "Her iki çeviride de 'kapsamlı entegrasyon süreçleri' ifadesi eksik.", "parse_failed": false}
+{"id": "LD001375LD", "verdict": "B", "reason": "B, 'ulumuzu güçlendirecek ve güçlendirecek' daha doğal ifade eder.", "parse_failed": false}
+{"id": "LD022776LD", "verdict": "B", "reason": "B, 'sürdürülebilir kullanım' ifadesi daha doğru ve doğal.", "parse_failed": false}
+{"id": "LD001753LD", "verdict": "review", "reason": "Her iki çeviride de 'ana dil' ifadesi eksik ve anlam kaybı var.", "parse_failed": false}
+{"id": "LD065676LD", "verdict": "B", "reason": "B, 'devletçilik çöküşünün sonucudur' daha doğal ifade eder.", "parse_failed": false}
+{"id": "LD008724LD", "verdict": "B", "reason": "B, 'önümüzdeki yıl yayınlanacak' daha doğru ifade eder.", "parse_failed": false}
+{"id": "LD017406LD", "verdict": "B", "reason": "B, 'kendi açıklamalarını ve kaygılarını yayınlamak' daha doğal ifade eder.", "parse_failed": false}
+{"id": "LD044003LD", "verdict": "B", "reason": "B, 'kendi başına 1932 Sözleşmesi'nin geçerliliğini derhal iptal etmesine neden olacaktır' daha doğal ifade eder.", "parse_failed": false}
+{"id": "LD034034LD", "verdict": "B", "reason": "B daha doğal ve hukuki ifade edilmiştir.", "parse_failed": false}
+{"id": "LD049605LD", "verdict": "B", "reason": "B daha hukuki ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD059308LD", "verdict": "B", "reason": "B daha hukuki ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD000566LD", "verdict": "B", "reason": "B daha hukuki ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD053949LD", "verdict": "B", "reason": "B daha hukuki ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD058805LD", "verdict": "B", "reason": "B daha hukuki ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD041145LD", "verdict": "B", "reason": "B daha hukuki ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD042168LD", "verdict": "B", "reason": "B daha hukuki ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD040219LD", "verdict": "B", "reason": "B daha hukuki ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD059102LD", "verdict": "B", "reason": "B daha hukuki ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD015098LD", "verdict": "B", "reason": "B, 'әкімдер' yerine 'акımlar' kullanarak daha жанжалы және дәл көрсетеді.", "parse_failed": false}
+{"id": "LD049966LD", "verdict": "B", "reason": "B, 'байланыс болған жағдайда' өзгеріп, 'телеңіс күні' түсінігін қамтиды.", "parse_failed": false}
+{"id": "LD009007LD", "verdict": "B", "reason": "B, 'нұсқама түпнұсқасына' және 'көшірмесін алғаны туралы' деген құрылымды дәл қамтиды.", "parse_failed": false}
+{"id": "LD001509LD", "verdict": "A", "reason": "A, 'емек өнімділігін' дәл қамтиды, B қате сөз түрін қолданады.", "parse_failed": false}
+{"id": "LD075213LD", "verdict": "B", "reason": "B, 'хабарлау рәсіміне қатысты факультативтік хаттамасына қосылу қажет' деген құрылымды дәл қамтиды.", "parse_failed": false}
+{"id": "LD068005LD", "verdict": "B", "reason": "B, 'екі жылда бір рет' деген құрылымды дәл қамтиды.", "parse_failed": false}
+{"id": "LD029628LD", "verdict": "A", "reason": "A, 'бәсекеге қабілетсіздік пен импорттан арыла алмай отыруымыздың себебі де осында' деген құрылымды дәл қамтиды.", "parse_failed": false}
+{"id": "LD063100LD", "verdict": "B", "reason": "B, '26-бапта аталған мемлекеттердің бәріне' деген құрылымды дәл қамтиды.", "parse_failed": false}
+{"id": "LD063061LD", "verdict": "A", "reason": "A, 'өзіміз G-Global деп атаған диалогтың жаңа түрін ұсындым' деген құрылымды дәл қамтиды.", "parse_failed": false}
+{"id": "LD071681LD", "verdict": "B", "reason": "B, 'әкімшілік құқық бұзушылық туралы істерді қарауға және әкімшілік жазалар қолдануға' деген құрылымды дәл қамтиды.", "parse_failed": false}
+{"id": "LD023612LD", "verdict": "A", "reason": "A, 'standart petrol türlerinin' ifadesini daha doğru kullanır ve 'Argus Crude' kaynak verilerine göre kullanılır ifadesi daha doğal.", "parse_failed": false}
+{"id": "LD045071LD", "verdict": "B", "reason": "B, 'GSYİH 11 kat arttı' ifadesi daha doğal ve referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD020168LD", "verdict": "tie", "reason": "Her iki çeviride temel bilgiler korunmuş, ancak A daha akıcı ve B daha teknik ifadeler kullanıyor.", "parse_failed": false}
+{"id": "LD003126LD", "verdict": "B", "reason": "B, 'potasyum' kelimesini doğru kullanır ve 'sadece veya karmaşık gübre' ifadesi daha doğal.", "parse_failed": false}
+{"id": "LD068867LD", "verdict": "B", "reason": "B, 'ortak yatırım programı' ifadesi daha doğru ve referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD047952LD", "verdict": "A", "reason": "A, 'jeolojik araştırmalar' ifadesi daha doğru ve referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD034491LD", "verdict": "B", "reason": "B, 'banka konglomeratına ana kuruluş olarak giren' ifadesi daha doğru ve referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD056823LD", "verdict": "B", "reason": "B, 'tahkim anlaşması kapsamına girmeyen konulara ilişkin kararlardan ayırmak' ifadesi daha doğru ve referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD045723LD", "verdict": "A", "reason": "A, 'soruşturmanın yürütülmesi ve güvenlik önlemlerinin uygulanması' ifadesi daha doğru ve referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD042806LD", "verdict": "B", "reason": "B, 'Kazakistan Cumhuriyeti Kanunu' ifadesi daha doğru ve referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD048312LD", "verdict": "B", "reason": "B, 'yeraltı geolojik araştırması' ifadesi daha doğru ve yasal bağlamda daha doğal.", "parse_failed": false}
+{"id": "LD055997LD", "verdict": "B", "reason": "B, 'görevi' kelimesiyle daha net ve yasal bağlamda daha doğal ifade edilmiştir.", "parse_failed": false}
+{"id": "LD057241LD", "verdict": "tie", "reason": "Her iki çeviride temel yasal kavramlar korunmuş, ancak dilin doğal akışı açısından fark yok.", "parse_failed": false}
+{"id": "LD001006LD", "verdict": "B", "reason": "B, 'temel görevleri' ifadesi daha yasal bağlamda doğal ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD073004LD", "verdict": "B", "reason": "B, 'kesin Yol Haritaları' ifadesi daha yasal bağlamda doğal ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD073144LD", "verdict": "B", "reason": "B, 'bu tür baskılardan' ifadesi daha yasal bağlamda doğal ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD034548LD", "verdict": "B", "reason": "B, 'Burabay Kulübet Bölgesi' ifadesi daha yasal bağlamda doğal ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD042397LD", "verdict": "tie", "reason": "Her iki çeviride temel yasal kavramlar korunmuş, ancak dilin doğal akışı açısından fark yok.", "parse_failed": false}
+{"id": "LD019921LD", "verdict": "B", "reason": "B, 'kendi tarafından iş girişiminin yolundaki' ifadesi daha yasal bağlamda doğal ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD059966LD", "verdict": "B", "reason": "B, 'rekabeti kısıtlayan piyasa subyektlerini' ifadesi daha yasal bağlamda doğal ve net ifade edilmiştir.", "parse_failed": false}
+{"id": "LD015868LD", "verdict": "B", "reason": "B, 'gözden kaçanlar' ifadesi daha akademik ve hukuki terimle daha uygun.", "parse_failed": false}
+{"id": "LD070102LD", "verdict": "B", "reason": "B, 'sınırlı sayıda kişi bulunmamalıdır' ifadesi daha net ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD016041LD", "verdict": "tie", "reason": "A ve B aynı ifadeyi kullanmış ve referansla aynıdır.", "parse_failed": false}
+{"id": "LD024927LD", "verdict": "B", "reason": "B, 'temyiz dilekçesi' ifadesi referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD070414LD", "verdict": "B", "reason": "B, 'yasaktan kurtarılması' ifadesi referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD008244LD", "verdict": "B", "reason": "B, 'amortismana tabi varlık grubu' ifadesi referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD072857LD", "verdict": "B", "reason": "B, 'onay belgesinin ayrılmaz bir parçası' ifadesi referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD006541LD", "verdict": "A", "reason": "A, 'niceliksel ve niteliksel göstergeler' ifadesi referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD053982LD", "verdict": "A", "reason": "A, 'engelli vatandaşlara' ifadesi referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD056164LD", "verdict": "A", "reason": "A, 'bağırsaklarda veya toprak yüzeyinde' ifadesi referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD009112LD", "verdict": "B", "reason": "B, mevzuatın жалпы түрде дұрыс және табысты түрде аударылғанын көрсетеді.", "parse_failed": false}
+{"id": "LD070111LD", "verdict": "tie", "reason": "A және B бірдей дәлелдеулерді қамтамасыз етеді.", "parse_failed": false}
+{"id": "LD045329LD", "verdict": "B", "reason": "B, тараптардың және жұмыстың дәл түрде аударылғанын көрсетеді.", "parse_failed": false}
+{"id": "LD051828LD", "verdict": "B", "reason": "B, мемлекеттік құрылымдарды дұрыс аударылғанын көрсетеді.", "parse_failed": false}
+{"id": "LD034126LD", "verdict": "A", "reason": "A, қабылданған шаралардың нәтижесін дұрыс аударылғанын көрсетеді.", "parse_failed": false}
+{"id": "LD002335LD", "verdict": "A", "reason": "A, құзыретті органдардың құқығын дұрыс аударылғанын көрсетеді.", "parse_failed": false}
+{"id": "LD019415LD", "verdict": "tie", "reason": "A және B бірдей дәлелдеулерді қамтамасыз етеді.", "parse_failed": false}
+{"id": "LD021967LD", "verdict": "A", "reason": "A, жоспарланғанынан екі жыл бұрын қызмет көрсетуін дұрыс аударылғанын көрсетеді.", "parse_failed": false}
+{"id": "LD055612LD", "verdict": "A", "reason": "A, intikam қауіпін дұрыс аударылғанын көрсетеді.", "parse_failed": false}
+{"id": "LD011172LD", "verdict": "B", "reason": "B, шағым берілген адамның аты мен тегін дұрыс аударылғанын көрсетеді.", "parse_failed": false}
+{"id": "LD043149LD", "verdict": "B", "reason": "B, 'prosedürel anlaşma başlatmak' ifadesi daha doğru. A, 'prosedürel anlaşma yapmaları' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD014916LD", "verdict": "A", "reason": "A, 'şikayeti tatmin etmeden bırakma kararı' ifadesi daha doğru. B, 'şikâyeti memnun bırakmaya karar verir' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD034566LD", "verdict": "B", "reason": "B, 'yenilikçi klüsterlerin altyapısının geliştirilmesi' ifadesi daha doğru. A, 'yenilikçi klasterlerin altyapısını geliştirmek' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD064016LD", "verdict": "B", "reason": "B, 'devletin garantili ücretsiz tıbbi yardım için harcadığı harcamalar' ifadesi daha doğru. A, 'devlet harcamaları' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD040822LD", "verdict": "tie", "reason": "Her iki çeviride de 'emisyon normatifleri' ifadesi hatalı. Reference'da 'emisyon standartları' ifadesi doğru.", "parse_failed": false}
+{"id": "LD059865LD", "verdict": "B", "reason": "B, 'devletin yeni rolünün artık halkın kararı vermemesi' ifadesi daha doğru. A, 'devletin yeni rolünün artık halk için karar vermek olmadığını' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD074560LD", "verdict": "B", "reason": "B, 'agro- sanayi kompleksinin ürün ihracatını iki kat artırmak' ifadesi daha doğru. A, 'tarım sanayi kompleksinin ürün ihracatını iki kat artırmak' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD035073LD", "verdict": "tie", "reason": "A ve B aynı ifadeyi kullanıyor. Reference'da 'demokrasiye doğru güçlü bir adım' ifadesi doğru.", "parse_failed": false}
+{"id": "LD032826LD", "verdict": "B", "reason": "B, 'benzeri görülmemiş adımlar' ifadesi daha doğru. A, 'hiç görülmemiş adımlar' ifadesi hatalı.", "parse_failed": false}
+{"id": "LD059496LD", "verdict": "review", "reason": "Her iki çeviride de ciddi yapısal hatalar var. Reference'da daha net bir ifade var.", "parse_failed": false}
+{"id": "LD031817LD", "verdict": "B", "reason": "B, 'tarım arazisini' kullanılmayan arazi anlamında daha doğru.", "parse_failed": false}
+{"id": "LD032586LD", "verdict": "A", "reason": "A, 'telafi edici vergilerin' ifadesi referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD002138LD", "verdict": "B", "reason": "B, 'Avrasiya Ekonomik Birliği' ve 'maddelerin genel bir listesi' ifadeleri daha doğru.", "parse_failed": false}
+{"id": "LD035597LD", "verdict": "tie", "reason": "A ve B, 'başka bir örgütlemesi' ve 'başka bir yönetim biçimi' ifadeleri farklı ancak anlamda yakın.", "parse_failed": false}
+{"id": "LD073840LD", "verdict": "B", "reason": "B, 'nihai olacaktır' ifadesi referansla tam uyumlu.", "parse_failed": false}
+{"id": "LD009821LD", "verdict": "B", "reason": "B, 'Birleşmiş Milletler Sözleşmesi No 156' ifadesi referansla daha doğru.", "parse_failed": false}
+{"id": "LD000699LD", "verdict": "B", "reason": "B, 'hazırlıklı ve yetenekli' ifadesi referansla daha uyumlu.", "parse_failed": false}
+{"id": "LD016441LD", "verdict": "A", "reason": "A, 'GSYİH'sında payının en az %50' ifadesi referansla daha doğru.", "parse_failed": false}
+{"id": "LD025624LD", "verdict": "A", "reason": "A, 'Anayasa Konseyi'ne başvuru şekli ve içeriği' ifadesi referansla tam uyumlu.", "parse_failed": false}
+{"id": "LD005011LD", "verdict": "B", "reason": "B, 'özel palataya yerleştirme kararı' ifadesi referansla daha doğru.", "parse_failed": false}
+{"id": "LD068138LD", "verdict": "B", "reason": "B, yargıçın başvuruyu mahkemeye sunulan gün karar verdiğini daha doğru ifade ediyor.", "parse_failed": false}
+{"id": "LD042392LD", "verdict": "tie", "reason": "Her iki çeviride de 'plan' ve 'cesur' kavramları doğru şekilde aktarılmış, ancak ifade tarzları farklı.", "parse_failed": false}
+{"id": "LD068935LD", "verdict": "B", "reason": "B, 'talepler daha da güçlenmelidir' ifadesi, referans metindeki 'talebin de sıkılaştırılması gerekiyor' daha yakından uyumlu.", "parse_failed": false}
+{"id": "LD024165LD", "verdict": "A", "reason": "A, referans metnindeki 'duruşma öncesi uzlaşma sırasına göre' ifadesini daha doğrudan yansıtmış.", "parse_failed": false}
+{"id": "LD062316LD", "verdict": "tie", "reason": "Her iki çeviride de 'Sözleşmenin hükümlerini değiştirmeden uygulamaya' ifadesi doğru aktarılmış, ancak ifade tarzları farklı.", "parse_failed": false}
+{"id": "LD049761LD", "verdict": "B", "reason": "B, 'Profesyonel bir devlet' ifadesi referans metniyle tam olarak örtüşüyor.", "parse_failed": false}
+{"id": "LD071589LD", "verdict": "tie", "reason": "A ve B, 'Sözleşmeyi onaylayan veya ona katılan herhangi bir devletin katılımına açıktır' ifadesini doğru aktarıyor, ancak ifade tarzları farklı.", "parse_failed": false}
+{"id": "LD006639LD", "verdict": "B", "reason": "B, 'ürünle ilgili yetki sahibi kişinin talebi üzerine yerlerde geçici depolama' ifadesi referans metniyle tam olarak örtüşüyor.", "parse_failed": false}
+{"id": "LD048488LD", "verdict": "B", "reason": "B, 'Üreticiler Birliği' ifadesi referans metniyle tam olarak örtüşüyor.", "parse_failed": false}
+{"id": "LD001302LD", "verdict": "A", "reason": "A, 'bir turistin dağ kayak kurortuna gitmesi, denize gitmesinden 6 kat daha fazla para harcamasını gerektirir' ifadesi referans metniyle tam olarak örtüşüyor.", "parse_failed": false}
+{"id": "LD026518LD", "verdict": "B", "reason": "B daha iyi ifade eder, 'en acil ve önemli' ifadesi doğru aktarılmış ve cümlenin yapısı daha doğal.", "parse_failed": false}
+{"id": "LD022568LD", "verdict": "B", "reason": "B, 'saha gümrük denetimi' ifadesiyle daha doğru ve mevzuat bağlamında uygun.", "parse_failed": false}
+{"id": "LD012812LD", "verdict": "B", "reason": "B, tarih ve numaralara daha doğru yer verir ve 'on takvim günü' ifadesiyle uyumlu.", "parse_failed": false}
+{"id": "LD018920LD", "verdict": "B", "reason": "B, 'finansman modeline yerleştirilmelidir' ifadesi daha doğal ve mevzuat bağlamında uygun.", "parse_failed": false}
+{"id": "LD071606LD", "verdict": "B", "reason": "B, 'müzakere yoluyla çözümlenemeyecek' ifadesi daha doğru ve cümlenin yapısı daha doğal.", "parse_failed": false}
+{"id": "LD029879LD", "verdict": "A", "reason": "A, 'kökenleri' ifadesiyle daha doğru ve mevzuat bağlamında uygun.", "parse_failed": false}
+{"id": "LD034344LD", "verdict": "B", "reason": "B, 'zorla ya da zorunlu' ifadesiyle daha doğru ve cümlenin yapısı daha doğal.", "parse_failed": false}
+{"id": "LD019309LD", "verdict": "B", "reason": "B, 'banka hesaplarının varlığı ve numaraları' ifadesiyle daha doğru ve mevzuat bağlamında uygun.", "parse_failed": false}
+{"id": "LD036541LD", "verdict": "B", "reason": "B, 'adli muayenenin yapılmasıyla bağlantılı' ifadesiyle daha doğru ve cümlenin yapısı daha doğal.", "parse_failed": false}
+{"id": "LD041194LD", "verdict": "B", "reason": "B, tarih ve numaralara daha doğru yer verir ve 'on takvim günü' ifadesiyle uyumlu.", "parse_failed": false}
+{"id": "LD014075LD", "verdict": "B", "reason": "B, 'devlet yönetimi sistemleri güçlerini harekete geçiriyor' daha iyi ifade eder.", "parse_failed": false}
+{"id": "LD006961LD", "verdict": "B", "reason": "B, 'Merkez Bankası' ve 'ek değer vergisi' ifadeleri daha doğru.", "parse_failed": false}
+{"id": "LD063321LD", "verdict": "B", "reason": "B, 'yetkin' terimi daha uygun.", "parse_failed": false}
+{"id": "LD075682LD", "verdict": "B", "reason": "B, 'güvensiz adımlar' ve 'düşüş devam ediyor' daha doğal.", "parse_failed": false}
+{"id": "LD035043LD", "verdict": "B", "reason": "B, 'acil durumun geçerliliği' ve 'mülki zarar' ifadeleri daha doğru.", "parse_failed": false}
+{"id": "LD063869LD", "verdict": "B", "reason": "B, 'Başkan İdaresinin ve tüm Hükümet kompozisyonunun' daha doğru.", "parse_failed": false}
+{"id": "LD010877LD", "verdict": "A", "reason": "A, 'Yüksek Hızlı Bölümler Yaparak Uluslararası Taşımacılığı Sağlayan Yollarda Otomobil Yollarının Geliştirilmesi' daha doğal.", "parse_failed": false}
+{"id": "LD027937LD", "verdict": "A", "reason": "A, 'Avrasya Ekonomik Birliği'nin resmi web sitesinde yer almaktadır' daha doğru.", "parse_failed": false}
+{"id": "LD043830LD", "verdict": "B", "reason": "B, 'MDG'lerin ulusal izleme sistemi' ifadesi daha uygun.", "parse_failed": false}
+{"id": "LD074675LD", "verdict": "B", "reason": "B, 'tam olarak bilgilendirilirler' daha doğal.", "parse_failed": false}
+{"id": "LD033705LD", "verdict": "B", "reason": "B daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD018475LD", "verdict": "A", "reason": "A daha doğru ve hukuki ifade edilmiştir.", "parse_failed": false}
+{"id": "LD029306LD", "verdict": "B", "reason": "B daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD009337LD", "verdict": "B", "reason": "B daha doğru ve hukuki ifade edilmiştir.", "parse_failed": false}
+{"id": "LD009860LD", "verdict": "B", "reason": "B daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD009702LD", "verdict": "B", "reason": "B daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD063526LD", "verdict": "B", "reason": "B daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD035227LD", "verdict": "B", "reason": "B daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD012386LD", "verdict": "B", "reason": "B daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD045689LD", "verdict": "B", "reason": "B daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD004490LD", "verdict": "A", "reason": "A daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD075022LD", "verdict": "tie", "reason": "A ve B aynıdır.", "parse_failed": false}
+{"id": "LD018110LD", "verdict": "B", "reason": "B daha tam ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD074672LD", "verdict": "B", "reason": "B daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD036273LD", "verdict": "A", "reason": "A daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD023067LD", "verdict": "A", "reason": "A daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD021944LD", "verdict": "A", "reason": "A daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD071930LD", "verdict": "B", "reason": "B daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD041034LD", "verdict": "B", "reason": "B daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD056984LD", "verdict": "A", "reason": "A daha doğal ve hukuki dilde ifade edilmiştir.", "parse_failed": false}
+{"id": "LD031671LD", "verdict": "B", "reason": "B, 'izleme imkanına izin verilmemelidir' ifadesi daha iyi yansıtır.", "parse_failed": false}
+{"id": "LD057644LD", "verdict": "review", "reason": "Her iki çeviride bazı ifadeler yanlış çevrilmiş ve anlam karışıklığı var.", "parse_failed": false}
+{"id": "LD002829LD", "verdict": "B", "reason": "B, 'parti listesine dahil edilen kişi' ifadesi daha doğru.", "parse_failed": false}
+{"id": "LD001623LD", "verdict": "A", "reason": "A, 'ceza ve ceza davası yasasını' ifadesi daha doğru.", "parse_failed": false}
+{"id": "LD028651LD", "verdict": "A", "reason": "A, 'köle taşıma veya köle taşıma girişiminde bulunmak' ifadesi daha iyi.", "parse_failed": false}
+{"id": "LD041954LD", "verdict": "tie", "reason": "Her iki çeviride 'politikayı ve programları geliştirmek' ifadesi aynı.", "parse_failed": false}
+{"id": "LD051086LD", "verdict": "B", "reason": "B, 'Kazakistan'ın küresel rekabet gücünü sağlayacak' ifadesi daha doğru.", "parse_failed": false}
+{"id": "LD027454LD", "verdict": "B", "reason": "B, 'dikkate alınan önceki başvuru için' ifadesi daha iyi.", "parse_failed": false}
+{"id": "LD033177LD", "verdict": "tie", "reason": "Her iki çeviride 'sıfır oranla vergilenen döngüleri' ifadesi aynı.", "parse_failed": false}
+{"id": "LD070236LD", "verdict": "B", "reason": "B, 'işçi göçmenlerinin kabul edilmesi açısından' ifadesi daha iyi.", "parse_failed": false}
+{"id": "LD007294LD", "verdict": "B", "reason": "B, заңдарды ұстануы тиіс және күнделікті өмірде қолданылуына мүмкіндігінше күш салуға міндетті деген мағынаны дұрыс бейнелейді.", "parse_failed": false}
+{"id": "LD037449LD", "verdict": "B", "reason": "B, \"genişleştirilmiş bütçe\" kavramını getirmek gerekir деген мағынаны дұрыс бейнелейді.", "parse_failed": false}
+{"id": "LD000957LD", "verdict": "tie", "reason": "Екеуі де экономиканың, қоғам мен мемлекеттің тұрақтылығын қамтамасыз етеді деген мағынаны дұрыс бейнелейді.", "parse_failed": false}
+{"id": "LD053214LD", "verdict": "A", "reason": "A, құрбандар лауазымды тұлғалардың немесе келтірілген залалға жауапкершілік тартатын өкілдердің мемлекетінен реституция алуы қажет деген мағынаны дұрыс бейнелейді.", "parse_failed": false}
+{"id": "LD032974LD", "verdict": "tie", "reason": "Екеуі де \"еңбек және жұмыспен қамту\" деген мағынаны дұрыс бейнелейді.", "parse_failed": false}
+{"id": "LD003425LD", "verdict": "B", "reason": "B, Басқармасы мемлекет мүшелеріне өздерінің өтініші бойынша түрмедегі әйелдерге және құқық бұзған әйелдерге арналған баламалы түрмеге қамауға қатысты заңнама, тәртіп, саясат және тәжірибелі шараларды әзірлеу немесе тиісті жағдайда нығайту мақсатында техникалық көмек және кеңес беру қызмет көрсетуі ұсынылады деген мағынаны дұрыс бейнелейді.", "parse_failed": false}
+{"id": "LD023796LD", "verdict": "B", "reason": "B, мәслихаттар депутаттары сайлауының қорытындыларын анықтау және жариялау деген мағынаны дұрыс бейнелейді.", "parse_failed": false}
+{"id": "LD029905LD", "verdict": "B", "reason": "B, осы нәтижелер мен өзгерістердің барлығы бүгінгі күннің сенімді негізі болып табылады деген мағынаны дұрыс бейнелейді.", "parse_failed": false}
+{"id": "LD029193LD", "verdict": "B", "reason": "B, банктердің қызметі шeffaflığın айтулы өнегесі болуға тиіс деген мағынаны дұрыс бейнелейді.", "parse_failed": false}
+{"id": "LD065399LD", "verdict": "B", "reason": "B, әр отбасы \"Қиын күн\" үшін қаражат жинап қоюға тырысады деген мағынаны дұрыс бейнелейді.", "parse_failed": false}
+{"id": "LD056862LD", "verdict": "B", "reason": "B, 'altyapı projelerinin yürütülmesi' ifadesi, 'altyapı projeleri' ifadesiyle daha tutarlı ve yasal bağlamda daha doğal.", "parse_failed": false}
+{"id": "LD066578LD", "verdict": "B", "reason": "B, 'kendi ülkesini ve doğduğu ülkesini bile' ifadesi, 'kendi ülkesinden' ifadesiyle daha tam ve yasal bağlamda daha doğal.", "parse_failed": false}
+{"id": "LD067737LD", "verdict": "A", "reason": "A, 'belirtilen vergi döneminden sonraki iki vergi döneminde' ifadesi, yasal bağlamda daha tutarlı ve doğal.", "parse_failed": false}
+{"id": "LD048250LD", "verdict": "B", "reason": "B, 'жас отбасыларға' ifadesi, 'yetişkinlere' ifadesiyle daha tutarlı ve yasal bağlamda daha doğal.", "parse_failed": false}
+{"id": "LD009977LD", "verdict": "B", "reason": "B, 'yargıyı yürütürken' ifadesi, 'yargı yetkisini yürütmekte' ifadesiyle daha tutarlı ve yasal bağlamda daha doğal.", "parse_failed": false}
+{"id": "LD060841LD", "verdict": "B", "reason": "B, 'izin ve katkı maddelerinin verilmesi' ifadesi, yasal bağlamda daha tutarlı ve doğal.", "parse_failed": false}
+{"id": "LD025441LD", "verdict": "B", "reason": "B, 'mahkûm edildiği veya zorunlu tıbbi tedbirlerin uygulandığı fiillerden' ifadesi, yasal bağlamda daha tutarlı ve doğal.", "parse_failed": false}
+{"id": "LD015718LD", "verdict": "B", "reason": "B, 'duruşma öncesi soruşturma verilerinin gizliliğini koruma prosedürü' ifadesi, yasal bağlamda daha tutarlı ve doğal.", "parse_failed": false}
+{"id": "LD028714LD", "verdict": "B", "reason": "B, 'dinamik gözlemin durdurulması kuralları' ifadesi, yasal bağlamda daha tutarlı ve doğal.", "parse_failed": false}
+{"id": "LD025436LD", "verdict": "B", "reason": "B, 'teslimat süresinin başlangıcından önce yapılan başvurular' ifadesi, yasal bağlamda daha tutarlı ve doğal.", "parse_failed": false}
+{"id": "LD076691LD", "verdict": "B", "reason": "B, 'ülke' yerine 'millet' kullanarak daha tutarlı ve yasal dil kullanır.", "parse_failed": false}
+{"id": "LD012970LD", "verdict": "A", "reason": "A, 'onay belgesi' yerine 'ratifikasyon belgesi' kullanarak daha doğru terimleri yansıtır.", "parse_failed": false}
+{"id": "LD006621LD", "verdict": "tie", "reason": "Her iki çeviride 'test' ve 'sınav' kavramı farklı şekilde ifade edilmiştir, ancak anlam bütünlüğü korunmuştur.", "parse_failed": false}
+{"id": "LD012045LD", "verdict": "B", "reason": "B, 'iade edilmelidir' yerine 'geri kazanılır' kullanarak daha doğal bir yasal dil kullanır.", "parse_failed": false}
+{"id": "LD075252LD", "verdict": "A", "reason": "A, '10. yıldönümünde' ifadesiyle daha doğru ve yasal bir ifade kullanır.", "parse_failed": false}
+{"id": "LD027287LD", "verdict": "B", "reason": "B, 'barışçıl bir araya gelme' ifadesiyle daha tutarlı ve yasal bir ifade kullanır.", "parse_failed": false}
+{"id": "LD063069LD", "verdict": "B", "reason": "B, 'Mart 2020' ifadesiyle daha doğru ve yasal bir ifade kullanır.", "parse_failed": false}
+{"id": "LD072562LD", "verdict": "B", "reason": "B, 'ciddi veya kalıcı' ifadesiyle daha tutarlı ve yasal bir ifade kullanır.", "parse_failed": false}
+{"id": "LD022951LD", "verdict": "A", "reason": "A, 'mahkeme duruşması' ifadesiyle daha doğru ve yasal bir ifade kullanır.", "parse_failed": false}
+{"id": "LD003962LD", "verdict": "B", "reason": "B, 'yatılı okul türünün kurumlarına' ifadesiyle daha tutarlı ve yasal bir ifade kullanır.", "parse_failed": false}

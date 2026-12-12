@@ -243,10 +243,23 @@ humans (section 4, calibration). The compared systems are `nllb600m_direct` and 
 |---|---|---|---|---|
 | J1 (main) | Gemini API, free key | `gemini-3.8-flash` (chosen on `dev`, see below) | Google | Zeynep |
 | J2 | Groq, free key (OpenAI-compatible API) | `openai/gpt-oss-120b` (chosen on `dev`, see below) | OpenAI | Zeynep |
-| J3 | Ollama, local (OpenAI-compatible API) | `TODO(Batuhan)` | `TODO` | Batuhan's GPU |
+| J3 | Ollama 0.40.21, local (OpenAI-compatible API) | `qwen3:8b` (digest `500a1f067a9f`, 5.2 GB, 4-bit) | Alibaba | Batuhan (RTX 4070 Laptop, 8 GB) |
 
 Three vendors, so the judges do not share one training history. J1 was chosen on the first 30 `dev`
-items (next section). J2 was chosen on the same items; J3 is chosen by Batuhan.
+items (next section). J2 was chosen on the same items. J3 is the largest open model that fits an
+8 GB laptop GPU, from a third vendor. Three settings were needed to get valid answers, all found on
+dev or on 5–10 test items before the full run (no scores were looked at):
+
+- reasoning off with `reasoning_effort: "none"` (`src/judge/providers.py`). Ollama's `/v1` endpoint
+  ignores `"think": false`: on 5 items it then wrote 1,312 tokens with 3.5k characters of hidden
+  reasoning, against 230 tokens without;
+- the server started with `OLLAMA_CONTEXT_LENGTH=6144 OLLAMA_FLASH_ATTENTION=1
+  OLLAMA_KV_CACHE_TYPE=q8_0`. With the default 4,096-token context, a 10-item legal batch (about
+  3,350 prompt tokens) overflowed, the system prompt was dropped and every answer failed to parse;
+- the laptop on mains power: on battery the GPU was throttled to about 3 tokens/s.
+
+With these, J3 judged 300 items × 3 rounds in 30 requests per round with no parse failure
+(`ollama/judge_meta.json`).
 Exact model names, dates and the prompt hash are in each `judge_meta.json`. If two judges agree on
 almost every item, the second adds nothing; the inter-judge kappa below shows whether that happens.
 
@@ -360,23 +373,26 @@ python -m src.eval.calibration report --a nllb600m_direct --b nllb600m_pivot_en
 ### Results
 
 Numbers are copied from `results/judge_summary.json` (300 items, `nllb600m_direct` vs
-`nllb600m_pivot_en`, `judge_v1`). J3 and the council need Batuhan's Ollama run, and kappa against
-humans needs the calibration labels; both are still open (`TODO(Batuhan)`, `TODO(Zeynep)`).
+`nllb600m_pivot_en`, `judge_v1`). Kappa against humans needs the calibration labels
+(`TODO(Batuhan)`: filled in when all four sheets are in).
 
 | Judge | Wins direct | Wins pivot | Tie | Review share | Position flip rate | Conflicts | kappa vs humans |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | J1 | 92 | 123 | 19 | 0.22 | 0.18 | 13 | `[X]` |
 | J2 | 51 | 78 | 66 | 0.35 | 0.34 | 41 | `[X]` |
-| J3 | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` |
-| Council | `[X]` | `[X]` | `[X]` | `[X]` | n/a | n/a | `[X]` |
+| J3 | 58 | 70 | 11 | 0.54 | 0.53 | 37 | `[X]` |
+| Council | 62 | 85 | 16 | 0.46 | n/a | n/a | `[X]` |
 
-Wins exclude `review` (J1: 66 items, J2: 105). Among the decided items J1 prefers the pivot in 57%
-and J2 in 60%. J2 says `tie` far more often than J1 and is less stable under the A/B swap.
+Wins exclude `review` (J1: 66 items, J2: 105, J3: 161, council: 137). Among the decided items J1
+prefers the pivot in 57%, J2 in 60%, J3 in 55% and the council in 58%. J2 says `tie` far more often than J1 and is less stable under the A/B swap.
 
 Inter-judge kappa J1-J2: 0.34 (95% CI 0.27-0.41, agreement 0.50) over all four labels, but 0.81
 (95% CI 0.70-0.91, agreement 0.91, n=112) on the items where both picked a system. They disagree
-mostly on whether an item is a tie or needs review, not on which system is better. J1-J3 and J2-J3:
-`[X]`. Did the reference change decisions (round 3)? J1 contradicted its own round 1-2 decision on
+mostly on whether an item is a tie or needs review, not on which system is better. J1-J3: 0.20
+(95% CI 0.13-0.28) over all labels, 0.57 (0.39-0.73, n=99) where both picked a system. J2-J3: 0.12
+(0.04-0.19), 0.68 (0.43-0.86, n=57). J3 flips its answer after the A/B swap on 53% of the items, so
+more than half of its decisions become `review`: the small local model reads Kazakh legal text far
+less reliably than J1 and J2. Where it does commit, it mostly agrees with them. Did the reference change decisions (round 3)? J1 contradicted its own round 1-2 decision on
 13 items and J2 on 41; the items are in each judge's `conflicts.tsv` for bilingual reading.
 Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Batuhan)`.
 

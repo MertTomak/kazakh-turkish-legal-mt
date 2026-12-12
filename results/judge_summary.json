@@ -162,6 +162,95 @@
           "LD075252LD"
         ],
         "parse_failures": 0
+      },
+      "ollama": {
+        "n": 300,
+        "position_flips": 159,
+        "position_flip_rate": 0.53,
+        "missing_round2": 0,
+        "decisions": {
+          "review": 161,
+          "nllb600m_pivot_en": 70,
+          "nllb600m_direct": 58,
+          "tie": 11
+        },
+        "judge_code": "J3",
+        "vendor": "Alibaba",
+        "model": "qwen3:8b",
+        "prompt_version": "judge_v1",
+        "wins": {
+          "nllb600m_direct": 58,
+          "nllb600m_pivot_en": 70,
+          "tie": 11,
+          "review": 161
+        },
+        "win_rate_of_decided": {
+          "nllb600m_direct": 0.453125,
+          "nllb600m_pivot_en": 0.546875
+        },
+        "review_share": 0.5366666666666666,
+        "per_round": {
+          "1": {
+            "nllb600m_direct": 133,
+            "nllb600m_pivot_en": 146,
+            "tie": 18,
+            "review": 3
+          },
+          "2": {
+            "nllb600m_pivot_en": 144,
+            "nllb600m_direct": 129,
+            "tie": 25,
+            "review": 2
+          },
+          "3": {
+            "nllb600m_direct": 132,
+            "tie": 32,
+            "nllb600m_pivot_en": 131,
+            "review": 5
+          }
+        },
+        "n_round3": 300,
+        "n_conflicts": 37,
+        "conflict_ids": [
+          "LD000957LD",
+          "LD001375LD",
+          "LD001602LD",
+          "LD002498LD",
+          "LD003962LD",
+          "LD006621LD",
+          "LD008804LD",
+          "LD010877LD",
+          "LD011172LD",
+          "LD014887LD",
+          "LD015464LD",
+          "LD018110LD",
+          "LD020168LD",
+          "LD022568LD",
+          "LD024741LD",
+          "LD027287LD",
+          "LD035043LD",
+          "LD036541LD",
+          "LD041145LD",
+          "LD043053LD",
+          "LD044003LD",
+          "LD046779LD",
+          "LD051679LD",
+          "LD053982LD",
+          "LD054219LD",
+          "LD054440LD",
+          "LD056463LD",
+          "LD059966LD",
+          "LD062316LD",
+          "LD063069LD",
+          "LD063100LD",
+          "LD070100LD",
+          "LD072482LD",
+          "LD073035LD",
+          "LD073144LD",
+          "LD074672LD",
+          "LD076691LD"
+        ],
+        "parse_failures": 0
       }
     },
     "inter_judge": {
@@ -218,26 +307,135 @@
             }
           }
         }
+      },
+      "gemini|ollama": {
+        "all_labels": {
+          "n": 300,
+          "kappa": 0.2042196292491452,
+          "kappa_ci95": [
+            0.12954423776484683,
+            0.2814889012250939
+          ],
+          "agreement": 0.42333333333333334,
+          "confusion": {
+            "nllb600m_pivot_en": {
+              "review": 61,
+              "nllb600m_direct": 15,
+              "nllb600m_pivot_en": 47
+            },
+            "nllb600m_direct": {
+              "review": 54,
+              "nllb600m_direct": 31,
+              "nllb600m_pivot_en": 6,
+              "tie": 1
+            },
+            "review": {
+              "nllb600m_pivot_en": 16,
+              "review": 39,
+              "nllb600m_direct": 11
+            },
+            "tie": {
+              "tie": 10,
+              "review": 7,
+              "nllb600m_direct": 1,
+              "nllb600m_pivot_en": 1
+            }
+          }
+        },
+        "systems_only": {
+          "n": 99,
+          "kappa": 0.5680448784541865,
+          "kappa_ci95": [
+            0.39159410448953513,
+            0.7335451291437044
+          ],
+          "agreement": 0.7878787878787878,
+          "confusion": {
+            "nllb600m_pivot_en": {
+              "nllb600m_direct": 15,
+              "nllb600m_pivot_en": 47
+            },
+            "nllb600m_direct": {
+              "nllb600m_direct": 31,
+              "nllb600m_pivot_en": 6
+            }
+          }
+        }
+      },
+      "groq|ollama": {
+        "all_labels": {
+          "n": 300,
+          "kappa": 0.12276586761739457,
+          "kappa_ci95": [
+            0.044276040197611874,
+            0.1926066026555275
+          ],
+          "agreement": 0.37666666666666665,
+          "confusion": {
+            "nllb600m_pivot_en": {
+              "review": 38,
+              "nllb600m_pivot_en": 35,
+              "nllb600m_direct": 5
+            },
+            "nllb600m_direct": {
+              "review": 34,
+              "nllb600m_direct": 14,
+              "nllb600m_pivot_en": 3
+            },
+            "tie": {
+              "nllb600m_pivot_en": 11,
+              "nllb600m_direct": 10,
+              "review": 35,
+              "tie": 10
+            },
+            "review": {
+              "review": 54,
+              "nllb600m_pivot_en": 21,
+              "nllb600m_direct": 29,
+              "tie": 1
+            }
+          }
+        },
+        "systems_only": {
+          "n": 57,
+          "kappa": 0.6756756756756757,
+          "kappa_ci95": [
+            0.43282573618394515,
+            0.8618965916864055
+          ],
+          "agreement": 0.8596491228070176,
+          "confusion": {
+            "nllb600m_direct": {
+              "nllb600m_direct": 14,
+              "nllb600m_pivot_en": 3
+            },
+            "nllb600m_pivot_en": {
+              "nllb600m_pivot_en": 35,
+              "nllb600m_direct": 5
+            }
+          }
+        }
       }
     },
     "council": {
       "members": [
         "gemini",
-        "groq"
+        "groq",
+        "ollama"
       ],
       "decisions": {
-        "nllb600m_pivot_en": 63,
-        "nllb600m_direct": 39,
-        "review": 182,
+        "nllb600m_pivot_en": 85,
+        "nllb600m_direct": 62,
+        "review": 137,
         "tie": 16
       },
       "wins": {
-        "nllb600m_direct": 39,
-        "nllb600m_pivot_en": 63,
+        "nllb600m_direct": 62,
+        "nllb600m_pivot_en": 85,
         "tie": 16,
-        "review": 182
+        "review": 137
       },
-      "review_share": 0.6066666666666667,
+      "review_share": 0.45666666666666667,
       "n_items": 300
     }
   }
