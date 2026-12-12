@@ -435,6 +435,8 @@ Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Ba
 
 ## 6. Error analysis
 
+`TODO(Zeynep)`: annotated outputs in `results/error_analysis.tsv` and the most telling examples.
+
 The English-pivot route can be inspected before its second translation step because KazParC has a
 human English witness. On all 7,488 dev sentences, the generated English reaches 63.16 chrF++
 against that witness. Its sentence-level score has a Spearman correlation of 0.551 with the final
@@ -450,6 +452,8 @@ from those fields are claimed until the sheet has been completed and validated w
 `python -m src.pivot_analysis check --split dev`.
 
 ## 7. Limitations
+
+`TODO(Batuhan)`: add your own limits here.
 
 - **NLLB's own training data.** We measured leakage inside KazParC (section 2.3), but NLLB was
   pretrained on a large web crawl and we cannot check whether it saw these Kazakh laws or their
@@ -526,6 +530,8 @@ from those fields are claimed until the sheet has been completed and validated w
 | `LICENSE`, `DATA_LICENSE.md` | Code license (MIT) and data license (CC BY 4.0) |
 | `contributions/` | One file per team member |
 | `HANDOFFS.md`, `TODO.md` | Team coordination notes during the project; deleted before submission |
+
+`TODO(Batuhan)`: add your own files to this table.
 
 ## 9. How to reproduce
 
