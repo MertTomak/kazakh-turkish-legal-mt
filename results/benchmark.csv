@@ -1,0 +1,5 @@
+system,role,split,n_seeds,seeds,n_sentences,chrfpp_mean,chrfpp_std,chrfpp_ci_lo,chrfpp_ci_hi,bleu_mean,bleu_std,bleu_ci_lo,bleu_ci_hi,negation_kept,obligation_kept,number_match,chrfpp_legal,bleu_legal,chrfpp_leaked,chrfpp_clean,model_id,hardware,train_minutes_mean
+nllb600m_direct,baseline,dev,1,0,7488,44.4339,,44.1318,44.7341,13.6947,,13.346,14.0497,,,,44.4339,13.6947,,,facebook/nllb-200-distilled-600M,NVIDIA GeForce RTX 4050 Laptop GPU 6GB,0.0
+nllb600m_direct,baseline,test,1,0,737,45.4483,,44.5051,46.4686,14.9267,,13.7728,16.0994,0.6944,0.8243,0.9306,45.4483,14.9267,41.8176,45.6985,facebook/nllb-200-distilled-600M,NVIDIA GeForce RTX 4050 Laptop GPU 6GB,0.0
+nllb600m_pivot_en,baseline,dev,1,0,7488,47.8734,,47.5495,48.1716,16.2903,,15.9426,16.637,,,,47.8734,16.2903,,,facebook/nllb-200-distilled-600M,NVIDIA GeForce RTX 4050 Laptop GPU 6GB,0.0
+nllb600m_pivot_en,baseline,test,1,0,737,49.0961,,48.1485,50.0381,18.0049,,16.8143,19.2077,0.6806,0.7162,0.9028,49.0961,18.0049,49.1021,49.0957,facebook/nllb-200-distilled-600M,NVIDIA GeForce RTX 4050 Laptop GPU 6GB,0.0
