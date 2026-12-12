@@ -25,8 +25,8 @@ Role: raw data import, evaluation and calibration pipeline, the local judge (J3)
     verdicts or the system names.
   - The report: judge-human, judge-judge and human-human kappa, and a disagreement table.
 - **J3, the local judge.** I installed Ollama and ran `qwen3:8b` (Alibaba) on my GPU as the third judge of the council.
-- **Coordination.** I wrote the team plan and handoff notes, reviewed and merged PRs #1–#8, and labelled my 30
-  calibration items.
+- **Coordination.** I wrote the team plan and handoff notes, reviewed PRs #1, #4, #5, #7 and #8, approved and merged
+  #4, #5, #7 and #8, and labelled my 30 calibration items.
 
 ## Files I wrote
 
@@ -69,4 +69,4 @@ Role: raw data import, evaluation and calibration pipeline, the local judge (J3)
 
 - #2 Raw legal data, data statistics, evaluation and calibration pipeline
 - #6 Calibration labelling sheets, shared A/B mapping, my labels, this file
-- Reviews: #1 (changes requested, then fixed), #3, #4, #5, #7, #8 (approved and merged)
+- Reviews: #1 (changes requested, fixed by Mert), #4 and #5 (comments, then approved and merged), #7 and #8 (approved and merged)
