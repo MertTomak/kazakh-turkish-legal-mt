@@ -1,0 +1,28 @@
+{
+ "rounds": {
+  "1": {
+   "n_items": 30,
+   "n_requests": 3,
+   "n_parse_retries": 0,
+   "date": "2026-12-11"
+  },
+  "2": {
+   "n_items": 30,
+   "n_requests": 3,
+   "n_parse_retries": 0,
+   "date": "2026-12-11"
+  }
+ },
+ "judge": "J2",
+ "provider": "groq",
+ "vendor": "OpenAI",
+ "model": "openai/gpt-oss-120b",
+ "comparison": "nllb600m_direct__vs__nllb600m_pivot_en",
+ "prompt_version": "judge_v1",
+ "prompt_sha256": "a60bf6fccb6aacbed94d4fba57edcb792b36293a5e8bbb0d07ac44fffb48368e",
+ "items_per_request": 10,
+ "temperature": 0,
+ "provider_settings": {
+  "reasoning_effort": "low"
+ }
+}

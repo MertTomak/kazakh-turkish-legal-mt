@@ -1,0 +1,300 @@
+{"id": "LD014887LD", "verdict": "A", "reason": "A uses proper legal terminology, whereas B is an unnatural, word-for-word translation.", "parse_failed": false}
+{"id": "LD073144LD", "verdict": "A", "reason": "A is grammatically correct; B contains a severe grammatical error (\"koruduğumuzu sağladık\").", "parse_failed": false}
+{"id": "LD063620LD", "verdict": "B", "reason": "A omits the subject \"çalışma\" (жұмыс) and misattributes the actions, while B translates the entire sentence accurately.", "parse_failed": false}
+{"id": "LD021944LD", "verdict": "A", "reason": "A accurately renders the two coordinated rights, while B distorts the sentence structure and scope.", "parse_failed": false}
+{"id": "LD073840LD", "verdict": "B", "reason": "B translates \"кеңес\" correctly as \"konsey/kurul\" and uses proper legal terminology (\"nihai\"), whereas A mistranslates it as \"tavsiye\".", "parse_failed": false}
+{"id": "LD051679LD", "verdict": "A", "reason": "B reverses the meaning by translating \"құқық бұзған әйелдер\" (female offenders) as women whose rights were violated.", "parse_failed": false}
+{"id": "LD018475LD", "verdict": "A", "reason": "B severely distorts the idiom \"ешкім назардан тыс қалмауы\" into \"kimsenin gözünden uzak tutmak\".", "parse_failed": false}
+{"id": "LD034491LD", "verdict": "B", "reason": "A adds non-existent elements (\"davacının\") and mistranslates \"бас ұйым ретінде кіретін\".", "parse_failed": false}
+{"id": "LD048312LD", "verdict": "A", "reason": "B contains an orthographic error (\"geolojik\"), while A uses standard Turkish spelling.", "parse_failed": false}
+{"id": "LD056984LD", "verdict": "A", "reason": "A has correct syntactic agreement with \"faktör\", whereas B is ungrammatical and clumsy.", "parse_failed": false}
+{"id": "LD075022LD", "verdict": "tie", "reason": "Both translations are identical.", "parse_failed": false}
+{"id": "LD070100LD", "verdict": "B", "reason": "B accurately translates \"өнеркәсіптің жалпы көлемінде\" as \"toplam sanayi hacminde\".", "parse_failed": false}
+{"id": "LD014110LD", "verdict": "B", "reason": "B is natural Turkish, while A has awkward, repetitive phrasing (\"İlk Öncelikle\").", "parse_failed": false}
+{"id": "LD032586LD", "verdict": "A", "reason": "Both omit the introductory exception clause, but A uses standard Turkish terminology and keeps \"bu Kodun\".", "parse_failed": false}
+{"id": "LD063155LD", "verdict": "B", "reason": "A erroneously repeats \"yeni yöntemler\", whereas B correctly distinguishes \"тәсілдер\" (yaklaşımlar) and \"әдістер\" (yöntemler).", "parse_failed": false}
+{"id": "LD031034LD", "verdict": "A", "reason": "B distorts the meaning (\"kaçaklıktan kaçınması\") and contains nonsensical phrasing, while A preserves the legal meaning.", "parse_failed": false}
+{"id": "LD054219LD", "verdict": "review", "reason": "Both translations fail completely, hallucinating \"zavod\" or \"zengin\" based on false cognates of \"задында\" and \"байыбына жеткізу\".", "parse_failed": false}
+{"id": "LD014075LD", "verdict": "A", "reason": "B contains grammatical errors (\"krize karşısında\") and an incorrect plural, while A is fluent and accurate.", "parse_failed": false}
+{"id": "LD060841LD", "verdict": "A", "reason": "B mistranslates \"қосымша\" as \"katkı maddesi\" and completely scrambles the syntactic structure.", "parse_failed": false}
+{"id": "LD029628LD", "verdict": "B", "reason": "A reverses the meaning by stating \"rekabetçi olmaktan ... kurtulamıyoruz\", whereas B correctly conveys the negative sense.", "parse_failed": false}
+{"id": "LD027945LD", "verdict": "review", "reason": "Both translations have severe errors: A has broken date tokens and mistranslations, while B omits 1 January and consecutive years.", "parse_failed": false}
+{"id": "LD005548LD", "verdict": "tie", "reason": "Both translations are identical and fully accurate.", "parse_failed": false}
+{"id": "LD012045LD", "verdict": "A", "reason": "A correctly reflects the mandatory modality 'тиіс' with 'iade edilmelidir', whereas B uses indicative 'geri kazanılır'.", "parse_failed": false}
+{"id": "LD001375LD", "verdict": "A", "reason": "A correctly conveys the condition 'керек болса' (gerektiğinde), whereas B drops the necessity aspect with 'alınırsa'.", "parse_failed": false}
+{"id": "LD069817LD", "verdict": "review", "reason": "Both translations completely misinterpret the phrase regarding who should be absent during the interview.", "parse_failed": false}
+{"id": "LD001509LD", "verdict": "A", "reason": "A accurately preserves the non-finite goal format 'artırmak', whereas B introduces an unprompted future indicative tense.", "parse_failed": false}
+{"id": "LD011172LD", "verdict": "A", "reason": "B distorts the sentence structure and turns the requirement to specify information ('көрсетілуі қажет') into an obligation to apply.", "parse_failed": false}
+{"id": "LD017503LD", "verdict": "review", "reason": "Both translations fail to accurately render 'игеру қолға алынбаған' (undeveloped/uncultivated land) into proper Turkish legal terminology.", "parse_failed": false}
+{"id": "LD067737LD", "verdict": "A", "reason": "B produces an accidental repetition and completely drops the predicate term 'әрекет етпейтін' (inactive).", "parse_failed": false}
+{"id": "LD049825LD", "verdict": "A", "reason": "A translates the temporal clause 'өткізгеннен кейін' more accurately and avoids the erroneous apostrophe in B.", "parse_failed": false}
+{"id": "LD003126LD", "verdict": "B", "reason": "B uses the correct Turkish term 'potasyum' for chemical/fertilizer contexts instead of the Russian-influenced 'kaliyum'.", "parse_failed": false}
+{"id": "LD063069LD", "verdict": "tie", "reason": "Both translations are accurate and convey the title equally well.", "parse_failed": false}
+{"id": "LD027937LD", "verdict": "A", "reason": "B mistranslates 'Еуразиялық' (Eurasian) as 'Avrupa' (European).", "parse_failed": false}
+{"id": "LD059865LD", "verdict": "A", "reason": "B distorts the meaning by reversing who makes the decision ('halkın kararı vermemesi'), whereas A translates it correctly.", "parse_failed": false}
+{"id": "LD021967LD", "verdict": "A", "reason": "B mistranslates 'жоспарланғанынан' as 'planlanmadan' (without planning) and 'көлемін' as 'oranını'.", "parse_failed": false}
+{"id": "LD045723LD", "verdict": "A", "reason": "B mistranslates 'сараптама' (expert examination) as 'örgütlenme' (organization), which is entirely incorrect.", "parse_failed": false}
+{"id": "LD007809LD", "verdict": "A", "reason": "B is syntactically broken and mistranslates 'тінту' as 'gözaltı'. A maintains a coherent grammatical structure.", "parse_failed": false}
+{"id": "LD063849LD", "verdict": "A", "reason": "A uses the standard Turkish economic term 'para politikası', while B uses the unnatural, calqued 'para-kredit'.", "parse_failed": false}
+{"id": "LD002335LD", "verdict": "review", "reason": "Both translations distort the legal meaning and syntax due to ellipses/omissions present in the source sentence.", "parse_failed": false}
+{"id": "LD034548LD", "verdict": "A", "reason": "B invents the non-existent term 'Kulübet Bölgesi' for 'курорттық аймағы' (resort area), which A correctly renders.", "parse_failed": false}
+{"id": "LD034126LD", "verdict": "A", "reason": "B contains a grammatical error (\"Alındığı tedbirler\"), while A is accurate and natural.", "parse_failed": false}
+{"id": "LD066907LD", "verdict": "A", "reason": "A correctly translates \"үкіметтік емес ұйымдар\" as \"hükümet dışı kuruluşlar\", whereas B inaccurately uses \"sivil toplumların\".", "parse_failed": false}
+{"id": "LD025441LD", "verdict": "A", "reason": "B garbles the clause regarding citizenship, while A accurately reflects the source.", "parse_failed": false}
+{"id": "LD007294LD", "verdict": "B", "reason": "A completely omits the translation for \"тиісті түрде\" (uygun bir şekilde), which B retains.", "parse_failed": false}
+{"id": "LD006621LD", "verdict": "A", "reason": "A preserves the correct predicate structure without adding unnecessary prepositions.", "parse_failed": false}
+{"id": "LD027287LD", "verdict": "A", "reason": "B uses present tense (\"bulunuyor\") for a past event and awkwardly translates freedom of assembly and association.", "parse_failed": false}
+{"id": "LD069917LD", "verdict": "tie", "reason": "Both translations incorrectly interpret \"міндетті түрде\" with a future tense verb as an obligation modal instead of \"mutlaka aşacağız\".", "parse_failed": false}
+{"id": "LD042107LD", "verdict": "tie", "reason": "Both translations invert the meaning by dropping the negation in \"ұшырамау\" (not to be subjected to).", "parse_failed": false}
+{"id": "LD034566LD", "verdict": "tie", "reason": "Both translations are practically equivalent and convey the meaning with similar minor lexical choices.", "parse_failed": false}
+{"id": "LD076691LD", "verdict": "A", "reason": "A correctly translates \"ұлттың\" as \"milletin\", whereas B translates it as \"ülkenin\".", "parse_failed": false}
+{"id": "LD070111LD", "verdict": "tie", "reason": "Both translations are identical.", "parse_failed": false}
+{"id": "LD001302LD", "verdict": "B", "reason": "A introduces the unprompted word \"gerektirir\", while B accurately translates the verb as \"harcıyor\".", "parse_failed": false}
+{"id": "LD022568LD", "verdict": "A", "reason": "B completely omits the descriptor \"Көшпелі\" (on-site / mobile).", "parse_failed": false}
+{"id": "LD000957LD", "verdict": "tie", "reason": "Both translations accurately and naturally convey the meaning of the source sentence.", "parse_failed": false}
+{"id": "LD054242LD", "verdict": "A", "reason": "A correctly keeps \"тапсырманы\" singular (\"görevin\") and maintains natural word order.", "parse_failed": false}
+{"id": "LD063869LD", "verdict": "B", "reason": "A completely omits \"Президент Әкімшілігі\" (Presidential Administration) from the sentence.", "parse_failed": false}
+{"id": "LD012890LD", "verdict": "B", "reason": "B has cleaner formatting and punctuation around the cited law title.", "parse_failed": false}
+{"id": "LD038275LD", "verdict": "A", "reason": "B contains a typo (\"Kodelin\") and distorts the meaning by placing warehouses rather than goods.", "parse_failed": false}
+{"id": "LD057644LD", "verdict": "tie", "reason": "Both translations are severely garbled and omit or mistranslate crucial legal terms.", "parse_failed": false}
+{"id": "LD029879LD", "verdict": "tie", "reason": "Both translations are equally accurate and natural.", "parse_failed": false}
+{"id": "LD035227LD", "verdict": "A", "reason": "A correctly preserves the relationship of which entities affect the areas, whereas B distorts the sentence structure and meaning.", "parse_failed": false}
+{"id": "LD041394LD", "verdict": "review", "reason": "A omitted 'әкімдермен бірге' entirely, while B incorrectly translated the command 'тапсырамын' (instruct/order) as 'tavsiye ediyorum' (recommend).", "parse_failed": false}
+{"id": "LD042392LD", "verdict": "A", "reason": "A keeps the correct subject and verb, missing only the comparative element, whereas B completely inverts the sentence roles.", "parse_failed": false}
+{"id": "LD017192LD", "verdict": "B", "reason": "A mistranslates criminal sanctions as 'cinayet cezaları' (murder penalties). B avoids this fatal error.", "parse_failed": false}
+{"id": "LD068935LD", "verdict": "tie", "reason": "Both translations are close in meaning and adequately convey the source sentence.", "parse_failed": false}
+{"id": "LD052453LD", "verdict": "A", "reason": "B mistranslates 'есепке алу' (record-keeping) as 'hesaba çekilmesi' (being interrogated/held to account).", "parse_failed": false}
+{"id": "LD005356LD", "verdict": "A", "reason": "B omits the legal reference to the Law of the Republic of Kazakhstan ('ҚР Заңымен').", "parse_failed": false}
+{"id": "LD025624LD", "verdict": "A", "reason": "B hallucinates 'Anlaşmanın' instead of translating 'Конституциялық Кеңеске өтініш берудің' (application to the Constitutional Council).", "parse_failed": false}
+{"id": "LD000699LD", "verdict": "B", "reason": "A omits 'дайындығы бар' (hazırlıklı), whereas B translates all elements faithfully.", "parse_failed": false}
+{"id": "LD035043LD", "verdict": "A", "reason": "B mistranslates 'жәбірленуші' (victim/mağdur) as 'yaralı' (injured) and uses incorrect legal terminology.", "parse_failed": false}
+{"id": "LD062316LD", "verdict": "B", "reason": "A incorrectly makes the territories the subject obliged to apply the Convention, which reverses the legal obligation.", "parse_failed": false}
+{"id": "LD076093LD", "verdict": "A", "reason": "A uses standard Turkish legal terminology ('Taraf Devlet'), whereas B uses the ungrammatical phrase 'Sözleşme Devlet'.", "parse_failed": false}
+{"id": "LD014969LD", "verdict": "B", "reason": "A omits the repeated legal qualifying condition applied to amendments and additions, which B retains.", "parse_failed": false}
+{"id": "LD018110LD", "verdict": "A", "reason": "B produces an absurd and ungrammatical phrasing ('çözülebilir hale getirilmelidir' referring to people).", "parse_failed": false}
+{"id": "LD068005LD", "verdict": "tie", "reason": "Both translations convey the meaning and share the identical minor case-ending typo on 'Konsey'.", "parse_failed": false}
+{"id": "LD048488LD", "verdict": "A", "reason": "B completely omits the acronym 'ҮЕҰ' (NGO/STK).", "parse_failed": false}
+{"id": "LD041145LD", "verdict": "A", "reason": "A correctly translates 'кері байланыс' as 'geri bildirim' (feedback), whereas B uses 'geri bağlantı' (backlink).", "parse_failed": false}
+{"id": "LD048719LD", "verdict": "A", "reason": "A maintains proper syntactic cohesion, whereas B drops essential punctuation, creating an unreadable run-on sentence.", "parse_failed": false}
+{"id": "LD049761LD", "verdict": "B", "reason": "A mistranslates 'мемлекет' (state/devlet) as 'durum' (situation/state of affairs).", "parse_failed": false}
+{"id": "LD060256LD", "verdict": "B", "reason": "A replaces 'Қосымшаның' (Annex) with 'Sözleşme' (Convention), confusing two distinct legal instruments.", "parse_failed": false}
+{"id": "LD033705LD", "verdict": "B", "reason": "B has correct punctuation and proper predicate structure.", "parse_failed": false}
+{"id": "LD009821LD", "verdict": "B", "reason": "A absurdly translates ХЕҰ (ILO) as 'Dünya Savaşı'.", "parse_failed": false}
+{"id": "LD043830LD", "verdict": "B", "reason": "B translates 'негіздемелік бағдарлама' accurately as 'Çerçeve Programı'.", "parse_failed": false}
+{"id": "LD068724LD", "verdict": "A", "reason": "A correctly translates 'ерекше қорғансыз' as 'özellikle savunmasızdırlar'.", "parse_failed": false}
+{"id": "LD015464LD", "verdict": "A", "reason": "A preserves 'белсене' (aktif bir şekilde) and the continuous aspect of the verb.", "parse_failed": false}
+{"id": "LD017406LD", "verdict": "A", "reason": "A correctly uses the legal term 'makul bir süre', unlike B's literal 'akıllıca bir süre'.", "parse_failed": false}
+{"id": "LD015789LD", "verdict": "B", "reason": "B correctly conveys that victims must have effective remedies, whereas A makes victims the remedy.", "parse_failed": false}
+{"id": "LD074672LD", "verdict": "B", "reason": "B is grammatically correct; A's 'aldıkları tarih' is erroneous.", "parse_failed": false}
+{"id": "LD070364LD", "verdict": "A", "reason": "A uses appropriate customs terminology ('deklarant', 'deklarasyon'), unlike B.", "parse_failed": false}
+{"id": "LD004881LD", "verdict": "A", "reason": "A translates both 'ойлы' and 'салмақты' ('makul ve dengeli'), while B omits 'салмақты'.", "parse_failed": false}
+{"id": "LD009977LD", "verdict": "A", "reason": "A uses the correct legal terminology ('yasalara bağlıdırlar' instead of 'kanunlara itaat ederler').", "parse_failed": false}
+{"id": "LD059775LD", "verdict": "A", "reason": "B omits the entire clause 'оның нысанын Комиссия айқындайды'.", "parse_failed": false}
+{"id": "LD016041LD", "verdict": "tie", "reason": "Both translations are identical.", "parse_failed": false}
+{"id": "LD045689LD", "verdict": "B", "reason": "B retains the full meaning, including 'ұсынудың' (sunma).", "parse_failed": false}
+{"id": "LD072482LD", "verdict": "A", "reason": "A correctly associates the resolution number (2076) with the decision.", "parse_failed": false}
+{"id": "LD065109LD", "verdict": "A", "reason": "B mistranslates 'іздестіріліп жатқан адам' (wanted/searched person) as 'arayan kişi' (searching person).", "parse_failed": false}
+{"id": "LD054918LD", "verdict": "A", "reason": "A correctly translates 'бойынша' and has a much more natural sentence flow.", "parse_failed": false}
+{"id": "LD014916LD", "verdict": "A", "reason": "B reverses the meaning of 'қанағаттандырусыз қалдыру' (dismissal of complaint).", "parse_failed": false}
+{"id": "LD001927LD", "verdict": "B", "reason": "B translates both actions ('беру және жуу'), whereas A omits them entirely.", "parse_failed": false}
+{"id": "LD069467LD", "verdict": "B", "reason": "A reverses the meaning by stating 'izin vermemizi emrediyorum'.", "parse_failed": false}
+{"id": "LD061408LD", "verdict": "A", "reason": "A provides a much more natural Turkish phrasing than B's literal translation.", "parse_failed": false}
+{"id": "LD019411LD", "verdict": "B", "reason": "B accurately translates \"міндетті түрде\" (zorunlu olarak) and \"хаттамасында\" (protokolünde/tutanağında), which A misinterprets.", "parse_failed": false}
+{"id": "LD009318LD", "verdict": "B", "reason": "A translates \"Әкімшілік\" erroneously as \"İcracılık\". B is closer despite phrasing flaws.", "parse_failed": false}
+{"id": "LD024741LD", "verdict": "B", "reason": "A contains HTML character artifacts and confusing word order.", "parse_failed": false}
+{"id": "LD059966LD", "verdict": "review", "reason": "A translates the agency as 'Kartal koruma', while B translates 'монополиясыздандыру' as 'monopolize etmek' (opposite meaning).", "parse_failed": false}
+{"id": "LD071681LD", "verdict": "B", "reason": "A is severely mangled and omits Kazakhstan Republic. B preserves the key legal entities and facts.", "parse_failed": false}
+{"id": "LD008425LD", "verdict": "B", "reason": "B correctly includes \"ғана\" (yalnızca) and keeps \"осы бапта\" singular.", "parse_failed": false}
+{"id": "LD008244LD", "verdict": "B", "reason": "A incorrectly translates amortizable/depreciable assets as 'tükenmiş varlıklar'.", "parse_failed": false}
+{"id": "LD005011LD", "verdict": "A", "reason": "A uses proper Turkish terms ('karar alınır') and translates 'палата' as 'oda' rather than the Russianism 'palata'.", "parse_failed": false}
+{"id": "LD049292LD", "verdict": "tie", "reason": "Both translations are identical except for capitalization.", "parse_failed": false}
+{"id": "LD025436LD", "verdict": "A", "reason": "B mistranslates 'тыйым салулар' (prohibitions/yasaklar) as 'yasalar' (laws). A preserves the legal terms accurately.", "parse_failed": false}
+{"id": "LD049171LD", "verdict": "B", "reason": "B preserves the verbal construction 'temel taşı olarak aldım' closer to the source text.", "parse_failed": false}
+{"id": "LD024927LD", "verdict": "A", "reason": "B completely omits 'апелляциялық шағыммен' (appeal petition of the parties), retaining only the prosecutor's request.", "parse_failed": false}
+{"id": "LD073004LD", "verdict": "B", "reason": "B retains the standard economic term 'klaster' (küme/cluster), whereas A mistranslates it as 'gruplar'.", "parse_failed": false}
+{"id": "LD066298LD", "verdict": "B", "reason": "B correctly renders 'жұмыскердің пайдасына' as 'bir çalışanın yararına', which A mangles grammatically.", "parse_failed": false}
+{"id": "LD012739LD", "verdict": "A", "reason": "A captures the mandatory modality ('-malıdır') and translates depositary as 'depoziter', whereas B uses 'deposu'.", "parse_failed": false}
+{"id": "LD009860LD", "verdict": "B", "reason": "B uses natural Turkish ('çekiciliğini') unlike A's non-standard 'çekimliliğini'.", "parse_failed": false}
+{"id": "LD007088LD", "verdict": "B", "reason": "A invents the non-existent word 'güvendeliği'. B uses proper Turkish vocabulary.", "parse_failed": false}
+{"id": "LD002498LD", "verdict": "A", "reason": "B egregiously mistranslates guardianship/care ('қорғаншылық') as detention ('gözaltı').", "parse_failed": false}
+{"id": "LD024331LD", "verdict": "A", "reason": "B invents 'karbon hidrojenleri' for hydrocarbons (hidrokarbonlar), which A correctly translates.", "parse_failed": false}
+{"id": "LD032248LD", "verdict": "B", "reason": "B retains the mention of agriculture ('tarımcılık') which A erroneously omits.", "parse_failed": false}
+{"id": "LD044003LD", "verdict": "A", "reason": "A correctly structures the conditional relationship and parties involved.", "parse_failed": false}
+{"id": "LD041194LD", "verdict": "A", "reason": "A accurately translates the time periods and legal references, while B is garbled.", "parse_failed": false}
+{"id": "LD045329LD", "verdict": "B", "reason": "B correctly translates 'барлық мүдделі тараптармен' as 'tüm paydaşlar ile' rather than 'tüm ilgi alanları'.", "parse_failed": false}
+{"id": "LD002563LD", "verdict": "A", "reason": "A correctly uses the future tense ('artırılacak') and more appropriate legal terminology ('düzeyde').", "parse_failed": false}
+{"id": "LD042806LD", "verdict": "B", "reason": "A is an incomplete sentence fragment, whereas B forms a complete sentence.", "parse_failed": false}
+{"id": "LD076882LD", "verdict": "B", "reason": "A completely reverses the meaning of 'қолсұғылмаушылық' (inviolability) by translating it as 'erişilebilirlik' (accessibility).", "parse_failed": false}
+{"id": "LD020315LD", "verdict": "B", "reason": "A duplicates the acronym 'PID' for two completely different target groups, causing factual confusion.", "parse_failed": false}
+{"id": "LD047952LD", "verdict": "A", "reason": "A uses correct Turkish spelling ('jeolojik') and natural phrasing for legal obligation.", "parse_failed": false}
+{"id": "LD039765LD", "verdict": "B", "reason": "B correctly links 'uygulanabilecek' to 'önlemleri', whereas A groups the sentence constituents incorrectly.", "parse_failed": false}
+{"id": "LD077063LD", "verdict": "A", "reason": "A correctly translates 'қазақстандықтардың' as citizens of Kazakhstan ('Kazakistanlıların') rather than ethnic Kazakhs.", "parse_failed": false}
+{"id": "LD043351LD", "verdict": "A", "reason": "A maintains the proper syntactic structure of expenses incurred for export, which B distorts.", "parse_failed": false}
+{"id": "LD064156LD", "verdict": "B", "reason": "B uses the appropriate legal term 'dağılmasına' (distribution) instead of 'bölünmesine' (division/splitting).", "parse_failed": false}
+{"id": "LD009112LD", "verdict": "review", "reason": "Both translations omit statutory penalty amounts and distort key legal terms.", "parse_failed": false}
+{"id": "LD063526LD", "verdict": "A", "reason": "A is more concise and natural in Turkish legal phrasing.", "parse_failed": false}
+{"id": "LD029193LD", "verdict": "B", "reason": "B correctly translates 'ашықтық' in a financial/institutional context as 'şeffaflık' (transparency).", "parse_failed": false}
+{"id": "LD055821LD", "verdict": "review", "reason": "Both translations omit the core subject 'мерзім' (period/deadline) and are garbled.", "parse_failed": false}
+{"id": "LD040208LD", "verdict": "A", "reason": "A accurately renders the verbs 'тапсыратын' (emrettiği) and 'өкілеттілік беретін' (yetkilendirdiği).", "parse_failed": false}
+{"id": "LD067927LD", "verdict": "A", "reason": "A provides a more accurate and natural translation of 'алдағы міндеттердің'.", "parse_failed": false}
+{"id": "LD001623LD", "verdict": "A", "reason": "B produces nonsensical phrasing ('suç ve suç-suç yasalarını'), whereas A uses proper legal terms.", "parse_failed": false}
+{"id": "LD035298LD", "verdict": "A", "reason": "B translates 'баяндамаларда' (in reports) as 'konuşmalarda' (in speeches), which is inaccurate in a treaty context.", "parse_failed": false}
+{"id": "LD074560LD", "verdict": "A", "reason": "A provides natural and accurate terminology ('tarım sanayi kompleksi' vs B's 'agro- sanayi').", "parse_failed": false}
+{"id": "LD009337LD", "verdict": "A", "reason": "B omits 'барған сайын' (giderek / increasingly).", "parse_failed": false}
+{"id": "LD068772LD", "verdict": "tie", "reason": "Both translations are identical.", "parse_failed": false}
+{"id": "LD035073LD", "verdict": "tie", "reason": "Both translations are identical.", "parse_failed": false}
+{"id": "LD008015LD", "verdict": "tie", "reason": "Both translations are identical.", "parse_failed": false}
+{"id": "LD063321LD", "verdict": "A", "reason": "B translates 'кәмелетке толмаған' (minor) as 'yetkin' (adult/competent), which is the exact opposite legal meaning.", "parse_failed": false}
+{"id": "LD035597LD", "verdict": "A", "reason": "A forms a complete definitional sentence, whereas B is an incomplete noun phrase.", "parse_failed": false}
+{"id": "LD029799LD", "verdict": "A", "reason": "B's phrasing 'kendi hakkını bildirir' erroneously attributes the right to the authority rather than the detainee.", "parse_failed": false}
+{"id": "LD027974LD", "verdict": "A", "reason": "B omits 'мақсаттары' (goals/targets) from the department's title.", "parse_failed": false}
+{"id": "LD065002LD", "verdict": "B", "reason": "B correctly uses the present tense 'kullanılır' for 'пайдаланылады'.", "parse_failed": false}
+{"id": "LD036541LD", "verdict": "B", "reason": "A leaves the Cyrillic word 'смета' untranslated ('сметаını').", "parse_failed": false}
+{"id": "LD072071LD", "verdict": "A", "reason": "A is grammatically sound, whereas B contains grammatical errors ('Parlamentosunun ... gerekir').", "parse_failed": false}
+{"id": "LD022302LD", "verdict": "B", "reason": "B accurately translates 'алып тасталды' (repealed/kaldırılmıştır) and includes the reference to the Law of the Republic of Kazakhstan.", "parse_failed": false}
+{"id": "LD043149LD", "verdict": "B", "reason": "B accurately translates 'үзеді' as 'erteler' (adjourns/pauses) rather than A's incorrect 'bitirir' (terminates).", "parse_failed": false}
+{"id": "LD003425LD", "verdict": "review", "reason": "Both have severe errors: B omits alternatives to imprisonment, while A mistranslates offenders as rights violators.", "parse_failed": false}
+{"id": "LD040219LD", "verdict": "B", "reason": "B preserves the disjunctive and causal structure 'не, тиісінше' (veya bu nedenle).", "parse_failed": false}
+{"id": "LD019921LD", "verdict": "A", "reason": "A has better sentence flow and syntax than B.", "parse_failed": false}
+{"id": "LD075252LD", "verdict": "A", "reason": "A uses correct Turkish spelling and natural phrasing, unlike B ('Kazakhstan', 'devletçilik').", "parse_failed": false}
+{"id": "LD015868LD", "verdict": "A", "reason": "A correctly renders the social development term 'назардан тыс қалғандар' as 'dışlanmış kişiler', whereas B uses literal 'gözden kaçanlar'.", "parse_failed": false}
+{"id": "LD023487LD", "verdict": "A", "reason": "B omits the statutory exception referring to paragraph 4 of Article 703 of the Code.", "parse_failed": false}
+{"id": "LD031666LD", "verdict": "A", "reason": "A correctly translates \"білім\" as \"Eğitim\" and \"есебі\" as \"Raporu\", whereas B mistranslates them.", "parse_failed": false}
+{"id": "LD065676LD", "verdict": "A", "reason": "A provides a much more natural and precise Turkish legal translation than B.", "parse_failed": false}
+{"id": "LD041954LD", "verdict": "tie", "reason": "Both translations are identical.", "parse_failed": false}
+{"id": "LD050869LD", "verdict": "A", "reason": "A correctly conveys the obligation modal \"тиіс\", while B turns it into an optative/imperative.", "parse_failed": false}
+{"id": "LD032974LD", "verdict": "tie", "reason": "Both translations are accurate; they only differ in capitalization.", "parse_failed": false}
+{"id": "LD026518LD", "verdict": "B", "reason": "B correctly translates \"өзекті де маңызды\", whereas A unnaturally duplicates \"en önemli ve en önemli\".", "parse_failed": false}
+{"id": "LD070414LD", "verdict": "B", "reason": "A hallucinates \"bahçeden\", mistranslating the legal concept of lifting an arrest/injunction (\"тыйым салудан босату\").", "parse_failed": false}
+{"id": "LD068138LD", "verdict": "B", "reason": "A completely omits the key legal subject \"талап қоюды қамтамасыз ету туралы\" and has faulty grammar.", "parse_failed": false}
+{"id": "LD051086LD", "verdict": "B", "reason": "A contains corrupted HTML entity code (&amp; apos;).", "parse_failed": false}
+{"id": "LD067085LD", "verdict": "A", "reason": "A correctly captures the right (\"құқылы\"), whereas B uses an ungrammatical passive construction.", "parse_failed": false}
+{"id": "LD007606LD", "verdict": "A", "reason": "B hallucinates \"intranet değeri\" for local content (\"елішілік құндылық\").", "parse_failed": false}
+{"id": "LD009702LD", "verdict": "B", "reason": "B correctly preserves the sentence structure and relative clause of the source.", "parse_failed": false}
+{"id": "LD015718LD", "verdict": "B", "reason": "B includes \"prosedürü\" for \"тәртібі\" and uses standard legal phrasing.", "parse_failed": false}
+{"id": "LD058436LD", "verdict": "B", "reason": "B is more natural; A redundantly writes \"17 dini dinin\".", "parse_failed": false}
+{"id": "LD049605LD", "verdict": "B", "reason": "B preserves the imperative mood of the predicate \"жасасын\" (\"oluştursun\"), whereas A leaves an incomplete infinitive phrase.", "parse_failed": false}
+{"id": "LD053982LD", "verdict": "A", "reason": "B mistranslates \"еңбекке қабілетсіз\" (incapacitated/disabled) as \"emeksiz\".", "parse_failed": false}
+{"id": "LD001006LD", "verdict": "B", "reason": "B correctly translates \"тараптармен\" as \"taraflarla\" instead of \"kişilerle\".", "parse_failed": false}
+{"id": "LD050787LD", "verdict": "A", "reason": "B severely truncates the title of the UN declaration, omitting victims of crime and abuse of power.", "parse_failed": false}
+{"id": "LD051828LD", "verdict": "A", "reason": "B inappropriately uses an English acronym (NSC) in Turkish text.", "parse_failed": false}
+{"id": "LD034065LD", "verdict": "A", "reason": "A accurately reflects the legal terminology 'Tarım amaçlı topraklar' corresponding to 'Ауыл шаруашылығы мақсатындағы жерге'.", "parse_failed": false}
+{"id": "LD034421LD", "verdict": "B", "reason": "B correctly translates the obligation 'міндеттенеді' as 'taahhüt eder', whereas A mistranslates it as 'karar verir'.", "parse_failed": false}
+{"id": "LD046779LD", "verdict": "B", "reason": "A omits the main governing predicate ('шараларды қабылдайды' - önlemler alır), leaving the sentence incomplete.", "parse_failed": false}
+{"id": "LD030328LD", "verdict": "A", "reason": "B omits the critical legal condition 'салдарын жою' (sonuçların ortadan kaldırılması), which A preserves.", "parse_failed": false}
+{"id": "LD028651LD", "verdict": "A", "reason": "B omits the criminal act of complicity/participation ('немесе мұндайға бірге қатысу'), which A includes.", "parse_failed": false}
+{"id": "LD024165LD", "verdict": "A", "reason": "B mistranslates pre-trial settlement ('сотқа дейін реттеу') as 'yargılama yoluyla', reversing its legal meaning.", "parse_failed": false}
+{"id": "LD006961LD", "verdict": "review", "reason": "Both have severe errors: A omits separate accounting and mistranslates collateral, while B turns parent bank into Central Bank.", "parse_failed": false}
+{"id": "LD072562LD", "verdict": "A", "reason": "A correctly renders 'ескертпелерін' as 'gözlemler', while B mistranslates it as 'belirtileri' (symptoms).", "parse_failed": false}
+{"id": "LD028714LD", "verdict": "A", "reason": "B contains an erroneous repetition ('bozuklukları (bozuklukları)') and clumsy phrasing; A is cleaner.", "parse_failed": false}
+{"id": "LD056164LD", "verdict": "B", "reason": "B correctly uses 'katı' for solid minerals/states ('қатты'), whereas A incorrectly uses 'sert'.", "parse_failed": false}
+{"id": "LD070102LD", "verdict": "review", "reason": "Both fail: A changes individual approach with inmates into inmates communicating with each other, B reverses 'not excessive' entirely.", "parse_failed": false}
+{"id": "LD006541LD", "verdict": "A", "reason": "A maintains correct sentence structure without redundant repetitions, unlike B which duplicates clauses.", "parse_failed": false}
+{"id": "LD012386LD", "verdict": "A", "reason": "B drops 'кандидаттар' (candidates) for most positions, wrongly disqualifying officeholders rather than candidates.", "parse_failed": false}
+{"id": "LD049329LD", "verdict": "B", "reason": "A suffers from a hallucinated word repetition ('yetkili yetkili yetkili').", "parse_failed": false}
+{"id": "LD034344LD", "verdict": "B", "reason": "A mistranslates the obligation 'міндеттенеді' as 'kendini ödüllendirir' (rewards oneself).", "parse_failed": false}
+{"id": "LD029890LD", "verdict": "A", "reason": "B omits 'құрамдас бөлігі болып табылады' (is an integral part/component), which A preserves.", "parse_failed": false}
+{"id": "LD070784LD", "verdict": "B", "reason": "A completely omits 'браконьерлердің' (poachers), whereas B preserves it.", "parse_failed": false}
+{"id": "LD004490LD", "verdict": "A", "reason": "A offers a much more natural and cohesive Turkish sentence structure than B's broken syntax.", "parse_failed": false}
+{"id": "LD063100LD", "verdict": "A", "reason": "A correctly translates 'аталған' as 'belirtilen'; B uses 'atanan' (assigned/appointed).", "parse_failed": false}
+{"id": "LD005330LD", "verdict": "tie", "reason": "Both convey the general meaning with minor stylistic trade-offs.", "parse_failed": false}
+{"id": "LD032826LD", "verdict": "B", "reason": "\"бұрын-соңды болмаған\" ifadesi için \"benzeri görülmemiş\" Türkçede hukuki ve resmi bağlamda daha uygundur.", "parse_failed": false}
+{"id": "LD038722LD", "verdict": "A", "reason": "B'de \"meclis meclislerinin\" gibi bariz tekrarlar ve yüklemde anlam kayması varken, A kaynak metnin yüklemini (\"eklenir\") daha doğru karşılamıştır.", "parse_failed": false}
+{"id": "LD074675LD", "verdict": "B", "reason": "Kaynak metindeki \"құлақтандырылады\" geniş zaman bildirmektedir; A'daki gereklilik kipi (\"bilgilendirilmelidirler\") yerine B daha doğrudur.", "parse_failed": false}
+{"id": "LD053949LD", "verdict": "review", "reason": "Her iki çeviri de kaynak metnin karmaşık yapısını ve terimlerini (\"өзгеше тұтыну\", \"Еуразиялық экономикалық одақтың\") doğru aktaramamış, bozuktur.", "parse_failed": false}
+{"id": "LD001602LD", "verdict": "A", "reason": "B gereksiz zamirler (\"bunu... etmesini\") eklemiş ve anlatım bozukluğu yaratmıştır; A daha düzgündür.", "parse_failed": false}
+{"id": "LD062936LD", "verdict": "tie", "reason": "Her iki çeviri de \"байыпты түсінік жұмыстары\" ifadesini yanlış anlayarak \"zengin bir anlayış\" olarak hatalı çevirmiştir.", "parse_failed": false}
+{"id": "LD050980LD", "verdict": "B", "reason": "\"Ынтымақтастықтың негіздемелік бағдарламасын\" terimi B'de \"Çerçeve İşbirliği Programı\" olarak doğru karşılanmıştır.", "parse_failed": false}
+{"id": "LD042896LD", "verdict": "review", "reason": "Her iki çeviri de kaynak metindeki koşul cümlesini ve ana özneleri (\"болжамды асыраушы ата-ана\") eksik ve hatalı aktarmıştır.", "parse_failed": false}
+{"id": "LD022951LD", "verdict": "B", "reason": "A'da \"мәжбүрлеп емдеу\" (zorunlu tedavi) yerine \"ihtiyaçlı tedavi\" denmiş, ayrıca \"қорытындысы\" kısmı atlanmıştır.", "parse_failed": false}
+{"id": "LD055997LD", "verdict": "B", "reason": "B'nin üslubu ve \"тұрақты\" karşılığı olarak \"istikrarlı\" kullanımı A'daki \"politik olarak sabit\" ifadesine göre daha doğaldır.", "parse_failed": false}
+{"id": "LD048451LD", "verdict": "review", "reason": "B tamamen tekrarlayan kelimelerle bozulmuştur; A ise kaynak metindeki eklemeleri (\"Елбасының\" vb.) tamamen kaybetmiştir.", "parse_failed": false}
+{"id": "LD023067LD", "verdict": "A", "reason": "A'da \"қатысу үлесі\" (katılım payı) tam aktarılmıştır; B'de uydurma sözcük (\"amortisable\") ve eksik çeviri vardır.", "parse_failed": false}
+{"id": "LD059308LD", "verdict": "B", "reason": "A'da \"өрескел ұқыпсыздығы\" ifadesi için anlamsız bir şekilde \"iffetsiz akılsızlığı\" kullanılmıştır.", "parse_failed": false}
+{"id": "LD056862LD", "verdict": "B", "reason": "B'de yazım daha düzgündür (\"Agro sanayi\", \"Ağro-sanay\" değil) ve fiiller tam çevrilmiştir.", "parse_failed": false}
+{"id": "LD059616LD", "verdict": "A", "reason": "B'de \"жер мен суға\" (toprak ve suya) ifadesi tamamen atlanmıştır.", "parse_failed": false}
+{"id": "LD042585LD", "verdict": "B", "reason": "B'de noktalı liste yapısı korunmuştur ve \"бастапқы\" terimi \"ilk\" olarak doğru aktarılmıştır.", "parse_failed": false}
+{"id": "LD007309LD", "verdict": "B", "reason": "\"Мемлекеттік қызмет\" ifadesinin yerleşik Türkçe karşılığı \"Kamu Hizmeti\"dir; A'daki \"Ulusal Hizmet\" yanlıştır.", "parse_failed": false}
+{"id": "LD041714LD", "verdict": "B", "reason": "A'da tanım tamamen anlamsızlaşmış (\"dava sonucu\"), B ise kaynak metindeki \"процестік әрекеттер мен шешімдердің жиынтығы\" yapısını korumuştur.", "parse_failed": false}
+{"id": "LD022776LD", "verdict": "B", "reason": "\"Бекіткен жөн\" ifadesi \"onaylanmalıdır\" anlamına gelir. \"Бекіту\" onaylamak/tasdik etmektir.", "parse_failed": false}
+{"id": "LD000566LD", "verdict": "review", "reason": "Her iki çeviri de kaynak metnin başındaki \"Бұл Түпкі нәтиже\" öznesini ve bağlamını hatalı kurmuştur.", "parse_failed": false}
+{"id": "LD001753LD", "verdict": "A", "reason": "B omits the final clause 'бұл ана тілі' entirely, while A retains it.", "parse_failed": false}
+{"id": "LD010877LD", "verdict": "B", "reason": "B has much more natural phrasing, whereas A awkwardly repeats 'Yollarda Otomobil Yollarının'.", "parse_failed": false}
+{"id": "LD075213LD", "verdict": "B", "reason": "A mistranslates 'факультативтік хаттамасына қосылу' as adding an 'important protocol', whereas B correctly uses 'seçmeli protokolüne katılması'.", "parse_failed": false}
+{"id": "LD002138LD", "verdict": "B", "reason": "A mistranslates 'Еуразиялық' as 'Avrupa' and omits the content of the provisions (құрамы мен санкциясын).", "parse_failed": false}
+{"id": "LD071930LD", "verdict": "A", "reason": "A correctly preserves the list structure governed by 'қамтиды' (içerir), whereas B scrambles the sentence grammar at the end.", "parse_failed": false}
+{"id": "LD012812LD", "verdict": "B", "reason": "A is incomplete and corrupted with HTML entities, omitting the entire parenthetical condition.", "parse_failed": false}
+{"id": "LD013053LD", "verdict": "A", "reason": "A correctly translates 'Алып тасталды' as 'kaldırılmıştır', whereas B incorrectly translates it as 'Değiştirilmiştir'.", "parse_failed": false}
+{"id": "LD061921LD", "verdict": "tie", "reason": "Both fail to translate the proverb correctly, mistranslating 'үйдің берекесі кіреді' as physically entering a house.", "parse_failed": false}
+{"id": "LD075682LD", "verdict": "B", "reason": "B translates 'құлдырау жалғасуда' accurately as 'düşüş hala devam ediyor' and uses more natural terminology.", "parse_failed": false}
+{"id": "LD030276LD", "verdict": "A", "reason": "A correctly maintains the head noun relationship ('тұлғаның құқықтары мен міндеттері'), which B distorts.", "parse_failed": false}
+{"id": "LD059102LD", "verdict": "B", "reason": "A completely omits the action of occupying/filling the positions ('иелену'), which B captures.", "parse_failed": false}
+{"id": "LD071606LD", "verdict": "A", "reason": "A correctly attaches the qualifying clause about the dispute arising from the Convention, which B misplaces in the clause hierarchy.", "parse_failed": false}
+{"id": "LD014738LD", "verdict": "A", "reason": "A is more natural and accurately translates 'анық түсінуіміз керек' ('açıkça anlamalıyız'), whereas B translates 'өткенін' overly literally.", "parse_failed": false}
+{"id": "LD033483LD", "verdict": "A", "reason": "A accurately translates 'қол қою үшін ... ашық болады' and 'Бүгінгі күнмен датасы қойылатын', which B mistranslates.", "parse_failed": false}
+{"id": "LD019415LD", "verdict": "tie", "reason": "Both translations are virtually identical with only a minor punctuation difference.", "parse_failed": false}
+{"id": "LD016441LD", "verdict": "A", "reason": "A is grammatically complete and uses the standard legal phrasing ('ölçekli işletmelerin', 'sağlamaktır').", "parse_failed": false}
+{"id": "LD025080LD", "verdict": "B", "reason": "A mistranslates 'кәмелетке толмаған' (minor/juvenile) as 'azınlık' (minority), which is a serious legal error.", "parse_failed": false}
+{"id": "LD065399LD", "verdict": "B", "reason": "B uses the natural Turkish idiomatic equivalent 'Kötü Gün' and appropriate aorist tense.", "parse_failed": false}
+{"id": "LD040822LD", "verdict": "A", "reason": "A correctly uses the standard environmental legal term 'İzin verilen emisyon' for 'Жол берілетін шығарындылар'.", "parse_failed": false}
+{"id": "LD033177LD", "verdict": "A", "reason": "B omits the key condition regarding the sale of fully consumed goods ('толық тұтынылатын тауарларды өткізу кезінде').", "parse_failed": false}
+{"id": "LD006639LD", "verdict": "B", "reason": "A translates \"орындарда\" (in places) as \"evlerde\" (in houses), which is factually incorrect.", "parse_failed": false}
+{"id": "LD029905LD", "verdict": "tie", "reason": "Both translations convey the original meaning accurately and fluently.", "parse_failed": false}
+{"id": "LD063061LD", "verdict": "A", "reason": "A translates \"ұсындым\" correctly as \"önerdim\" (proposed), whereas B uses \"tanıttım\" (introduced).", "parse_failed": false}
+{"id": "LD029306LD", "verdict": "B", "reason": "B forms a grammatically complete and natural Turkish predicate, whereas A uses an awkward construct and omits the copula.", "parse_failed": false}
+{"id": "LD015098LD", "verdict": "B", "reason": "A erroneously repeats \"hükümetler\", completely omitting the akims/governors mentioned in the source.", "parse_failed": false}
+{"id": "LD023612LD", "verdict": "A", "reason": "A correctly renders \"болмаған кезде\" as a condition (\"bulunmadığında\"), whereas B incorrectly turns it into a cause (\"için\").", "parse_failed": false}
+{"id": "LD008411LD", "verdict": "B", "reason": "B provides a natural Turkish expression for the source, whereas A's translation is literal and unidiomatic.", "parse_failed": false}
+{"id": "LD068867LD", "verdict": "B", "reason": "B is much more natural and accurate Turkish (\"ortak bir yatırım programı\"), while A is clumsy.", "parse_failed": false}
+{"id": "LD005968LD", "verdict": "A", "reason": "B mistranslates \"дәйекті түрде\" (consistently) as \"sadakatle\" (faithfully/loyally).", "parse_failed": false}
+{"id": "LD019309LD", "verdict": "review", "reason": "Both translations omit substantial, different portions of the complex legal provision.", "parse_failed": false}
+{"id": "LD034034LD", "verdict": "B", "reason": "B is grammatically correct; A has a case error (\"kendi devlet yapılarını ... karar verme\").", "parse_failed": false}
+{"id": "LD046996LD", "verdict": "A", "reason": "B omits \"Kazakistan Cumhuriyeti Kanunu\" and translates \"қолданысқа енгізіледі\" very poorly as \"kullanılır\".", "parse_failed": false}
+{"id": "LD012970LD", "verdict": "B", "reason": "B uses the standard legal term \"onay belgesi\" and provides a much more fluent translation than A.", "parse_failed": false}
+{"id": "LD003962LD", "verdict": "A", "reason": "B has broken syntax (\"istikrarının ... garanti edilmesi gerekir\") and suggests reuniting the child to an institution.", "parse_failed": false}
+{"id": "LD065736LD", "verdict": "B", "reason": "A omits the entire first half of the title regarding district, town, and rural district mayors.", "parse_failed": false}
+{"id": "LD038049LD", "verdict": "A", "reason": "A conveys the meaning smoothly in Turkish, whereas B uses the awkward and unnatural \"için amaçlanmıştır\".", "parse_failed": false}
+{"id": "LD042168LD", "verdict": "B", "reason": "A repeats \"gelişmekte\", missing \"дамыған\" (developed/gelişmiş).", "parse_failed": false}
+{"id": "LD041034LD", "verdict": "B", "reason": "A contains corrupted HTML entities (&amp; apos;).", "parse_failed": false}
+{"id": "LD064454LD", "verdict": "A", "reason": "B mistranslates \"республикалық\" (republican) as \"cumhurbaşkanlığı\" (presidential).", "parse_failed": false}
+{"id": "LD056463LD", "verdict": "A", "reason": "A translates the legal rule accurately and fluently; B suffers from severe grammatical distortion.", "parse_failed": false}
+{"id": "LD066578LD", "verdict": "B", "reason": "B captures the full meaning, whereas A has awkward and confusing word repetitions.", "parse_failed": false}
+{"id": "LD008724LD", "verdict": "B", "reason": "B correctly translates 'жария етіледі' as 'yayınlanacak', whereas A incorrectly translates it as 'halka açık olacak'.", "parse_failed": false}
+{"id": "LD008804LD", "verdict": "A", "reason": "A correctly renders the causal relationship and conditions, while B has disjointed grammar and distorts the meaning.", "parse_failed": false}
+{"id": "LD070236LD", "verdict": "B", "reason": "B is grammatically complete and natural, whereas A is missing proper punctuation and a finite verb.", "parse_failed": false}
+{"id": "LD049966LD", "verdict": "B", "reason": "A completely omits the condition 'олармен байланыс болған жағдайда', which B preserves.", "parse_failed": false}
+{"id": "LD037449LD", "verdict": "B", "reason": "B's 'kavramını getirmek' is closer to the source 'ұғымын енгізу' than A's 'kavramını uygulamak'.", "parse_failed": false}
+{"id": "LD042397LD", "verdict": "A", "reason": "B completely omits the main action 'шаралар қабылдау' in the first clause, whereas A retains all clauses.", "parse_failed": false}
+{"id": "LD058332LD", "verdict": "A", "reason": "A correctly translates 'еркіндік алады' (gains freedom); B changes it to passive 'serbest bırakılır' (is released).", "parse_failed": false}
+{"id": "LD055612LD", "verdict": "A", "reason": "A includes 'özellikle' for 'ерекше', which B omits.", "parse_failed": false}
+{"id": "LD075696LD", "verdict": "B", "reason": "B uses the correct legal term 'basitleştirilmiş' for 'оңайлатылған'.", "parse_failed": false}
+{"id": "LD004428LD", "verdict": "A", "reason": "B drops the object 'ахуал' (situation/condition), whereas A preserves the syntactic relationship.", "parse_failed": false}
+{"id": "LD058805LD", "verdict": "A", "reason": "A uses appropriate legal terminology and correct grammar ('soruşturma altındakilere... izin verilebilir'), while B uses ungrammatical phrasing and colloquial language.", "parse_failed": false}
+{"id": "LD062221LD", "verdict": "tie", "reason": "Both translations are identical.", "parse_failed": false}
+{"id": "LD071589LD", "verdict": "B", "reason": "B correctly capitalizes 'Protokol', matching the source legal convention.", "parse_failed": false}
+{"id": "LD057241LD", "verdict": "B", "reason": "A contains severe machine-translation glitches ('suç suç suçları', untranslated Russian words).", "parse_failed": false}
+{"id": "LD059496LD", "verdict": "B", "reason": "B includes the grammatical subject 'Vergi organları', which A omits.", "parse_failed": false}
+{"id": "LD002829LD", "verdict": "B", "reason": "B correctly retains the decision-making verb 'kararı alır' for 'шешім қабылдайды'.", "parse_failed": false}
+{"id": "LD027454LD", "verdict": "A", "reason": "A is grammatically sound, whereas B contains severe grammatical errors in its subject clause.", "parse_failed": false}
+{"id": "LD037241LD", "verdict": "B", "reason": "B accurately preserves the grammatical structure and case marker ('Kazakistan'da') of the source.", "parse_failed": false}
+{"id": "LD004305LD", "verdict": "B", "reason": "B correctly maintains the modal obligation 'қамтамасыз етуі керек' (sağlamalıdır), which A alters to future indicative.", "parse_failed": false}
+{"id": "LD031817LD", "verdict": "B", "reason": "B uses the more accurate legal term 'tarım arazisi' and correctly translates 'пайдаланылмай жатқан' as 'kullanılmayan'.", "parse_failed": false}
+{"id": "LD045071LD", "verdict": "A", "reason": "A correctly includes the required possessive suffix on the acronym ('GSYİH'si').", "parse_failed": false}
+{"id": "LD064016LD", "verdict": "A", "reason": "A provides a clean translation, whereas B uses the awkward tautological phrase 'harcadığı harcamalar'.", "parse_failed": false}
+{"id": "LD072857LD", "verdict": "review", "reason": "Both translations absurdly mistranslate the Kazakh legal subdivision term 'тармақ' (paragraph/clause) as 'ayet' (Quranic verse).", "parse_failed": false}
+{"id": "LD074365LD", "verdict": "A", "reason": "A retains 'салуға' (inşa etmeye), which B drops completely, rendering B's sentence incomplete.", "parse_failed": false}
+{"id": "LD018920LD", "verdict": "A", "reason": "A forms a grammatically coherent sentence and keeps 'бағдарламасы', which B omits.", "parse_failed": false}
+{"id": "LD020168LD", "verdict": "A", "reason": "B severely mistranslates legal terms, translating 'қайта өңдеу' as recycling and 'тұлғаларға' (persons) as 'şekillere' (shapes).", "parse_failed": false}
+{"id": "LD074361LD", "verdict": "B", "reason": "A creates a double negative nonsense phrase ('neresident olmayan'), whereas B translates correctly.", "parse_failed": false}
+{"id": "LD043053LD", "verdict": "B", "reason": "A changes 'келген елдеріне' (countries of origin) to 'herhangi bir ülkeye' (any country), altering the legal fact.", "parse_failed": false}
+{"id": "LD023796LD", "verdict": "B", "reason": "A mistranslates the local assembly 'Мәслихат' as 'Toplantı' (meetings), which is legally nonsensical.", "parse_failed": false}
+{"id": "LD009007LD", "verdict": "B", "reason": "B preserves the acknowledgment of reading/familiarization ('танысқаны'), which A completely omits.", "parse_failed": false}
+{"id": "LD056823LD", "verdict": "B", "reason": "B correctly uses the legal term 'tahkim' and accurately translates 'бас тартылмайды' as 'reddedilmez' rather than 'kaçınmaz'.", "parse_failed": false}
+{"id": "LD054440LD", "verdict": "B", "reason": "B captures the key concept of bundled provision ('топтап ұсыну' -> 'toplu olarak sunulması'), which A omits.", "parse_failed": false}
+{"id": "LD036273LD", "verdict": "review", "reason": "Both have severe errors: A mistranslates ID document as 'şahitlik belgesi', while B omits 'көшпелі' and repeats 'soyadı' for patronymic.", "parse_failed": false}
+{"id": "LD048250LD", "verdict": "B", "reason": "A mistranslates 'өскелең ұрпақ' (growing/younger generation) as 'yetişkinler' (adults), reversing the meaning.", "parse_failed": false}
+{"id": "LD073035LD", "verdict": "tie", "reason": "Both give an overly literal translation for 'right to organize/freedom of association' ('örgütlenme hakkı').", "parse_failed": false}
+{"id": "LD015512LD", "verdict": "B", "reason": "A produces incoherent phrasing ('konut alanlarının seyahat ve kiralama masrafları'), whereas B is grammatically correct.", "parse_failed": false}
+{"id": "LD053214LD", "verdict": "A", "reason": "B completely reverses the meaning by stating victims must pay ('geri ödeme yapmalıdırlar') instead of receive restitution.", "parse_failed": false}
+{"id": "LD036617LD", "verdict": "B", "reason": "B accurately translates 'пайдаланудың' (sömürü/abuse) and 'ұшырайтынын' (maruz kaldığını), which A distorts and omits.", "parse_failed": false}
+{"id": "LD031671LD", "verdict": "B", "reason": "B correctly renders the deontic obligation ('izin verilmemelidir') and translates 'жете тексеру' properly unlike A.", "parse_failed": false}

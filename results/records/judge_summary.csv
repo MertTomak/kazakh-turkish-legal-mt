@@ -1,0 +1,4 @@
+judge,model,comparison,n_items,wins_nllb600m_direct,wins_nllb600m_pivot_en,wins_tie,wins_review,review_share,position_flip_rate,n_conflicts,kappa_vs_human,kappa_vs_human_systems_only
+gemini,gemini-3.8-flash,nllb600m_direct__vs__nllb600m_pivot_en,300,92,123,19,66,0.22,0.18333333333333332,13,,
+groq,openai/gpt-oss-120b,nllb600m_direct__vs__nllb600m_pivot_en,300,51,78,66,105,0.35,0.34,41,,
+council,gemini+groq,nllb600m_direct__vs__nllb600m_pivot_en,300,39,63,16,182,0.6066666666666667,,,,

@@ -1,0 +1,54 @@
+{
+  "nllb600m_direct__vs__nllb600m_pivot_en": {
+    "systems": [
+      "nllb600m_direct",
+      "nllb600m_pivot_en"
+    ],
+    "judges": {
+      "gemini": {
+        "n": 30,
+        "position_flips": 13,
+        "position_flip_rate": 0.43333333333333335,
+        "missing_round2": 0,
+        "decisions": {
+          "review": 17,
+          "nllb600m_direct": 3,
+          "nllb600m_pivot_en": 10
+        },
+        "judge_code": "J1",
+        "vendor": "Google",
+        "model": "gemini-3.1-flash-lite",
+        "prompt_version": "judge_v1",
+        "wins": {
+          "nllb600m_direct": 3,
+          "nllb600m_pivot_en": 10,
+          "tie": 0,
+          "review": 17
+        },
+        "win_rate_of_decided": {
+          "nllb600m_direct": 0.23076923076923078,
+          "nllb600m_pivot_en": 0.7692307692307693
+        },
+        "review_share": 0.5666666666666667,
+        "per_round": {
+          "1": {
+            "nllb600m_pivot_en": 17,
+            "nllb600m_direct": 3,
+            "review": 10
+          },
+          "2": {
+            "review": 10,
+            "nllb600m_pivot_en": 15,
+            "nllb600m_direct": 4,
+            "tie": 1
+          }
+        },
+        "n_round3": 0,
+        "n_conflicts": 0,
+        "conflict_ids": [],
+        "parse_failures": 20
+      }
+    },
+    "inter_judge": {}
+  }
+}
