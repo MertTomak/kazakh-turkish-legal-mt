@@ -27,7 +27,7 @@ def test_ollama_turns_thinking_off_and_groq_does_not(monkeypatch):
     monkeypatch.setitem(sys.modules, "openai", _fake_openai(calls))
     pv.OpenAICompatibleProvider("ollama", "m", "http://x", "k").complete("s", "u")
     pv.OpenAICompatibleProvider("groq", "m", "http://x", "k").complete("s", "u")
-    assert calls[0]["extra_body"] == {"think": False}
+    assert calls[0]["extra_body"] == {"reasoning_effort": "none"}  # "think": False is ignored by Ollama's /v1
     assert "extra_body" not in calls[1]
     assert all(c["temperature"] == 0 for c in calls)
     assert [m["role"] for m in calls[0]["messages"]] == ["system", "user"]
