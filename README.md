@@ -443,9 +443,11 @@ Dev (7,488 sentences) shows the same order: chrF++ 44.43 direct vs 47.87 pivot.
   the kind of error BLEU and chrF++ do not see: through English, "shall" and "must" become plain
   statements.
 - **Leakage.** The 38 official test sentences with a near-copy in KazParC's official train/valid score
-  like the rest for these models: direct 41.8 vs 45.7 chrF++, pivot 49.1 vs 49.1. NLLB was never
-  trained on KazParC, so leakage only inflates models trained on the official split, such as a model
-  fine-tuned on it or ISSAI's Tilmash.
+  like the rest for these models: direct 41.8 vs 45.7 chrF++, pivot 49.1 vs 49.1. The off-the-shelf
+  NLLB checkpoint was not trained on KazParC's official train split, so this split's leakage gives it
+  no advantage. It matters for models trained on that split, such as a model fine-tuned on it or
+  ISSAI's Tilmash. Whether NLLB saw the same laws in its web-crawled pretraining data is a separate
+  question that we cannot check (section 7).
 
 Figures: `results/figures/chrf_by_system.svg` (scores with intervals), `diagnostics.svg` (meaning
 checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data). The fine-tuned model
