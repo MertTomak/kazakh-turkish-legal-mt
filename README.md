@@ -440,8 +440,8 @@ human English witness. On all 7,488 dev sentences, the generated English reaches
 against that witness. Its sentence-level score has a Spearman correlation of 0.551 with the final
 Turkish pivot score. The pivot beats the direct route on 62.0% of dev sentences, but this share is
 only 49.7% in the lowest English-step quartile and rises to 71.4% in the highest quartile. This
-supports the expected error-propagation pattern: when the first translation loses information, the
-second step usually cannot recover it. The committed source is `results/pivot_steps__dev.json`,
+is consistent with error propagation, but correlation of overlap scores alone cannot establish
+which step caused a semantic error. The committed source is `results/pivot_steps__dev.json`,
 produced by `python -m src.pivot_analysis steps --split dev`.
 
 `results/error_analysis_pivot__dev.tsv` is the frozen 30-item sheet for the accompanying qualitative

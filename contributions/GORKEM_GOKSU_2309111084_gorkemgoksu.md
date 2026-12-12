@@ -1,4 +1,4 @@
-# Görkem (GitHub: gorkemgoksu)
+# Görkem Göksu — 2309111084 (GitHub: gorkemgoksu)
 
 Role: the NLLB translation systems (direct, English pivot, fine-tuning) and the pivot error analysis.
 
