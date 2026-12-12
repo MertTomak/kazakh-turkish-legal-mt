@@ -1,0 +1,35 @@
+{
+  "seed": 13,
+  "rule4_length_ratio": {
+    "n": 50,
+    "labelled": 50,
+    "yes": 5,
+    "no": 45,
+    "?": 0,
+    "by_final": {
+      "dropped by 5_numbers": {
+        "yes": 1
+      },
+      "dropped by 8_dedup": {
+        "no": 1
+      },
+      "kept": {
+        "no": 44,
+        "yes": 4
+      }
+    }
+  },
+  "rule5_numbers": {
+    "n": 50,
+    "labelled": 50,
+    "yes": 38,
+    "no": 12,
+    "?": 0,
+    "by_final": {
+      "dropped by 5_numbers": {
+        "yes": 38,
+        "no": 12
+      }
+    }
+  }
+}
