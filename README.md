@@ -176,9 +176,37 @@ most missed obligations use the future tense (`içerecektir`), first person `-ma
 
 ## 3. Models
 
-`TODO(Zeynep, Görkem)`: one table with role (baseline / contribution), architecture, exact model
-(for example `facebook/nllb-200-distilled-600M`, not "NLLB"), pretrained or not, parameters,
-hardware and training time. Baselines and our own trained models are kept in separate rows.
+All systems use one pretrained checkpoint, `facebook/nllb-200-distilled-600M` (Transformer
+encoder-decoder, 615,073,792 parameters, revision `f8d333a`). The source language is set on the
+tokenizer (`kaz_Cyrl`) and the target language is forced as the first generated token
+(`forced_bos_token_id`: `tur_Latn` = 256184, `eng_Latn` = 256047). Every route decodes with the same
+settings: beam 4, `max_length` 256, batch 16, fp16 on GPU. Each prediction file has a
+`.meta.json` record next to it with every setting, the input hash and the timings.
+
+**Baselines (pretrained, not trained by us)**
+
+| System | Route | Training | Hardware | Inference dev / test (7,488 / 737 rows) |
+|---|---|---|---|---|
+| `nllb600m_direct` | kk → tr | none | RTX 4050 Laptop 6 GB | 47.7 / 3.4 min |
+| `nllb600m_pivot_en` | kk → en → tr, English kept in `.en.txt` | none | RTX 4050 Laptop 6 GB | 76.9 / 7.1 min |
+
+**Our contribution (trained by us)**
+
+| System | Route | Training | Hardware | Training time |
+|---|---|---|---|---|
+| `nllb600m_ft` | kk → tr | fine-tuned on our clean train split (67,394 pairs), seeds 13, 42, 2026 | `TODO`: from `train_summary.json` | `TODO`: from `train_summary.json` |
+
+Fine-tuning (`src/finetune_nllb.py`, settings in `configs/finetune.yaml`): Adafactor, learning rate
+1e-4, effective batch 32 (4 × 8 gradient accumulation), 5% warm-up, at most 2 epochs, bf16 on
+RTX 30/40 cards and fp16 on others. The shared 256k-token embedding stays frozen, so 352.7M of
+the 615M weights are trained and the run fits an 8 GB GPU. After every epoch a fixed 500-row dev
+sample (seed 13) is translated with the baseline decoding settings, and the epoch with the best
+dev chrF++ is kept. The kept model then translates dev and test through the same code as the
+baselines, so the fine-tuned system differs from `nllb600m_direct` only in its weights.
+
+Why fine-tuning counts as our contribution and the pretrained routes do not: the baselines are
+someone else's model run as published; `nllb600m_ft` is a model we trained on data we cleaned and
+split, and it is compared with the same checkpoint before training.
 
 ## 4. Metrics and protocol
 
@@ -421,7 +449,12 @@ python -m src.data.import_kazparc --kazparc <folder> --check   # rebuilds and co
 python -m src.data.clean --fit-thresholds   # optional: refit bands on official train+valid
 python -m src.data.clean                    # clean + dedup + split + item sets -> data/clean, data/sets
 python -m src.data.diagnostic_candidates measure   # diagnostic pattern check
-# 3. Training and translation: TODO(Zeynep, Görkem)
+# 3. Translation and fine-tuning (NLLB-200 600M; needs a CUDA GPU, or pass --cpu)
+#    For a CUDA build of torch: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+python -m src.translate_nllb --route direct   --split dev     # and --split test
+python -m src.translate_nllb --route pivot_en --split dev     # and --split test
+python -m src.finetune_nllb --seed 13 --splits dev test       # then --seed 42, --seed 2026
+python -m src.pivot_analysis steps --split dev                # English-step scores of the pivot
 
 # 4. Scoring (one command per prediction file), then the table and figures
 python -m src.eval.evaluate --system <system> --seed <seed> --split dev

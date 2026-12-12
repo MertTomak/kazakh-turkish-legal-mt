@@ -1,0 +1,65 @@
+{
+  "split": "dev",
+  "n_items": 7488,
+  "en_step": {
+    "chrF++": 63.16,
+    "BLEU": 39.49
+  },
+  "pivot_final": {
+    "chrF++": 47.87,
+    "BLEU": 16.29
+  },
+  "direct_final": {
+    "chrF++": 44.43,
+    "BLEU": 13.69
+  },
+  "spearman_en_step_vs_pivot_final": 0.551,
+  "share_pivot_better_sentence": 0.62,
+  "by_en_step_quartile": [
+    {
+      "quartile": 1,
+      "n": 1872,
+      "en_step_chrf_range": [
+        2.91,
+        52.84
+      ],
+      "mean_chrf_pivot": 38.13,
+      "mean_chrf_direct": 37.8,
+      "share_pivot_better": 0.497
+    },
+    {
+      "quartile": 2,
+      "n": 1872,
+      "en_step_chrf_range": [
+        52.86,
+        63.22
+      ],
+      "mean_chrf_pivot": 46.4,
+      "mean_chrf_direct": 43.43,
+      "share_pivot_better": 0.601
+    },
+    {
+      "quartile": 3,
+      "n": 1872,
+      "en_step_chrf_range": [
+        63.23,
+        71.78
+      ],
+      "mean_chrf_pivot": 50.73,
+      "mean_chrf_direct": 45.6,
+      "share_pivot_better": 0.666
+    },
+    {
+      "quartile": 4,
+      "n": 1872,
+      "en_step_chrf_range": [
+        71.79,
+        100.0
+      ],
+      "mean_chrf_pivot": 57.5,
+      "mean_chrf_direct": 50.84,
+      "share_pivot_better": 0.714
+    }
+  ],
+  "note": "chrF++ per sentence (sacreBLEU, word_order=2). en_step = our English vs KazParC's human English."
+}

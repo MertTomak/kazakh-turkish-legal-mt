@@ -1,0 +1,31 @@
+# NLLB-600M fine-tuning on our clean legal train split (plan v5, section 6: nllb600m_ft, bonus).
+# Owner: Gorkem. Every value here is chosen on dev chrF++ only; test is never used for choices.
+#   python -m src.finetune_nllb --seed 13          (then 42, 2026)
+
+model_id: facebook/nllb-200-distilled-600M
+revision: f8d333a098d19b4fd9a8b18f94170487ad3f821d   # same pinned commit as the baselines
+src_code: kaz_Cyrl
+tgt_code: tur_Latn
+
+data:
+  train: data/clean/train.jsonl.gz
+  dev: data/clean/dev.jsonl.gz
+  max_train_rows: null      # null = all rows; set a number only if the GPU time is not enough (README says how many)
+  dev_eval_rows: 500        # dev rows scored after every epoch to pick the best epoch (seed 13 sample)
+  max_length: 256           # tokens, source and target; same limit as decoding
+
+train:
+  epochs: 2
+  learning_rate: 1.0e-4     # Adafactor; candidates tried on dev: see README "Fine-tuning"
+  optimizer: adafactor      # factored second moments: fits an 8 GB GPU, AdamW does not
+  batch_size: 4             # per step; measured peak train memory: 5.8 GB at 2, 8.9 GB at 8 (bf16)
+  grad_accumulation: 8      # effective batch 32 sentence pairs
+  warmup_fraction: 0.05
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  freeze_embeddings: true   # the shared 256k x 1024 embedding (262M of 615M weights) stays as it is
+  gradient_checkpointing: true
+  precision: auto           # bf16 if the GPU supports it (RTX 30/40), else fp16 (T4)
+  logging_steps: 50
+
+output_dir: checkpoints     # gitignored; weights never go into the repo
