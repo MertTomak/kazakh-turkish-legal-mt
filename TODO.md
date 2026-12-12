@@ -31,7 +31,7 @@ Dondurma tarihleri sabit: çeviri **11 Ara 23:00**, kod **13 Ara 22:00**.
 - [ ] Zeynep: kota kalırsa karşılaştırma 2 (ft ve iyi olan baseline)
 - [ ] Batuhan, Mert, Zeynep, Görkem: kalibrasyon etiketleri — kendi sayfanı doldur (`data/calibration/sheets/<ad>.tsv`, 30 madde), kurallar HANDOFFS'ta
 - [ ] Batuhan: `--final` koşuları, `compare`, kappa, `aggregate`, `stats`, `benchmark.csv`
-- [ ] Mert: kural 4 ve 5 elle denetim (50'şer), tanı seti
+- [x] Mert: kural 4 ve 5 elle denetim (50'şer), tanı seti — PR #7, #8
 - [ ] Görkem: hata analizi (pivot ara metni ile hata hangi adımda?)
 - [ ] Yağız: gerçek sayılar slayta, prova 1–3
 
