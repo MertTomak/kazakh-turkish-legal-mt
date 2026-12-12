@@ -1,0 +1,80 @@
+{
+  "run": "nllb600m_ft__seed13__dev",
+  "system": "nllb600m_ft",
+  "route": "direct",
+  "role": "contribution",
+  "architecture": "Transformer encoder-decoder (NLLB-200 distilled)",
+  "model_id": "facebook/nllb-200-distilled-600M (fine-tuned)",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "src_code": "kaz_Cyrl",
+  "tgt_code": "tur_Latn",
+  "pivot_code": null,
+  "forced_bos": "tur_Latn:256184",
+  "num_beams": 4,
+  "max_length": 256,
+  "batch_size": 16,
+  "seed": 13,
+  "split": "dev",
+  "n_items": 7488,
+  "items_sha256": "6220b0a0005025a316d55c6958cd1d3d06ee22d48b7652b9c2732f15fa170e31",
+  "n_params": 615073792,
+  "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU 6GB",
+  "train_minutes": 69.8,
+  "infer_minutes": 250.06,
+  "transformers_version": "5.27.0",
+  "torch_version": "2.14.1+cu130",
+  "git_commit": "accabbe54bf0faecd42e88bf07797dde6efeacb6",
+  "date": "2026-12-11",
+  "dtype": "float16",
+  "input": "data/clean/dev.jsonl.gz",
+  "training": {
+    "run": "nllb600m_ft_seed13",
+    "n_train_pairs": 12000,
+    "n_trainable_params": 352718848,
+    "precision": "bf16",
+    "peak_gpu_memory_gb": {
+      "train": 5.82,
+      "dev_check": 6.9
+    },
+    "epochs": [
+      {
+        "epoch": 1.0,
+        "step": 375,
+        "dev_chrfpp": 57.91,
+        "dev_bleu": 28.05,
+        "dev_loss": 1.0928
+      }
+    ],
+    "best_dev_chrfpp": 57.91,
+    "best_checkpoint": "checkpoint-375",
+    "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU 6GB",
+    "config": {
+      "model_id": "facebook/nllb-200-distilled-600M",
+      "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+      "src_code": "kaz_Cyrl",
+      "tgt_code": "tur_Latn",
+      "data": {
+        "train": "data/clean/train.jsonl.gz",
+        "dev": "data/clean/dev.jsonl.gz",
+        "max_train_rows": 12000,
+        "dev_eval_rows": 200,
+        "max_length": 256
+      },
+      "train": {
+        "epochs": 1.0,
+        "learning_rate": 0.0001,
+        "optimizer": "adafactor",
+        "batch_size": 2,
+        "grad_accumulation": 16,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "max_grad_norm": 1.0,
+        "freeze_embeddings": true,
+        "gradient_checkpointing": true,
+        "precision": "auto",
+        "logging_steps": 50
+      },
+      "output_dir": "checkpoints"
+    }
+  }
+}
