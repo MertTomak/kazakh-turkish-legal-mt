@@ -1,0 +1,34 @@
+{
+ "rounds": {
+  "1": {
+   "n_items": 300,
+   "n_requests": 30,
+   "n_parse_retries": 0,
+   "date": "2026-12-12"
+  },
+  "2": {
+   "n_items": 300,
+   "n_requests": 30,
+   "n_parse_retries": 0,
+   "date": "2026-12-12"
+  },
+  "3": {
+   "n_items": 300,
+   "n_requests": 30,
+   "n_parse_retries": 0,
+   "date": "2026-12-12"
+  }
+ },
+ "judge": "J3",
+ "provider": "ollama",
+ "vendor": "Alibaba",
+ "model": "qwen3:8b",
+ "comparison": "nllb600m_direct__vs__nllb600m_pivot_en",
+ "prompt_version": "judge_v1",
+ "prompt_sha256": "463ac3052161ab01d95f6d3fcec482f43a695cb22ff5ac95140c5b329516060e",
+ "items_per_request": 10,
+ "temperature": 0,
+ "provider_settings": {
+  "reasoning_effort": "none"
+ }
+}
