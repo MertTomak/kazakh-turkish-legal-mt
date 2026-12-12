@@ -12,14 +12,29 @@ parallel in four languages, we also test whether translating through English or 
 
 ## 1. Why it is novel
 
-`TODO(Mert, Görkem)`. Points to cover:
+**Who needs it.** Kazakhstan and Türkiye share treaties, trade and investment, and a growing
+amount of Kazakh law has to be read in Turkish. Kazakh is a low-resource language, and parallel
+Kazakh–Turkish legal data is scarce. In law a small error is not small: a lost "not" or a "shall"
+that becomes "may" changes what the text requires.
 
-- Kazakh is a low-resource language. The legal domain matters, because a lost negation or
-  obligation changes the law.
-- KazParC's official test split is random by line, and legal text repeats boilerplate. We measure
-  how many official test sentences have a near-copy in training, and how much that inflates scores.
-- Direct kk→tr compared with kk→en→tr and kk→ru→tr on the same sentences.
-- A hand-checked negation / obligation / number test set, because BLEU and chrF++ do not see a lost "not".
+**The data is ours to clean.** We take the legal part of KazParC (77,183 rows), clean it with
+logged rules and audit two of the rules by hand (section 2.2). KazParC's official test split is
+random by line, and legal text repeats the same boilerplate, so we measure how many official test
+sentences have a near copy in the official train or valid split: 38 of 737 (5.16%, section 2.3). We
+remove those copies from our training data and report the leaked sentences separately.
+
+**The pivot question.** Kazakh and Turkish are both Turkic languages, so a direct model may keep the
+structure better, while the English pivot has far more training data behind it. We compare direct
+kk→tr with kk→en→tr using the same NLLB-200 model on the same frozen test sentences, and we keep the
+English middle step so we can see where an error happens.
+
+**Measuring what BLEU misses.** We built a hand-labelled set of 200 test sentences for negation,
+obligation and numbers (section 2.4). It shows whether each route keeps the legal meaning, which
+surface overlap scores do not show.
+
+**Checking the judges.** Three LLM judges from three companies compare the two routes in three rounds,
+and we measure how often they agree with each other and with human labels (Cohen's kappa,
+section 4b).
 
 ## 2. Data
 
@@ -424,11 +439,30 @@ Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Ba
   may therefore partly be memory. The same question applies to every pretrained model we compare,
   and to the fine-tuned model, which starts from the same checkpoint. We report it as a limit,
   not as a measured number.
+- **Cleaning is not perfect in either direction.** Rule 5 (numbers) drops 688 rows; in a seeded
+  audit of 50, 12 were correct translations (Roman numerals, numbers written as words, units), so
+  it also removes some good data. Rule 4 (length ratio) only flags; 5 of 50 audited flagged rows
+  were really wrong, and 4 of those stay in the data (section 2.2).
+- **Leakage is measured on the Kazakh side only,** with character 5-gram Jaccard ≥ 0.8. A
+  reworded copy of a test sentence below that threshold is not caught.
+- **The test set is small and mixed.** 737 sentences give wide confidence intervals for small
+  differences, and KazParC's "legal" domain also holds speeches and UN documents, not only statutes.
+- **The diagnostic set has one labeller,** who read the Kazakh meaning through the English and
+  Russian translations. The automatic Turkish checks it measures are imperfect: precision 0.86 /
+  recall 0.69 for negation and 0.69 / 0.77 for obligation (`data/diagnostic/pattern_precision.json`),
+  so the "kept" rates in section 5 are estimates.
 
 ## 8. Folder structure
 
 | Path | Purpose |
 |---|---|
+| `configs/clean.yaml` | Cleaning thresholds, seeds and split sizes |
+| `src/data/clean.py` | Cleaning rules 1–6 and 8 → `data/clean/cleaned.jsonl.gz`, `cleaning_log.csv`, `cleaning_summary.json` |
+| `src/data/dedup.py` | Near-duplicate groups (MinHash LSH + exact Jaccard) and leakage of the official split |
+| `src/data/split.py` | Leak-free group split → `data/clean/{train,dev,test}.jsonl.gz`, `split_report.json` |
+| `src/data/sets.py` | Calibration (100) and judge (300) item ids → `data/sets/` |
+| `src/data/audit.py` | Seeded audit sheets for rules 4 and 5 and their summary → `data/audit/` |
+| `src/data/diagnostic_candidates.py` | Diagnostic set: candidate draw, final file and pattern check → `data/diagnostic/` |
 | `src/data/import_kazparc.py` | Downloaded KazParC CSVs → `data/raw/kazparc_legal.jsonl.gz` with checksums |
 | `src/data/stats.py` | Data tables (`results/data_stats.*`) and `results/figures/length_legal.svg` |
 | `src/eval/metrics.py` | chrF++ and BLEU via sacreBLEU, per-sentence statistics |
@@ -438,8 +472,12 @@ Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Ba
 | `src/eval/compare.py` | Paired bootstrap between two systems |
 | `src/eval/aggregate.py` | All run JSONs → `results/benchmark.csv` and figures |
 | `data/raw/` | Raw data, sources and checksums (see 2.1) |
+| `data/clean/` | Cleaned data, frozen splits and their reports (see 2.2–2.3) |
+| `data/sets/` | Frozen calibration and judge item ids |
+| `data/audit/` | Rule 4 and 5 audit sheets and `audit_summary.json` |
+| `data/diagnostic/` | Labelled negation / obligation / number set and `pattern_precision.json` |
 | `results/` | `data_stats.*`, `predictions/`, `runs/`, `benchmark.csv`, `figures/` |
-| `tests/` | Tests for data import, statistics and evaluation |
+| `tests/` | Tests for data import, cleaning, split, item sets, audit, diagnostic set, statistics and evaluation |
 | `requirements.txt` | Pinned package versions (Python 3.12) |
 | `pytest.ini` | Lets `pytest` import `src` from the repository root |
 | `.gitignore` | Keeps caches, virtual environments, model weights and planning notes out of the repository |
