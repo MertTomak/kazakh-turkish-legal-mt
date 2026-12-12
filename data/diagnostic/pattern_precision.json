@@ -1,0 +1,20 @@
+{
+  "n_labelled": 200,
+  "n_used": 197,
+  "patterns": "src/eval/diagnostics.py",
+  "negation": {
+    "tp": 50,
+    "fp": 8,
+    "fn": 22,
+    "precision": 0.862,
+    "recall": 0.694
+  },
+  "obligation": {
+    "tp": 57,
+    "fp": 26,
+    "fn": 17,
+    "precision": 0.687,
+    "recall": 0.77
+  },
+  "number_match_on_references": 1.0
+}

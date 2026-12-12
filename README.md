@@ -123,7 +123,43 @@ scores separately.
 
 ### 2.4 Diagnostic set (negation / obligation / numbers)
 
-`TODO(Mert)`: `data/diagnostic/negation_modality.tsv`, how candidates were selected and labelled.
+`data/diagnostic/negation_modality.tsv` holds 200 test sentences with columns
+`id, has_negation, has_obligation, numbers, ref_ok, note`. The evaluation uses it to check whether
+a system keeps negation, obligation and numbers.
+
+**Selection** (`python -m src.data.diagnostic_candidates select`, seed 13). From the 711 test rows
+with at most 60 Kazakh tokens, three pools are built from Kazakh cues: negation (`емес`, `жоқ`, negative
+verb suffixes; 121 rows), obligation (`тиіс`, `міндетті`, `керек`, `қажет`; 201 rows) and numbers
+(113 rows). 80, 70 and 50 rows are drawn from them without repeats, which gives 200 candidates.
+The cue lists drop known false hits such as `немесе` ("or") and `қамау` ("detention").
+
+**Labels** (sentence-level, 0/1):
+
+- `has_negation`: the sentence negates a predicate, prohibits something, or says "without"/"unless".
+  Lexical negation inside a term (`резидент емес` "non-resident", `үкіметтік емес` "non-governmental")
+  and "except" (`қоспағанда`) are not counted.
+- `has_obligation`: the sentence states a duty (`тиіс`, `міндетті`, deontic `керек`/`қажет`,
+  `міндеттенеді` "undertakes"). The nouns `міндет`/`міндеттеме` ("duty", "obligation"), the adjectives
+  `міндетті`/`қажетті` ("compulsory", "necessary") and the adverb `міндетті түрде` ("certainly") are not.
+- `ref_ok`: the Turkish reference keeps the negation, the obligation and every number of the source.
+  An obligation rendered with the Turkish future tense (`içerecektir`) counts as kept.
+
+Result: 73 rows with negation, 77 with obligation (18 with both, 68 with neither), 72 with numbers.
+`ref_ok = 0` for 3 rows: two references drop the obligation, one drops "without forming a permanent
+establishment". All numbers match between source and reference.
+
+**Pattern check** (`measure` → `data/diagnostic/pattern_precision.json`). The Turkish patterns in
+`src/eval/diagnostics.py` are run on the 197 references with `ref_ok = 1` or nothing to keep:
+
+| Pattern | TP | FP | FN | Precision | Recall |
+|---|---|---|---|---|---|
+| negation | 50 | 8 | 22 | 0.862 | 0.694 |
+| obligation | 57 | 26 | 17 | 0.687 | 0.770 |
+
+The diagnostic scores therefore carry this pattern error. Most negation misses are nominal
+negations (`olmaması`, `edilmemesi`, `sunulmaması`, `açıklamadan`); most false negations are lexical
+`olmayan` ("non-"). Most false obligations are the noun `yükümlülük` and the adjective `zorunlu`;
+most missed obligations use the future tense (`içerecektir`), first person `-malıyız`, or `taahhüt eder`.
 
 ## 3. Models
 
