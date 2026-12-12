@@ -398,18 +398,17 @@ python -m src.eval.calibration report --a nllb600m_direct --b nllb600m_pivot_en
 
 Numbers are copied from `results/judge_summary.json` (300 items, `nllb600m_direct` vs
 `nllb600m_pivot_en`, `judge_v1`). Kappa against humans uses the labels in
-`data/calibration/labels.tsv` (`python -m src.eval.calibration collect`): 90 labels from three of the
-four labellers (Batuhan, Mert, Zeynep) on 80 of the 100 calibration items; Görkem's sheet is
-still empty, and the numbers are recomputed when it is in. Items labelled twice count only when the two
-people agree, so 74 items are compared. Kappa is over the
-four labels (A/B/tie/review mapped to systems), with a 95% bootstrap interval.
+`data/calibration/labels.tsv` (`python -m src.eval.calibration collect`): 120 labels from the four
+labellers on all 100 calibration items, 20 of them labelled by two people. Items labelled twice
+count only when the two people agree, so 89 items are compared. Kappa is over the four labels
+(A/B/tie/review mapped to systems), with a 95% bootstrap interval.
 
 | Judge | Wins direct | Wins pivot | Tie | Review share | Position flip rate | Conflicts | kappa vs humans |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| J1 | 92 | 123 | 19 | 0.22 | 0.18 | 13 | 0.25 [0.10, 0.40] |
-| J2 | 51 | 78 | 66 | 0.35 | 0.34 | 41 | 0.18 [0.08, 0.29] |
-| J3 | 58 | 70 | 11 | 0.54 | 0.53 | 37 | 0.05 [-0.07, 0.17] |
-| Council | 62 | 85 | 16 | 0.46 | n/a | n/a | 0.19 [0.08, 0.29] |
+| J1 | 92 | 123 | 19 | 0.22 | 0.18 | 13 | 0.33 [0.18, 0.47] |
+| J2 | 51 | 78 | 66 | 0.35 | 0.34 | 41 | 0.20 [0.09, 0.30] |
+| J3 | 58 | 70 | 11 | 0.54 | 0.53 | 37 | 0.14 [0.01, 0.26] |
+| Council | 62 | 85 | 16 | 0.46 | n/a | n/a | 0.28 [0.16, 0.39] |
 
 Wins exclude `review` (J1: 66 items, J2: 105, J3: 161, council: 137). Among the decided items J1
 prefers the pivot in 57%, J2 in 60%, J3 in 55% and the council in 58%. J2 says `tie` far more often than J1 and is less stable under the A/B swap.
@@ -423,19 +422,20 @@ more than half of its decisions become `review`: the small local model reads Kaz
 less reliably than J1 and J2. Where it does commit, it mostly agrees with them. Did the reference change decisions (round 3)? J1 contradicted its own round 1-2 decision on
 13 items and J2 on 41; the items are in each judge's `conflicts.tsv` for bilingual reading.
 **Calibration against the humans.** On the items where both the judge and the human picked a
-system, kappa is J1 0.41 (n=47), J2 0.44 (n=27), J3 -0.05 (n=38) and the council 0.39 (n=35).
-Over all four labels J1 agrees with the humans best (0.25); J1 and J2 are close once both commit to a
-system. J3 is at chance level, so J3 should not be trusted on its own here. Two things
-limit these numbers. First, the human reference is noisy: on the 10 items labelled by two people,
-they agreed on 4 (kappa -0.25); nobody on the team reads
-Kazakh, and the labellers worked from the English and Russian witnesses. Second, the samples are small
-(80 items), so the intervals are wide. Reading the disagreements shows that the human label is
-not always the right one. For `LD000699LD` the human picked the pivot, but the pivot drops
-"well-prepared" (*hazırlıklı*), which the English witness and the Turkish reference both keep; J1 and J2
-picked the direct output for exactly that reason. The kappa is therefore a lower bound on how well the
-judges work, not a verdict against them. Every disagreement, with the source, both outputs, the human
-note and each judge's reasons, is in `results/calibration/disagreements_readable.md`
-(`python -m src.judge.review_tables disagreements`).
+system, kappa is J1 0.46 (n=56), J2 0.46 (n=33),
+J3 0.12 (n=44) and the council 0.52 (n=43). Over all four labels
+J1 agrees with the humans best (0.33), and the
+council of three is close to it while also deciding more items. J3 alone is near chance, so it should not be
+trusted on its own. Two things limit these numbers. First, the human reference is noisy: on the
+20 items labelled by two people they agreed on 9 (kappa 0.11,
+95% CI [-0.21, 0.45]); nobody on the team reads Kazakh, and the labellers worked from the English
+and Russian witnesses. Second, the samples are small (89 items), so the intervals are wide.
+Reading the disagreements shows that the human label is not always the right one. For `LD000699LD` the
+human picked the pivot, but the pivot drops "well-prepared" (*hazırlıklı*), which the English witness
+and the Turkish reference both keep; J1 and J2 picked the direct output for exactly that reason. The
+kappa is therefore a lower bound on how well the judges work, not a verdict against them. Every
+disagreement, with the source, both outputs, the human note and each judge's reasons, is in
+`results/calibration/disagreements_readable.md` (`python -m src.judge.review_tables disagreements`).
 
 ### Limits of the judges
 
@@ -454,30 +454,43 @@ The test split (737 official legal sentences) was scored once, with `--final`, o
 | System (NLLB-200 600M) | chrF++ [95% CI] | BLEU [95% CI] | Negation kept | Obligation kept | Numbers kept |
 |---|---|---|---|---|---|
 | `nllb600m_direct` kk→tr | 45.45 [44.51, 46.47] | 14.93 [13.77, 16.10] | 69.4% | 82.4% | 93.1% |
-| `nllb600m_pivot_en` kk→en→tr | **49.10** [48.15, 50.04] | **18.00** [16.81, 19.21] | 68.1% | 71.6% | 90.3% |
+| `nllb600m_pivot_en` kk→en→tr | 49.10 [48.15, 50.04] | 18.00 [16.81, 19.21] | 68.1% | 71.6% | 90.3% |
+| `nllb600m_ft` kk→tr, fine-tuned (seed 13) | **55.09** [53.98, 56.21] | **25.12** [23.49, 26.77] | 63.9% | 78.4% | 95.8% |
 
-Dev (7,488 sentences) shows the same order: chrF++ 44.43 direct vs 47.87 pivot.
+Dev (7,488 sentences) shows the same order: chrF++ 44.43 direct, 47.87 pivot, 57.93
+fine-tuned. The fine-tuned model is one training run (seed 13), so its row has no spread over seeds
+(section 3).
 
 - **Pivot beats direct on surface overlap.** The paired bootstrap (1000 resamples, seed 2026) gives
   pivot − direct = **+3.65 chrF++ [+2.79, +4.50]** and **+3.08 BLEU [+2.24, +4.02]**, p < 0.001
   (`results/comparisons/`). All three LLM judges and the council also prefer the pivot on the items
   they decide (section 4b).
+- **Fine-tuning on our clean legal data helps most.** Paired bootstrap: fine-tuned − direct =
+  **+9.65 [+8.36, +10.84] chrF++** and +10.19 [+8.74, +11.71] BLEU; fine-tuned − pivot =
+  **+6.00 [+4.93, +7.11] chrF++** and +7.11 [+5.52, +8.78] BLEU, both p < 0.001. Starting from the
+  same checkpoint, in-domain Kazakh-Turkish training beats the English bridge.
 - **The pivot loses more legal meaning.** On the diagnostic set (`data/diagnostic/`), the pivot keeps
   the obligation in 71.6% of the 74 obligation items, against 82.4% for the direct route. It also
   keeps the numbers slightly less often (90.3% vs 93.1% of 72 items), and the negation is kept equally
   rarely by both (about 69% of 72 items). The sets are small, so this is a signal, not a verdict. It is
   the kind of error BLEU and chrF++ do not see: through English, "shall" and "must" become plain
-  statements.
+  statements. The fine-tuned model keeps the numbers best (95.8%) but the negation
+  least often (63.9%), so a higher chrF++ does not mean every legal fact is safe.
 - **Leakage.** The 38 official test sentences with a near-copy in KazParC's official train/valid score
-  like the rest for these models: direct 41.8 vs 45.7 chrF++, pivot 49.1 vs 49.1. The off-the-shelf
+  like the rest for the two off-the-shelf routes: direct 41.8 vs 45.7 chrF++, pivot 49.1 vs 49.1. The off-the-shelf
   NLLB checkpoint was not trained on KazParC's official train split, so this split's leakage gives it
   no advantage. It matters for models trained on that split, such as a model fine-tuned on it or
   ISSAI's Tilmash. Whether NLLB saw the same laws in its web-crawled pretraining data is a separate
-  question that we cannot check (section 7).
+  question that we cannot check (section 7). The fine-tuned model shows the effect we removed copies
+  for: it scores 65.1 chrF++ on the 38 leaked sentences against
+  54.4 on the rest. Their near-copies (Jaccard ≥ 0.8) are not in our training data
+  (`split_report.json`: 0 test rows with such a copy), but
+  38 test rows still have a looser match (Jaccard ≥ 0.7) in train. The leaked sentences are legal
+  boilerplate, so looser variants of the same templates that we did not remove (below 0.8) are the
+  likely reason. The fine-tuned score on the 699 other sentences (54.4) is the fairer number.
 
 Figures: `results/figures/chrf_by_system.svg` (scores with intervals), `diagnostics.svg` (meaning
-checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data). The fine-tuned model
-(`nllb600m_ft`) is added to the table when its predictions are in (`TODO(Görkem)`).
+checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data).
 
 ## 6. Error analysis
 
@@ -499,8 +512,8 @@ from those fields are claimed until the sheet has been completed and validated w
 
 ## 7. Limitations
 
-- **Few and noisy human labels.** Only three of four labellers finished, so the judge-human kappa rests
-  on about 80 items and the human-human check on 10. The labellers do not read Kazakh and judged
+- **Few and noisy human labels.** The judge-human kappa rests on 89 items and the human-human
+  check on 20, where two labellers agreed on only 9. The labellers do not read Kazakh and judged
   through the English and Russian translations, so they can miss what only the Kazakh source shows.
 - **One reference per sentence and a small diagnostic set.** BLEU and chrF++ compare against one
   professional translation, which also contains errors (section 2.2). The negation, obligation and
@@ -645,5 +658,5 @@ its CC BY 4.0 license (`DATA_LICENSE.md`).
 | Cemal Batuhan Baş | 2309111036 | `BatuhanbasSwe` | Raw data, evaluation and calibration, J3 judge, coordination | [file](contributions/CEMAL_BATUHAN_BAS_2309111036_BatuhanbasSwe.md) |
 | Mert Tomak | 2409011055 | `MertTomak` | Cleaning, leak-free split, item sets, audit, diagnostic set | [file](contributions/MERT_TOMAK_2409011055_MertTomak.md) |
 | Zeynep Çelik | 2309111135 | `zeynepcelikx` | LLM judges (J1, J2), prompt, judge summary | [file](contributions/ZEYNEP_CELIK_2309111135_zeynepcelikx.md) |
-| Görkem `TODO(Görkem)` | `TODO` | `gorkemgoksu` | NLLB direct and pivot translation, fine-tuning, pivot analysis | `TODO(Görkem)`: rename `contributions/gorkem.md` |
+| Görkem Göksu | 2309111084 | `gorkemgoksu` | NLLB direct and pivot translation, fine-tuning, pivot analysis | [file](contributions/GORKEM_GOKSU_2309111084_gorkemgoksu.md) |
 | Yağız `TODO(Yağız)` | `TODO` | `TODO` | Presentation | `TODO(Yağız)` |

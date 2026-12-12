@@ -1,0 +1,29 @@
+{
+  "a": "nllb600m_ft__seed13__test",
+  "b": "nllb600m_pivot_en__seed0__test",
+  "split": "test",
+  "tests": {
+    "chrfpp": {
+      "delta": 5.9987914142963135,
+      "ci95": [
+        4.9329634422132305,
+        7.114412563247724
+      ],
+      "p_value": 0.0,
+      "a_wins_share": 1.0,
+      "n_resamples": 1000,
+      "seed": 2026
+    },
+    "bleu": {
+      "delta": 7.111692860727899,
+      "ci95": [
+        5.524559971146727,
+        8.783766093013845
+      ],
+      "p_value": 0.0,
+      "a_wins_share": 1.0,
+      "n_resamples": 1000,
+      "seed": 2026
+    }
+  }
+}

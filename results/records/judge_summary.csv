@@ -1,5 +1,5 @@
 judge,model,comparison,n_items,wins_nllb600m_direct,wins_nllb600m_pivot_en,wins_tie,wins_review,review_share,position_flip_rate,n_conflicts,kappa_vs_human,kappa_vs_human_systems_only
-gemini,gemini-3.8-flash,nllb600m_direct__vs__nllb600m_pivot_en,300,92,123,19,66,0.22,0.18333333333333332,13,0.24915445321307775,0.41372141372141363
-groq,openai/gpt-oss-120b,nllb600m_direct__vs__nllb600m_pivot_en,300,51,78,66,105,0.35,0.34,41,0.18118948824343017,0.43916913946587527
-ollama,qwen3:8b,nllb600m_direct__vs__nllb600m_pivot_en,300,58,70,11,161,0.5366666666666666,0.53,37,0.051282051282051294,-0.05247813411078714
-council,gemini+groq+ollama,nllb600m_direct__vs__nllb600m_pivot_en,300,62,85,16,137,0.45666666666666667,,,0.18661455788959455,0.3930635838150289
+gemini,gemini-3.8-flash,nllb600m_direct__vs__nllb600m_pivot_en,300,92,123,19,66,0.22,0.18333333333333332,13,0.3281068524970965,0.45994065281899116
+groq,openai/gpt-oss-120b,nllb600m_direct__vs__nllb600m_pivot_en,300,51,78,66,105,0.35,0.34,41,0.20029406959647117,0.4634146341463415
+ollama,qwen3:8b,nllb600m_direct__vs__nllb600m_pivot_en,300,58,70,11,161,0.5366666666666666,0.53,37,0.1401694915254237,0.12184873949579847
+council,gemini+groq+ollama,nllb600m_direct__vs__nllb600m_pivot_en,300,62,85,16,137,0.45666666666666667,,,0.27891742802965,0.5168539325842696

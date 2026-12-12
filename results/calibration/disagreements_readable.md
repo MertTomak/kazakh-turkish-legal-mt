@@ -1,12 +1,12 @@
 # Judge vs human disagreements
 
-80 human-labelled items; 65 where at least one judge differs from the human decision. Systems are shown by name; the humans saw only A and B.
+100 human-labelled items; 74 where at least one judge differs from the human decision. Systems are shown by name; the humans saw only A and B.
 
 | Judge | opposite system | judge undecided | human undecided | tie vs review |
 |---|---:|---:|---:|---:|
-| J1 Gemini | 12 | 19 | 4 | 1 |
-| J2 Groq | 7 | 39 | 1 | 1 |
-| J3 Ollama | 19 | 28 | 2 | 3 |
+| J1 Gemini | 13 | 20 | 5 | 1 |
+| J2 Groq | 8 | 43 | 3 | 1 |
+| J3 Ollama | 19 | 32 | 3 | 3 |
 
 *opposite system* means the judge picked the other system than the human; those are the items to read first.
 
@@ -324,6 +324,7 @@
 - TR reference: Buradaki temel amaç, para politikasının teşvik edici rolünün yeniden tesis edilmesi ve özel sermayenin ekonominin finansmanına dahil edilmesidir.
 - direct: Burada başlıca görev para-kredit politikasının teşvikçi rolünü düzeltmek ve ekonomiyi finanse etmek için özel sermaye çekmek.
 - pivot: Burada ana görev, para politikasının teşvik rolünü normalleştirmek ve ekonomiyi finanse etmek için özel sermayeyi çekmek.
+- human (gorkem): direct
 - human (zeynep): direct
 - J1 Gemini (opposite system): round 1: B uses the non-Turkish borrowing 'kredit' and is less natural than A's standard financial terminology. / round 2: B is more natural Turkish; A uses Russian-influenced 'para-kredit politikasının' and 'teşvikçi'.
 - J2 Groq (judge undecided): round 1: Both render the main task similarly. / round 2: Accurately renders normalizing incentive role and attracting private capital.
@@ -359,6 +360,21 @@
 - J2 Groq (judge undecided): round 1: Both convey required increase. / round 2: More precise legal phrasing for requirement increase.
 - J3 Ollama (opposite system): round 1: B, 'talepler daha da güçlenmelidir' daha doğal. / round 2: A daha doğal ve hukuki dilde ifade edilmiştir.
 
+## LD069467LD
+
+**Human:** pivot  |  **J1 Gemini:** review  |  **J2 Groq:** direct  |  **J3 Ollama:** review  |  **Council:** review
+
+- KK: Елде жыныстық ерекшелігі бойынша кемсітушілікке жол бермеу және іс жүзінде гендерлік теңдік пен әйелдерге ерлермен тең мүмкіндіктерді қамтамасыз етуді тапсырамын.
+- EN: Prevent gender discrimination and work to provide the gender equality and equal opportunities for women and men.
+- RU: Не допускать в стране дискриминации по половому признаку и на практике обеспечить гендерное равноправие и равные возможности женщинам наряду с мужчинами.
+- TR reference: Cinsiyet ayrımcılığını önleyin ve kadın-erkek eşitliğinin ve fırsat eşitliğinin sağlanması için çalışın.
+- direct: Bu ülkede cinsiyet ayrımcılığına izin vermemizi ve kadınlara erkeklerle eşit fırsatlar sunmayı emrediyorum.
+- pivot: Ülkemizde cinsiyet kimliği temelinde ayrımcılık olmasın ve kadınlara erkeklerle aynı fırsatlar verilmesini sağlamak istiyorum.
+- human (gorkem): pivot
+- J1 Gemini (judge undecided): round 1: B incorrectly changes the imperative instruction 'тапсырамын' (emrediyorum/talimat veriyorum) to 'sağlamak istiyorum' and distorts the sentence structure. / round 2: B completely reverses the prohibition into permission ('ayrımcılığına izin vermemizi'), which is a critical error.
+- J2 Groq (opposite system): round 1: Stronger imperative matching source / round 2: B matches the imperative tone of "order".
+- J3 Ollama (judge undecided): round 1: B, 'жыныстық ерекшелігі бойынша кемсітушілікке жол бермеу' деген құның қатысуын дәл аударған. / round 2: B, 'emrediyorum' деген сөз тіркесімен құқықтық қатынас құрылымын дұрыс бейнелейді.
+
 ## LD070100LD
 
 **Human:** pivot  |  **J1 Gemini:** pivot  |  **J2 Groq:** direct  |  **J3 Ollama:** direct  |  **Council:** direct
@@ -369,9 +385,24 @@
 - TR reference: Aynı zamanda imalatın toplam sanayi içindeki payı da yüzde 40'ı aştı.
 - direct: Bununla birlikte, işleme sektörünün toplam endüstri kapsamında payı yüzde 40'dan fazla artmıştır.
 - pivot: Aynı zamanda, üretim sektörünün toplam sanayi hacminde payı yüzde 40'dan fazla artmıştır.
+- human (gorkem): pivot
 - human (zeynep): pivot
 - J2 Groq (opposite system): round 1: A uses correct sector term; B changes sector. / round 2: Correctly refers to processing sector share.
 - J3 Ollama (opposite system): round 1: A, 'işleme sektörü' ifadesi daha doğru ve yasal metinlerde sıklıkla kullanılır. / round 2: B, 'işleme sektörü' ifadesi daha doğal ve mevcut dilde daha yaygındır.
+
+## LD074672LD
+
+**Human:** direct  |  **J1 Gemini:** pivot  |  **J2 Groq:** review  |  **J3 Ollama:** direct  |  **Council:** review
+
+- KK: Бас хатшы әрбір осындай хабарлама туралы және осындайды алған күні туралы Конвенцияға қатысушы барлық басқа мемлекеттерге хабарлайды.
+- EN: The Secretary-General shall notify all other Parties of each such notice and the date of the receipt thereof.
+- RU: Генеральный Секретарь сообщает всем другим участникам Конвенции о каждом таком уведомлении и о дне получения такового.
+- TR reference: Genel Sekreter bu tür bildirimlerin her birini ve bunların alınma tarihini diğer tüm Taraflara bildirecektir.
+- direct: Genel Sekreter, bu tür bildirimlerin her biri ve bu bildirimlerin aldıkları tarih hakkında Sözleşmeye katılan diğer tüm devletleri bilgilendirir.
+- pivot: Genel Sekreter, bu bildirimlerin her biri ve alınan tarih hakkında Sözleşmeye katılan diğer tüm Devletleri bilgilendirir.
+- human (gorkem): direct
+- J1 Gemini (opposite system): round 1: B provides a grammatically correct and natural translation; A has an awkward phrasing 'bu bildirimlerin aldıkları tarih'. / round 2: A uses the correct passive participle "alınan tarih", whereas B uses the ungrammatical "aldıkları tarih".
+- J2 Groq (judge undecided): round 1: A includes all required parties and dates accurately. / round 2: Both convey notification and date to other states.
 
 ## LD076691LD
 
@@ -388,19 +419,33 @@
 - J2 Groq (judge undecided): round 1: Both convey proposal equally / round 2: Both keep facts, equally natural.
 - J3 Ollama (opposite system): round 1: A, 'milletin' үшін дұрыс қолданылды, B-де 'ülke' қате қолданылды. / round 2: B, milletin yeni siyasi yönü ifadesini daha doğru yansıtır.
 
-## LD000957LD
+## LD012890LD
 
-**Human:** tie  |  **J1 Gemini:** review  |  **J2 Groq:** tie  |  **J3 Ollama:** pivot  |  **Council:** review
+**Human:** tie  |  **J1 Gemini:** review  |  **J2 Groq:** pivot  |  **J3 Ollama:** pivot  |  **Council:** pivot
 
-- KK: Олар экономиканың, қоғам мен мемлекеттің тұрақтылығын қамтамасыз етеді.
-- EN: They ensure the stability of the economy, society and the state.
-- RU: Они обеспечивают стабильность экономики, общества и государства.
-- TR reference: Ekonominin, toplumun ve devletin istikrarını sağlarlar.
-- direct: Bunlar ekonominin, toplumun ve devletin istikrarını sağlar.
-- pivot: Ekonominin, toplumun ve devletin istikrarını sağlarlar.
-- human (batuhan): tie
-- J1 Gemini (tie vs review): round 1: 'Олар' refers to plural persons/entities; A correctly keeps the plural agreement 'sağlarlar'. / round 2: Both translations accurately convey the meaning of the source sentence.
-- J3 Ollama (human undecided): round 1: A, 'istikrarını sağlarlar' ifadesi daha doğal ve yasal metinlerde sıklıkla kullanılır. / round 2: B daha doğal ve hukuki bir ifade sunar.
+- KK: Осы баптың 1-тармағында көзделген салықтық міндеттемелерді "Астана" халықаралық қаржы орталығы туралы" Қазақстан Республикасы Конституциялық заңының 6-бабы 2-тармағының шарттарына сәйкес келетін салық төлеушілер орындамайды.
+- EN: Tax obligations provided for by paragraph 1 of this article may not be fulfilled by taxpayers that meet the conditions of paragraph 2 of Article 6 of the Constitutional Law of the Republic of Kazakhstan On the Astana International Financial Center.
+- RU: Не исполняют налоговые обязательства, предусмотренные пунктом 1 настоящей статьи, налогоплательщики, соответствующие условиям пункта 2 статьи 6 Конституционного закона Республики Казахстан "О Международном финансовом центре "Астана".
+- TR reference: Bu maddenin 1. fıkrasında öngörülen vergi yükümlülükleri, Kazakistan Cumhuriyeti Astana Uluslararası Finans Merkezine İlişkin Anayasa Kanununun 6. maddesinin 2. fıkrasındaki koşulları sağlayan vergi mükellefleri tarafından yerine getirilemeyebilir.
+- direct: Bu maddenin 1. noktasında belirtilen vergi yükümlülükleri , "Astana" Uluslararası Finansal Merkezi Hakkında "Kazakistan Cumhuriyeti Anayasası Kanunu'nun 6. maddesinin 2. noktasının şartlarına uygun olan vergi mükellefleri tarafından yerine getirilmez .
+- pivot: Bu maddenin 1. paragrafında belirtilen vergi yükümlülükleri, "Astana" Uluslararası Finansal Merkezi hakkındaki Kazakistan Cumhuriyeti Anayasası Kanununun 6. maddesinin 2. noktasının şartlarını yerine getiren vergi mükellefleri tarafından yerine getirilmez.
+- human (gorkem): tie — İkisi de numaraları ve olumsuzluğu koruyor, anlam aynı; ikisi de 'yerine getirilmeyebilir'i 'yerine getirilmez' yapmış.
+- J1 Gemini (tie vs review): round 1: A correctly translates 'сәйкес келетін' as 'uygun olan', whereas B translates it as 'şartlarını yerine getiren'. / round 2: A is cleanly punctuated and uses proper terminology, while B has severe punctuation and spacing defects.
+- J2 Groq (human undecided): round 1: More natural legal phrasing / round 2: A correctly references paragraph 1.
+- J3 Ollama (human undecided): round 1: B, 'mükellefleri tarafından yerine getirilmez' ifadesiyle daha doğal bir ifade sunar. / round 2: A daha doğru ve hukuki dilde ifade edilmiştir.
+
+## LD017192LD
+
+**Human:** review  |  **J1 Gemini:** pivot  |  **J2 Groq:** review  |  **J3 Ollama:** review  |  **Council:** review
+
+- KK: Қылмыстық санкциялардың немесе тиісті тәртіптік шаралардың ықпалымен өздеріне таныс өндірістік немесе коммерциялық құпияларды немесе өз функцияларын жүзеге асырған кезде өзіне белгілі болған өндірістік процестерді, оларды тіпті қызметтен кеткеннен кейін де жария етпеу міндеттеледі.
+- EN: It is incumbent upon them, under threat of criminal sanctions or appropriate disciplinary measures, not to divulge, even after leaving office, industrial or commercial secrets or production processes with which they may have become acquainted in the exercise of their functions.
+- RU: Вменяется в обязанность, под угрозой уголовных санкций или соответствующих дисциплинарных мер, не разглашать, даже после ухода с должности, производственных или коммерческих тайн или же производственных процессов, с которыми они могли ознакомиться при осуществлении своих функций.
+- TR reference: Cezai yaptırımlar veya uygun disiplin önlemleri tehdidi altında, görevden ayrıldıktan sonra bile, görevlerini yerine getirirken öğrenmiş olabilecekleri endüstriyel veya ticari sırları veya üretim süreçlerini ifşa etmemekle yükümlüdürler.
+- direct: Cinayet cezaları veya uygun disiplinli önlemlerin etkisiyle kendilerine tanıdık gelen üretim veya ticari sırları veya kendi işlevlerini gerçekleştirirken kendisine bilinen üretim süreçlerini, hatta görevden ayrıldıktan sonra da açıklamamak zorundadırlar.
+- pivot: Ceza cezalarının veya uygun disiplin tedbirlerinin etkisi altında, emekli olduktan sonra bile, iş veya ticari sırları veya görevlerini yerine getirirken bildikleri üretim süreçlerini açıklamamak zorundadırlar.
+- human (gorkem): review — İkisi farklı yerlerde yanlış: A 'cezai'yi 'cinayet' yapmış, B 'görevden ayrılmayı' 'emeklilik'e daraltmış.
+- J1 Gemini (human undecided): round 1: A mistranslates 'Қылмыстық санкциялардың' (criminal sanctions) as 'Cinayet cezaları' (murder penalties). / round 2: B translates criminal sanctions ('қылмыстық') as murder penalties ('cinayet cezaları'). A is far more accurate.
 
 ## LD029628LD
 
@@ -415,21 +460,6 @@
 - human (zeynep): tie — Neither is fully accurate, but equally close.
 - J1 Gemini (human undecided): round 1: A completely reverses the meaning by translating 'бәсекеге қабілетсіздік' as 'rekabetçi olmaktan kurtulamıyoruz'. / round 2: B reverses the meaning by translating lack of competitiveness as 'rekabetçi olmaktan kurtulamıyoruz' (inability to stop being competitive).
 - J3 Ollama (tie vs review): round 1: B, 'бәсекеге қабілетсіздік пен импорттан арыла алмай отыруымыздың' ifadesini daha doğal bir şekilde aktarır. / round 2: B, neden-sonuç ilişkisini daha iyi yansıtır.
-
-## LD034548LD
-
-**Human:** tie  |  **J1 Gemini:** pivot  |  **J2 Groq:** review  |  **J3 Ollama:** review  |  **Council:** review
-
-- KK: Үкіметке осы бірегей аймақты, сондай-ақ Ақмола облысындағы Бурабай курорттық аймағын дамытудың Жүйелі жоспарын әзірлеуді тапсырамын.
-- EN: I instruct the Government to develop a systematic plan for the development of this unique zone, as well as the Burabai resort area in Akmola region.
-- RU: Поручаю Правительству разработать системный План развития этой уникальной зоны, а также Бурабайской курортной зоны в Акмолинской области.
-- TR reference: Hükümete, bu eşsiz bölgenin ve Akmola bölgesindeki Burabai tatil bölgesinin geliştirilmesi için sistematik bir plan geliştirmesi talimatını veriyorum.
-- direct: Hükümet'e bu eşsiz bölgeyi ve aynı zamanda Akmola Bölgesi'ndeki Burabay Kulübet Bölgesi'ni geliştirmek için Sistemli Bir Plan hazırlamasını tavsiye ediyorum.
-- pivot: Hükümet'e bu eşsiz alanın ve Akmola bölgesindeki Burabay tatil alanının gelişimi için Sistemik Bir Plan hazırlamasını tavsiye ediyorum.
-- human (zeynep): tie — Bo Both make the same mistake ("tavsiye ediyorum" for "instruct"); otherwise equal.
-- J1 Gemini (human undecided): round 1: B mistranslates 'курорттық' (resort/tatil) as 'Kulübet' (hallucination). / round 2: A turns 'Бурабай курорттық аймағын' into 'Burabay Kulübet Bölgesi' (gibberish).
-- J2 Groq (tie vs review): round 1: Both miss imperative but similar content / round 2: B uses correct terms and preserves meaning better despite still using 'tavsiye'.
-- J3 Ollama (tie vs review): round 1: B daha doğru ve hukuki terimler kullanır. / round 2: B, 'tatil alanы' дәл көрсетілген, құқықтық терминдер дәл қойылған.
 
 ## LD038275LD
 
@@ -460,6 +490,48 @@
 - J1 Gemini (human undecided): round 1: B accurately translates 'салықтық преференцияларды ұсынудың жөн-жосығын', whereas A omits 'ұсынудың' and uses unnatural phrasing. / round 2: A accurately translates 'преференцияларды ұсынудың' ('ayrıcalıklarını sunma'), whereas B omits 'ұсынудың' and uses 'üstünlükleri'.
 - J3 Ollama (tie vs review): round 1: B, 'vergi ayrıcalıklarını sunma düzenlemesini' kullanır ve daha doğru ifade eder. / round 2: B, 'vergi üstünlükleri sistemini' daha yasal bağlamda uygun.
 
+## LD054918LD
+
+**Human:** tie  |  **J1 Gemini:** pivot  |  **J2 Groq:** review  |  **J3 Ollama:** review  |  **Council:** review
+
+- KK: 2009 жылы "Қазақстанның Солтүстігі – Оңтүстігі" жобасы бойынша қуат тасымалдаудың екінші желісі мен "Солтүстік Қазақстан – Ақтөбе облысы" қуат тасымалдау желісінің құрылысын аяқтау қажет.
+- EN: In 2009, construction of the second power transmission line for the North Kazakhstan – South Kazakhstan project, as well as the power transmission line from North Kazakhstanto the Aktyubinsk region must be completed.
+- RU: Необходимо в 2009 году завершить строительство второй линии электропередач по проекту "Север-Юг Казахстана" и линии электропередач "Северный Казахстан – Актюбинская область".
+- TR reference: Kuzey Kazakistan – Güney Kazakistan projesinin ikinci enerji nakil hattının ve Kuzey Kazakistan'dan Aktyubinsk bölgesine uzanan enerji nakil hattının 2009 yılında tamamlanması gerekmektedir.
+- direct: 2009 yılında "Kazakistan'ın Kuzeyi Güney" projesi boyunca ikinci güç taşıma hattı ve "Kazakistan'ın kuzeyi Aktobe Bölgesi" güç taşıma hattı inşaatını tamamlamak gerekmektedir.
+- pivot: 2009 yılında "Kuzey Güney Kazakistan" projesi kapsamında ikinci güç aktarım hattı ve "Kuzey Kazakistan Aktobe bölgesi" güç aktarım hattı inşaatının tamamlanması gerekmektedir.
+- human (gorkem): tie — İkisi de yılı, iki hattı ve zorunluluğu koruyor; fark yalnızca proje adlarının dilinde.
+- J1 Gemini (human undecided): round 1: A preserves the project names and sentence structure much better than B, which translates 'Солтүстігі – Оңтүстігі' as 'Kuzeyi Güney'. / round 2: B correctly translates 'бойынша' as 'kapsamında' and has better phrasing for power transmission lines.
+- J2 Groq (tie vs review): round 1: More accurate project name and phrasing / round 2: Both mistranslate project names and details.
+- J3 Ollama (tie vs review): round 1: B, 'Қазақстанның Солтүстігі – Оңтүстігі' дәл анықты, A 'Қазақстанның Солтүстігі – Оңтүстігі' дәл анықты емес. / round 2: B, "Солтүстік Қазақстан – Ақтөбе облысы" қуат тасымалдау желісінің құрылысын аяқтау қажет деген құрылымы жоғары құрылымды қамтиды
+
+## LD068724LD
+
+**Human:** review  |  **J1 Gemini:** review  |  **J2 Groq:** pivot  |  **J3 Ollama:** direct  |  **Council:** review
+
+- KK: Балалардың экономикалық немесе әлеуметтік жағдайына немесе жынысына байланысты соғыс іс-қимылдарына тартуға және пайдалануға қатысты балалар осы Хаттамаға қарамастан ерекше қорғансыз болып табылатындықтан балалардың өзгеше мұқтаждықтарын таныды.
+- EN: Recognized the special needs of children who are particularly vulnerable to being recruited and used in hostilities contrary to this Protocol because of their economic or social status or gender.
+- RU: Признали особые потребности детей, которые являются особенно уязвимыми по отношению к их вербовке и использованию в военных действиях вопреки настоящему Протоколу в связи с их экономическим или социальным положением или полом.
+- TR reference: Ekonomik veya sosyal statüleri veya cinsiyetleri nedeniyle bu Protokole aykırı olarak silah altına alınmaya ve çatışmalarda kullanılmaya karşı özellikle savunmasız olan çocukların özel ihtiyaçlarını kabul etmiştir.
+- direct: Çocukların ekonomik veya sosyal durumlarına veya cinsiyetlerine bağlı savaş eylemlerine katılımı ve kullanımı ile ilgili olarak, çocuklar bu Protokol'e rağmen özellikle korunmadıkları için çocukların farklı ihtiyaçlarını kabul etmişlerdir.
+- pivot: Çocukların diğer ihtiyaçları da kabul edilir, çünkü çocuklar, bu Protokol'e rağmen, ekonomik veya sosyal durumla veya çocukların cinsiyetleriyle ilgili savaş eylemlerinde kullanılması ile ilgili olarak özellikle savunmasızdırlar.
+- human (gorkem): review — İkisi de 'özel ihtiyaçlar'ı, 'askere alınma'yı ve 'nedeniyle' ilişkisini bozuyor; biri açıkça daha iyi değil.
+- J2 Groq (human undecided): round 1: A correctly conveys vulnerability and special needs. / round 2: B correctly states children are especially vulnerable.
+- J3 Ollama (human undecided): round 1: B daha doğru ve hukuki dil kullanır. / round 2: A, 'çocukların farklı ihtiyaçlarını kabul etmişlerdir' daha doğal.
+
+## LD001375LD
+
+**Human:** direct  |  **J1 Gemini:** direct  |  **J2 Groq:** tie  |  **J3 Ollama:** direct  |  **Council:** direct
+
+- KK: Біріккен Ұлттар Ұйымының Бас Ассамблеясы осы талап бойынша қандай да бір шаралар жасау керек болса, тиісті шараларды ұсына алады.
+- EN: The General Assembly of the United Nations will recommend appropriate action if any action is necessary in connection with such a claim.
+- RU: Генеральная Ассамблея Организации Объединённых Наций будет рекомендовать соответствующие меры, если в связи с таким требованием будет необходимо принять какие-либо меры.
+- TR reference: Böyle bir iddiayla bağlantılı olarak herhangi bir eylemin gerekli olması halinde Birleşmiş Milletler Genel Kurulu uygun eylemi önerecektir.
+- direct: Birleşmiş Milletler Genel Kurulu, bu talebe göre herhangi bir önlem alınması gerektiğinde uygun önlemler verebilir.
+- pivot: Birleşmiş Milletler Genel Kurulu, bu talebe göre herhangi bir önlem alınırsa uygun önlemler verebilir.
+- human (gorkem): direct
+- J2 Groq (judge undecided): round 1: Both retain obligation and condition / round 2: Both miss “propose” and alter nuance.
+
 ## LD003126LD
 
 **Human:** pivot  |  **J1 Gemini:** pivot  |  **J2 Groq:** pivot  |  **J3 Ollama:** review  |  **Council:** pivot
@@ -486,6 +558,19 @@
 - human (mert): pivot
 - J2 Groq (judge undecided): round 1: Both convey same idea, equally acceptable. / round 2: Both retain the dual requirement of allocation and wise investment.
 - J3 Ollama (judge undecided): round 1: B daha doğal ve akıllı yatırım ifadesi kullanır / round 2: B, 'makul ve dengeli bir şekilde yatırım' деген қатынас құрылымын дұрыс бейнелейді.
+
+## LD005356LD
+
+**Human:** pivot  |  **J1 Gemini:** pivot  |  **J2 Groq:** pivot  |  **J3 Ollama:** review  |  **Council:** pivot
+
+- KK: 461-бап жаңа редакцияда – ҚР 20.04.2023 № 227-VII (01.07.2023 бастап қолданысқа енгізіледі) Заңымен.
+- EN: Article 461 – in the wording of the Law of RK from 20.04.2023 № 227-VII (enacted from 01.07.2023).
+- RU: Статья 461 – в редакции Закона РК от 20.04.2023 № 227-VII (вводится в действие с 01.07.2023).
+- TR reference: Madde 461 – 20.04.2023 № 227-VII (01.07.2023 tarihinden itibaren yürürlüğe giren) tarihli RK Kanununun metni.
+- direct: 461 . Maddede yenilik yapıldı 20.04.2023 No 227-VII (01.07.2023 tarihten itibaren yürürlüğe girer)
+- pivot: 461. maddenin geçerli versiyonunda , Kazakistan Cumhuriyeti 20.04.2023 No 227-VII Kanunu (01.07.2023 tarihinden itibaren yürürlüğe girmiştir).
+- human (gorkem): pivot
+- J3 Ollama (judge undecided): round 1: B, '461-бап жаңа редакцияда' деген құқықтық терминді дәл өзгерте алады. / round 2: B, заңнаманың жаңа редакциясын дұрыс бейнелейді және тарихи мәліметтер дұрыс қойылған.
 
 ## LD007294LD
 
@@ -514,6 +599,19 @@
 - J1 Gemini (judge undecided): round 1: Both translations severely mistranslate the key legal term 'тінту' (search/frisk) as 'sorgulama/soruşturma' (A) or 'gözaltı' (B). / round 2: A translates searches ('тінту') as 'gözaltı' (custody) and produces ungrammatical phrasing.
 - J3 Ollama (judge undecided): round 1: Her iki çeviride faktörler aynı, ancak dil tarzı farklı. / round 2: A, 'gözaltında çok kalifiye, profesyonellik ve kibarlık' деген қатынас құрылымын дұрыс бейнелейді.
 
+## LD011172LD
+
+**Human:** direct  |  **J1 Gemini:** direct  |  **J2 Groq:** review  |  **J3 Ollama:** direct  |  **Council:** direct
+
+- KK: Егер басқа тұлғаның мүддесінде шағым берілсе, прокурордың апелляциялық өтінішхаты келтірілсе, оларда мүддесі үшін шағым беріліп, апелляциялық өтінішхат келтіріліп отырған адамның аты мен тегi, тұрақты тұрғылықты жері немесе тұрған жері (пошталық мекенжайы) көрсетілуі қажет.
+- EN: If the complaint is filed, the appellate petition of a prosecutor is brought in behalf of another person, the first name and last name, place of permanent residence or location (mail address) of a person in behalf of whom the complaint or protest is filed, shall be stated in there.
+- RU: Если жалоба подается, апелляционное ходатайство прокурора приносится в интересах другого лица, в них следует указать имя и фамилию, место постоянного жительства или место нахождения (почтовый адрес) лица, в интересах которого подаётся жалоба, приносится апелляционное ходатайство.
+- TR reference: Şikayetin yapılması halinde, başka bir kişi adına savcının temyiz dilekçesi, adına şikayet veya protesto yapılan kişinin adı ve soyadı, daimi ikamet yeri veya yeri (posta adresi) , orada belirtilecektir.
+- direct: Eğer bir başkası adına bir itiraz başvuruluyorsa, prokurorun itiraz başvurusu başvurulduğu takdirde, itiraz başvurusu başvurulan kişinin adı ve soyadı, kalıcı ikamet yeri veya konaklama yeri (poçt adresi) belirtilmelidir.
+- pivot: Bir başkası adına bir itiraz başvurusu açılırsa, savcının itiraz başvurusu, başvuru başvurusu açılan kişinin adı ve soyadı, kalıcı ikamet yeri veya ikamet yeri (posta adresi) belirtilen diğer kişinin çıkarı için başvurulmalıdır.
+- human (gorkem): direct
+- J2 Groq (judge undecided): round 1: Both translations are confusing and unclear / round 2: Both distort the complex requirement; neither accurate.
+
 ## LD014916LD
 
 **Human:** direct  |  **J1 Gemini:** direct  |  **J2 Groq:** direct  |  **J3 Ollama:** review  |  **Council:** direct
@@ -526,6 +624,21 @@
 - pivot: Görüşme sonuçlarına göre, danışma odasındaki yargıç şikâyeti memnun bırakmaya karar verir.
 - human (zeynep): direct
 - J3 Ollama (judge undecided): round 1: B, 'şikâyeti memnun bırakmaya karar verir' ifadesi daha doğru ve hukuki bir ifade sunar. / round 2: B, 'şikâyeti tatmin etmeden bırakma kararı' деген қатынас құрылымын дұрыс бейнелейді.
+
+## LD014969LD
+
+**Human:** direct  |  **J1 Gemini:** review  |  **J2 Groq:** review  |  **J3 Ollama:** review  |  **Council:** review
+
+- KK: Стратегиялық экологиялық бағалау нысанасы іске асырылуы қоршаған ортаға елеулі әсер етуі мүмкін Құжаттардың жобалары, сондай-ақ қолданыстағы Құжаттарға енгізілетін, іске асырылуы қоршаған ортаға елеулі әсер етуі мүмкін өзгерістер және (немесе) толықтырулар болып табылады.
+- EN: The subject of the strategic environmental assessment is the draft Documents, the implementation of which may have a significant impact on the environment, as well as changes and (or) additions to the existing Documents, the implementation of which may have a significant impact on the environment.
+- RU: Предметом стратегической экологической оценки являются проекты Документов, реализация которых может оказать существенное воздействие на окружающую среду, а также изменения и (или) дополнения, вносимые в действующие Документы, реализация которых может оказать существенное воздействие на окружающую среду.
+- TR reference: Stratejik çevresel değerlendirmenin konusu, uygulanması çevre üzerinde önemli bir etkiye sahip olabilecek taslak Belgelerin yanı sıra, uygulanması çevre üzerinde önemli bir etkiye sahip olabilecek mevcut Belgelerde yapılan değişiklikler ve (veya) eklemelerdir. çevre.
+- direct: Stratejik çevresel değerlendirme konusu, uygulanmasının çevre üzerinde önemli bir etkisi olabilecek Dokümanların projelerini, aynı zamanda mevcut Dokümanlara dahil edilecek değişiklikleri ve (veya) eklemleri içerir.
+- pivot: Stratejik çevre değerlendirmesinin amacı, çevre üzerinde önemli bir etkiye sahip olabilecek belge projelerinin uygulanması ve mevcut belgelere dahil edilebilecek değişiklikler ve (veya) eklemelerdir, bunların uygulanması çevre üzerinde önemli bir etkiye sahip olabilir.
+- human (gorkem): direct
+- J1 Gemini (judge undecided): round 1: A accurately preserves the syntactic subject and structure of the definition. / round 2: A is more coherent and better structured, while B has typos like 'eklemleri'.
+- J2 Groq (judge undecided): round 1: Clear, retains legal elements / round 2: Both keep the essential facts of strategic environmental assessment.
+- J3 Ollama (judge undecided): round 1: B, 'çevre üzerinde önemli bir etkiye sahip olabilecek' daha жақсы жасайды. / round 2: B, 'Dokümanların projelerini' terimi daha doğru.
 
 ## LD015789LD
 
@@ -541,6 +654,19 @@
 - J1 Gemini (judge undecided): round 1: B translates 'құрбандарында ... болуын' correctly as victims having legal protection tools, whereas A says the victims themselves are the tools. / round 2: B uses standard legal terms 'toplanma ve birleşme özgürlükleri' and correctly translates 'құрбандарында' as 'kurbanlarının'.
 - J2 Groq (judge undecided): round 1: Both preserve meaning equally / round 2: Both convey the protection of victims of rights violations.
 - J3 Ollama (judge undecided): round 1: B, 'kötü muameleye uğrayan' ifadesi daha doğru ve hukuki bir ifade sunar. / round 2: B, бейбіт жиындар мен ассоциация еркіндіктерін дұрыс бейнелейді.
+
+## LD017406LD
+
+**Human:** pivot  |  **J1 Gemini:** pivot  |  **J2 Groq:** pivot  |  **J3 Ollama:** review  |  **Council:** pivot
+
+- KK: Қандай да бір қатысушы мемлекетке қатысты жыл сайынғы баяндамада ескертулерді жариялаудың алдында ол жауап беру үшін саналы мерзімі және осы баяндамада өзінің түсіндірмелері мен ескертулерін жариялау туралы өтінішін білдіру мүмкіндігі бар осы қатысушы мемлекеттің хабарламасы болуы тиіс.
+- EN: The publication in the annual report of a comment concerning a State party must be preceded by notice to that State party, which has a reasonable time for reply and may request that its own comments or observations be published in the report.
+- RU: Публикации в ежегодном докладе замечания, касающегося какого-либо государства-участника, должно предшествовать уведомление данного государства-участника, которое располагает разумным сроком для ответа и может обратиться с просьбой об опубликовании в этом докладе его собственных комментариев или замечаний.
+- TR reference: Herhangi bir Taraf Devletin yıllık raporundaki gözlemlerin yayınlanmasından önce, söz konusu Taraf Devlete, yanıt vermesi için makul bir süre tanınacak ve yorum ve gözlemlerinin bu raporda yayınlanması yönündeki talebini ifade etme fırsatı tanınacak şekilde bildirimi yapılacaktır.
+- direct: Herhangi bir katılımcı devletle ilgili yıllık raporda, kaygıların yayınlanmasından önce, bu katılımcı devletin cevap vermek için akıllıca bir süre ve bu raporda kendi açıklamalarını ve kaygılarını yayınlamak için isteklerini ifade etme fırsatı olan bir bildirimi bulunmalıdır.
+- pivot: Herhangi bir Taraf Devleti'ne yıllık bir raporda gözlemleri yayınlamadan önce, cevap vermek için makul bir süreye ve bu Taraf Devleti'nden bir bildirime sahip olup, açıklamalarını ve gözlemlerini bu raporda yayınlamak için bir talep yapma olasılığına sahip olmalıdır.
+- human (gorkem): pivot
+- J3 Ollama (judge undecided): round 1: B, 'bildirimi bulunmalıdır' ifadesi daha doğrudur ve metnin yapısına uygun. / round 2: B, 'Taraf Devleti' ifadesi daha doğal ve mevcut dilde daha yaygındır.
 
 ## LD018110LD
 
@@ -569,19 +695,18 @@
 - human (zeynep): direct
 - J2 Groq (judge undecided): round 1: Both preserve commission's right to request info and conduct investigation. / round 2: Both preserve the commission's rights equally.
 
-## LD025441LD
+## LD021967LD
 
-**Human:** direct  |  **J1 Gemini:** direct  |  **J2 Groq:** review  |  **J3 Ollama:** review  |  **Council:** review
+**Human:** pivot  |  **J1 Gemini:** pivot  |  **J2 Groq:** review  |  **J3 Ollama:** pivot  |  **Council:** pivot
 
-- KK: Осы Кодекстің 602-бабында көрсетілген шетелдіктерді беруден, егер адам сол үшін сотталған немесе оған медициналық сипаттағы мәжбүрлеу шаралары қолданылған іс-әрекеттердің бірде-бірі сотталған адам немесе медициналық сипаттағы мәжбүрлеу шаралары қолданылған адам азаматы болып табылатын мемлекеттің заңнамасы бойынша қылмыстық құқық бұзушылық болып танылмаса, бас тартылуы мүмкін.
-- EN: The transfer of aliens referred to in Article 602 of this Code may be refused in cases where none of the acts for which the person has been convicted or to whom compulsory medical measures have been applied is recognized as a criminal offence under the legislation of the State of which the convicted person or the person to whom compulsory medical measures have been applied is a citizen.
-- RU: В передаче иностранцев, указанных в статье 602 настоящего Кодекса, может быть отказано в случаях, если ни одно из деяний, за которое лицо осуждено или к нему применены принудительные меры медицинского характера, не признается уголовным правонарушением по законодательству государства, гражданином которого является осуждённый или лицо, к которому применены принудительные меры медицинского характера.
-- TR reference: Bu Kanunun 602. maddesinde belirtilen yabancıların nakli, kişinin mahkûm edildiği veya zorunlu tıbbi tedbirlerin uygulandığı fiillerden hiçbirinin Devlet mevzuatına göre suç olarak kabul edilmediği durumlarda reddedilebilir. hükümlü veya zorunlu tıbbi tedbir uygulanan kişinin vatandaşı olması.
-- direct: Bu Kodeksin 602 . maddesinde belirtilen yabancıların teslim edilmesi, eğer kişi bunun için mahkûm edilmiş veya ona tıbbi nitelikteki zorlayıcı önlemler uygulanan herhangi bir eylem, mahkûm edilmiş veya tıbbi nitelikteki zorlayıcı önlemler uygulanan kişinin vatandaşı olduğu devletin kanunları tarafından suç ihlali olarak kabul edilmezse, reddedilebilir.
-- pivot: Bu Kanunun 602. maddesinde belirtilen yabancıların iade edilmesi, kişinin mahkûm edildiği veya ona tıbbi nitelikteki zorunlu önlemler uygulanan herhangi bir eylemin, kişinin mahkûm edildiği veya tıbbi nitelikteki zorunlu önlemler uygulanan devletin vatandaşı olduğu devletin yasaları tarafından suç olarak kabul edilmediği takdirde reddedilebilir.
-- human (batuhan): direct
-- J2 Groq (judge undecided): round 1: B conveys the conditional refusal more clearly. / round 2: Both retain the conditional exemption logic.
-- J3 Ollama (judge undecided): round 1: B, "болжамды қылмыскер" деген өзгеше өрісін дұрыс аударған. / round 2: B, 'teslim edilmesi' ve 'suç ihlali' ifadeleri daha hukuki ve doğal.
+- KK: 2000 жылмен салыстырғанда 2008 жылы-ақ, жоспарланғанынан екі жыл бұрын, біз республика ІЖӨ-сінің көлемін екі еселедік және мемлекеттің әлеуметтік міндеттемелерін тиімді орындадық.
+- EN: Back in 2008 we doubled the volume of the republic's GDP as compared with 2000 two years earlier than planned and effectively fulfilled the social obligations of the state.
+- RU: Ещё в 2008 году в сравнении с 2000 годом на два года раньше запланированного мы удвоили объём ВВП республики, и эффективно выполнили социальные обязательства государства.
+- TR reference: 2008 yılında, cumhuriyetin GSYİH hacmini 2000 yılına kıyasla planlanandan iki yıl önce iki katına çıkardık ve devletin sosyal yükümlülüklerini etkili bir şekilde yerine getirdik.
+- direct: 2000 yılına kıyasla 2008'de, planlanmadan iki yıl önce, cumhuriyetin GSYİH oranını ikiye katladık ve devletin sosyal yükümlülüklerini etkili bir şekilde yerine getirdik.
+- pivot: 2000 ile karşılaştırıldığında, 2008'de, planlandığından iki yıl önce, cumhuriyetin GSYİH'sini ikiye katladık ve devletin sosyal yükümlülüklerini etkili bir şekilde yerine getirdik.
+- human (gorkem): pivot
+- J2 Groq (judge undecided): round 1: Accurately reflects timing and GDP doubling / round 2: Both retain facts about GDP doubling and social obligations.
 
 ## LD025624LD
 
@@ -596,20 +721,6 @@
 - human (batuhan): pivot
 - human (mert): pivot
 - J3 Ollama (judge undecided): round 1: B, 'Anlaşmanın biçimi ve içeriği' daha жанжалы құрылымды өтінішті түсіндіреді. / round 2: B daha doğru ve hukuki terimlerle ifade edilmiştir.
-
-## LD027945LD
-
-**Human:** pivot  |  **J1 Gemini:** review  |  **J2 Groq:** review  |  **J3 Ollama:** pivot  |  **Council:** review
-
-- KK: Инвестициялар туралы келісім шеңберінде осы баптың 1-тармағының 2) тармақшасын қолданудың шекті мерзімі келісім жасалған айдың 1-інен басталады және осындай келісім жасалған жылдан кейінгі жылдың 1 қаңтарынан бастап есептелетін қатарынан он жылдан кешіктірілмей аяқталады.
-- EN: The deadline for the application of subparagraph 2) of paragraph 1 of this Article within the framework of an investment agreement shall begin on the 1st day of the month in which the agreement is concluded and end no later than ten consecutive years, which are calculated starting from January 1 of the year following the year in which such an agreement has been entered into.
-- RU: Предельный срок применения подпункта 2) пункта 1 настоящей статьи в рамках соглашения об инвестициях начинается с 1 числа месяца, в котором заключено соглашение, и заканчивается не позднее десяти последовательных лет, которые исчисляются начиная с 1 января года, следующего за годом, в котором заключено такое соглашение.
-- TR reference: Bir yatırım anlaşması çerçevesinde bu maddenin 1. paragrafının 2. bendinin uygulanmasına ilişkin son tarih, anlaşmanın imzalandığı ayın 1. gününde başlayacak ve en geç on yıl üst üste sona erecektir. Böyle bir anlaşmanın imzalandığı yılı takip eden yılın 1 Ocak'ından itibaren.
-- direct: Yatırımlar hakkında anlaşma çerçevesinde bu maddenin 1. noktasının 2) altını uygulamanın sınırlı süresi anlaşma yapıldığı ayın 1 ' den başlıyor ve bu anlaşma yapıldığı yıldan sonraki yılın 1 ' den itibaren hesaplanan sıradan on yıl geçmeden sona erer.
-- pivot: Bir yatırım anlaşması çerçevesinde bu maddenin 1. noktasının 2. paragrafının uygulanması için sınırlama süresi, anlaşmanın yapıldığı ayın 1. gününden itibaren başlar ve anlaşmanın yapıldığı yıldan sonraki yıldan itibaren en geç on yıl sona erer.
-- human (zeynep): pivot
-- J1 Gemini (judge undecided): round 1: Both translations are corrupt, dropping key terms (e.g. '1 қаңтарынан' - 1 January) and generating broken syntax. / round 2: A is coherent Turkish legal drafting, whereas B is ungrammatical and mistranslates several terms.
-- J2 Groq (judge undecided): round 1: Correctly states limited period details / round 2: Both miss the specific Jan 1 start date of the ten‑year limit.
 
 ## LD029879LD
 
@@ -857,6 +968,7 @@
 - direct: Tabii ki bu yeni yöntemler ve yeni yöntemler gerektirir.
 - pivot: Tabii ki bunun için yeni yaklaşımlar ve yeni yöntemler gerekmektedir.
 - human (batuhan): pivot
+- human (gorkem): pivot
 - J3 Ollama (judge undecided): round 1: B, 'жаңа тәсілдер мен жаңа әдістерді қажет етеді' дәл және тәртіп бойынша жазылған. / round 2: Her iki çeviride de 'yeni yaklaşımlar ve yeni yöntemler' ifadesi kullanılmış.
 
 ## LD065109LD
@@ -871,6 +983,20 @@
 - pivot: Arayan kişiyi ve bir cesedi bulmak için arama yapılabilir.
 - human (zeynep): direct
 - J3 Ollama (judge undecided): round 1: B, 'аранып' қатыспайды, өзінде қателік жоқ. / round 2: B, 'aramak yapılabilir' деген әдеттегі сөз тіркесін қолданады, ал A, 'arama yapılabilir' деген әдеттегі сөз тіркесін қолданады.
+
+## LD066907LD
+
+**Human:** pivot  |  **J1 Gemini:** pivot  |  **J2 Groq:** review  |  **J3 Ollama:** review  |  **Council:** review
+
+- KK: Сондай-ақ үкіметтік емес ұйымдардың мәртебесі мен құқықтары туралы заңның әзірленуіне Үкіметтің өзі ұйытқы болуға тиіс.
+- EN: The Government should also initiate the drafting of a law on the status and rights of non-governmental organizations.
+- RU: Правительству также необходимо инициировать разработку закона о статусе и правах неправительственных организаций.
+- TR reference: Hükümet aynı zamanda sivil toplum kuruluşlarının statüsü ve haklarına ilişkin bir yasa taslağının hazırlanmasına da başlamalıdır.
+- direct: Ayrıca, Hükümet, sivil toplumların statüsü ve hakları ile ilgili yasaların hazırlanmasında da pay sahibi olmalıdır.
+- pivot: Hükümetin kendisi de hükümet dışı kuruluşların statüsü ve hakları ile ilgili bir yasa hazırlanmasında yer almalıdır.
+- human (gorkem): pivot
+- J2 Groq (judge undecided): round 1: Both convey government’s role equally / round 2: B conveys required government participation more clearly.
+- J3 Ollama (judge undecided): round 1: B, 'sivil toplumların' daha жақсы жасайды. / round 2: B daha doğal ve hukuki dilde ifade edilmiştir.
 
 ## LD069817LD
 
