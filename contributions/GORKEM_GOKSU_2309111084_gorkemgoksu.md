@@ -23,6 +23,7 @@ Role: the NLLB translation systems (direct, English pivot, fine-tuning) and the 
   5.8 GB at batch 2).
 - `nllb600m_ft` seed 13 on the RTX 4050 Laptop GPU: 12,000 train pairs, 1 epoch, 69.8 min of
   training; dev and test predictions with `.meta.json`.
+- Calibration labels: 30 items in `data/calibration/sheets/gorkem.tsv` (PR #18).
 
 ## Reviews
 
