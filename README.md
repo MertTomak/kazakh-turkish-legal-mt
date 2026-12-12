@@ -222,8 +222,9 @@ The submitted run was cut down to fit the time we had on one laptop GPU: 12,000 
 train pairs (seeded sample), 1 epoch, batch 2 × 16 gradient accumulation (effective 32), and a
 200-row dev check. The command is in section 9; the record is
 `checkpoints/nllb600m_ft_seed13/train_summary.json`, copied into the `.meta.json` of each
-prediction file. Only seed 13 was trained. Dev inference took longer than for the baselines
-(250 vs 48 min) on the same laptop; we did not find out why.
+prediction file. Only seed 13 was trained. The 250.1 min of dev inference is wall-clock time: the
+laptop went to sleep from 19:36 to 23:04 during the run (Windows system log), so about 42 min was
+spent translating, in line with the 47.7 min of `nllb600m_direct`.
 
 Why fine-tuning counts as our contribution and the pretrained routes do not: the baselines are
 someone else's model run as published; `nllb600m_ft` is a model we trained on data we cleaned and
@@ -481,8 +482,7 @@ from those fields are claimed until the sheet has been completed and validated w
 - **The fine-tuning run is a constrained single run.** It uses a seeded sample of 12,000 of the
   67,394 clean training pairs, one epoch and seed 13 because only one 6 GB laptop GPU was available.
   It therefore does not measure the variance across seeds requested in the original plan, and it
-  must not be read as the result of training on the full clean split. Dev inference was also much
-  slower than the baselines on the same laptop (250.1 versus 47.7 minutes); the cause was not found.
+  must not be read as the result of training on the full clean split.
 
 ## 8. Folder structure
 

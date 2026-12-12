@@ -43,3 +43,5 @@ Role: the NLLB translation systems (direct, English pivot, fine-tuning) and the 
   and the dev check.
 - The laptop GPU disappeared on battery power and a test run silently fell back to the CPU: the
   script now stops when no GPU is visible.
+- The fine-tuned model's dev translation took 250 min instead of about 45: the Windows system log
+  shows the laptop asleep from 19:36 to 23:04 during the run, so the recorded time is wall-clock.
