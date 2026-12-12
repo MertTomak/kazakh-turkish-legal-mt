@@ -431,7 +431,7 @@ Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Ba
 
 ## 7. Limitations
 
-`TODO(all)`.
+`TODO(Görkem, Batuhan)`: add your own limits here.
 
 - **NLLB's own training data.** We measured leakage inside KazParC (section 2.3), but NLLB was
   pretrained on a large web crawl and we cannot check whether it saw these Kazakh laws or their
@@ -439,6 +439,11 @@ Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Ba
   may therefore partly be memory. The same question applies to every pretrained model we compare,
   and to the fine-tuned model, which starts from the same checkpoint. We report it as a limit,
   not as a measured number.
+- **The judges see part of the test set, through small free models.** The three judges rate 300 of the
+  737 test sentences (`data/sets/judge_ids.txt`), and all three are free-tier or local models: J1 reads
+  20 items per request, J3 flips its answer after the A/B swap on 53% of the items, and J2 on 34%.
+  Their agreement with the humans rests on 100 calibration items labelled by four people who do not
+  read Kazakh (section 4b). We report this as a limit of the method, not as a ranking of the models.
 - **Cleaning is not perfect in either direction.** Rule 5 (numbers) drops 688 rows; in a seeded
   audit of 50, 12 were correct translations (Roman numerals, numbers written as words, units), so
   it also removes some good data. Rule 4 (length ratio) only flags; 5 of 50 audited flagged rows
@@ -471,11 +476,20 @@ Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Ba
 | `src/eval/evaluate.py` | Scores one prediction file → one run JSON |
 | `src/eval/compare.py` | Paired bootstrap between two systems |
 | `src/eval/aggregate.py` | All run JSONs → `results/benchmark.csv` and figures |
+| `src/judge/run_judge.py` | LLM judge runner for Gemini, Groq and Ollama, three rounds, resume, parse retries |
+| `src/judge/providers.py` | Provider clients, key rotation, retries and provider settings |
+| `src/judge/decisions.py` | Decision rule and conflicts, built on `src/eval/calibration.py` |
+| `src/judge/summarize.py` | Judge summary, council and inter-judge kappa → `results/judge_summary.json`, `results/records/judge_summary.csv` |
+| `src/judge/compare_judges.py` | Agreement between two judge runs, used to choose J1 and J2 on `dev` |
+| `src/eval/label_sheet.py` | Terminal helper for filling a calibration sheet |
+| `prompts/judge_v1.txt` | The judge prompt |
 | `data/raw/` | Raw data, sources and checksums (see 2.1) |
 | `data/clean/` | Cleaned data, frozen splits and their reports (see 2.2–2.3) |
 | `data/sets/` | Frozen calibration and judge item ids |
 | `data/audit/` | Rule 4 and 5 audit sheets and `audit_summary.json` |
 | `data/diagnostic/` | Labelled negation / obligation / number set and `pattern_precision.json` |
+| `data/calibration/sheets/` | One labelling sheet per person (30 items each) |
+| `results/judge/`, `results/judge_dev/` | Judge outputs per comparison and judge, and the `dev` trials used to choose J1 and J2 |
 | `results/` | `data_stats.*`, `predictions/`, `runs/`, `benchmark.csv`, `figures/` |
 | `tests/` | Tests for data import, cleaning, split, item sets, audit, diagnostic set, statistics and evaluation |
 | `requirements.txt` | Pinned package versions (Python 3.12) |
@@ -485,7 +499,7 @@ Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Ba
 | `contributions/` | One file per team member |
 | `HANDOFFS.md`, `TODO.md` | Team coordination notes during the project; deleted before submission |
 
-`TODO(all)`: add your own files to this table.
+`TODO(Batuhan, Görkem)`: add your own files to this table.
 
 ## 9. How to reproduce
 
@@ -515,6 +529,16 @@ python -m src.eval.evaluate --system <system> --seed <seed> --split dev
 python -m src.eval.evaluate --system <system> --seed <seed> --split test --final
 python -m src.eval.aggregate
 python -m src.data.stats
+
+# 5. LLM judges (keys only in the environment; see section 4b)
+python -m src.judge.run_judge --judge gemini --a nllb600m_direct --b nllb600m_pivot_en \
+    --split test --ids data/sets/judge_ids.txt --round 1          # then --round 2, --round 3
+python -m src.judge.run_judge --judge groq --model openai/gpt-oss-120b --vendor OpenAI ...   # J2
+python -m src.judge.run_judge --judge ollama --model qwen3:8b --vendor Alibaba ...           # J3
+python -m src.judge.summarize --judges gemini groq ollama
+python -m src.eval.label_sheet --sheet data/calibration/sheets/<name>.tsv   # human labels
+python -m src.eval.calibration collect && python -m src.eval.calibration report \
+    --a nllb600m_direct --b nllb600m_pivot_en
 
 pytest
 ```
