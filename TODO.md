@@ -16,7 +16,8 @@ Dondurma tarihleri sabit: çeviri **11 Ara 23:00**, kod **13 Ara 22:00**.
 
 - [x] **Mert: test dondurma** — test = **737** resmî satır (38 sızan), `data/sets/calib_ids.txt` (100), `judge_ids.txt` (300)
 - [x] Görkem: `nllb600m_direct` + `nllb600m_pivot_en` (dev + test, İngilizce ara metin kayıtlı) — PR #4
-- [ ] Görkem: `nllb600m_ft` seed 13 → 42 → 2026
+- [x] Görkem: `nllb600m_ft` seed 13, 12k train pairs, 1 epoch, dev + test predictions — PR #16
+- [ ] Görkem: seeds 42 and 2026 were not run; README reports the single-seed limitation honestly
 - [x] Zeynep: hakem script'i (gemini/groq/ollama) + prompt taslağı — PR #5
 - [ ] Zeynep + Batuhan: prompt'u dev'den 30 maddeyle dene, J2 modelini seç (J3 adayı: `qwen3:8b`, Alibaba)
 - [x] Batuhan: Ollama kurulumu, `kappa.py`, `calibration.py`, A/B eşlemesi, etiketleme sayfaları (`data/calibration/sheets/`)
@@ -29,7 +30,8 @@ Dondurma tarihleri sabit: çeviri **11 Ara 23:00**, kod **13 Ara 22:00**.
 - [ ] Zeynep: J1 (Gemini) ve J2 (Groq), 3 tur, direct ve pivot_en
 - [ ] Batuhan: J3 (Ollama), 3 tur, aynı maddeler · council çoğunluk kararı ve hakemler arası kappa
 - [ ] Zeynep: kota kalırsa karşılaştırma 2 (ft ve iyi olan baseline)
-- [ ] Batuhan, Mert, Zeynep, Görkem: kalibrasyon etiketleri — kendi sayfanı doldur (`data/calibration/sheets/<ad>.tsv`, 30 madde), kurallar HANDOFFS'ta
+- [x] Batuhan, Mert, Zeynep: kalibrasyon etiketleri (30'ar madde)
+- [ ] Görkem: kalibrasyon etiketleri — `data/calibration/sheets/gorkem.tsv` (30 madde), kurallar HANDOFFS'ta
 - [ ] Batuhan: `--final` koşuları, `compare`, kappa, `aggregate`, `stats`, `benchmark.csv`
 - [x] Mert: kural 4 ve 5 elle denetim (50'şer), tanı seti — PR #7, #8
 - [ ] Görkem: hata analizi (pivot ara metni ile hata hangi adımda?)

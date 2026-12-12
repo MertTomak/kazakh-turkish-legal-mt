@@ -207,17 +207,24 @@ settings: beam 4, `max_length` 256, batch 16, fp16 on GPU. Each prediction file 
 
 **Our contribution (trained by us)**
 
-| System | Route | Training | Hardware | Training time |
-|---|---|---|---|---|
-| `nllb600m_ft` | kk → tr | fine-tuned on our clean train split (67,394 pairs), seeds 13, 42, 2026 | `TODO`: from `train_summary.json` | `TODO`: from `train_summary.json` |
+| System | Route | Training | Hardware | Training time | Inference dev / test |
+|---|---|---|---|---|---|
+| `nllb600m_ft` | kk → tr | 12,000 pairs sampled from our clean train split, 1 epoch, seed 13 | RTX 4050 Laptop 6 GB | 69.8 min | 250.1 / 3.1 min |
 
-Fine-tuning (`src/finetune_nllb.py`, settings in `configs/finetune.yaml`): Adafactor, learning rate
-1e-4, effective batch 32 (4 × 8 gradient accumulation), 5% warm-up, at most 2 epochs, bf16 on
-RTX 30/40 cards and fp16 on others. The shared 256k-token embedding stays frozen, so 352.7M of
-the 615M weights are trained and the run fits an 8 GB GPU. After every epoch a fixed 500-row dev
-sample (seed 13) is translated with the baseline decoding settings, and the epoch with the best
-dev chrF++ is kept. The kept model then translates dev and test through the same code as the
-baselines, so the fine-tuned system differs from `nllb600m_direct` only in its weights.
+Fine-tuning (`src/finetune_nllb.py`, defaults in `configs/finetune.yaml`): Adafactor, learning rate
+1e-4, 5% warm-up, bf16 on RTX 30/40 cards and fp16 on others. The shared 256k-token embedding
+stays frozen, so 352.7M of the 615M weights are trained (peak training memory 5.8 GB). After every
+epoch a fixed dev sample (seed 13) is translated with the baseline decoding settings, and the epoch
+with the best dev chrF++ is kept. The kept model then translates dev and test through the same code
+as the baselines, so the fine-tuned system differs from `nllb600m_direct` only in its weights.
+
+The submitted run was cut down to fit the time we had on one laptop GPU: 12,000 of the 67,394
+train pairs (seeded sample), 1 epoch, batch 2 × 16 gradient accumulation (effective 32), and a
+200-row dev check. The command is in section 9; the record is
+`checkpoints/nllb600m_ft_seed13/train_summary.json`, copied into the `.meta.json` of each
+prediction file. Only seed 13 was trained. The 250.1 min of dev inference is wall-clock time: the
+laptop went to sleep from 19:36 to 23:04 during the run (Windows system log), so about 42 min was
+spent translating, in line with the 47.7 min of `nllb600m_direct`.
 
 Why fine-tuning counts as our contribution and the pretrained routes do not: the baselines are
 someone else's model run as published; `nllb600m_ft` is a model we trained on data we cleaned and
@@ -236,7 +243,9 @@ split, and it is compared with the same checkpoint before training.
   often the rules fire on the human references (the ceiling of the check).
 - **Confidence:** 95% bootstrap interval over test sentences (1000 resamples, seed 2026). Two systems
   are compared with a paired bootstrap on the same resampled sentences (`src/eval/compare.py`).
-- **Seeds:** models trained by us run with seeds 13, 42 and 2026; we report mean ± standard deviation.
+- **Seeds:** the submitted fine-tuned model was run once, with seed 13. Seeds 42 and 2026 were not
+  completed before the compute deadline, so we report the single run and do not claim a mean or
+  standard deviation across seeds.
 - **Discipline:** every choice (thresholds, epochs, beam size) is made on `dev`. The `test` split is
   read only with `--final`, once, after everything is frozen.
 - **Subsets:** each run also reports the test sentences that had a near-copy in KazParC's official
@@ -472,11 +481,23 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
 
 ## 6. Error analysis
 
-`TODO(Zeynep, Görkem)`: annotated outputs in `results/error_analysis.tsv` and the most telling examples.
+`TODO(Zeynep)`: annotated outputs in `results/error_analysis.tsv` and the most telling examples.
+
+The English-pivot route can be inspected before its second translation step because KazParC has a
+human English witness. On all 7,488 dev sentences, the generated English reaches 63.16 chrF++
+against that witness. Its sentence-level score has a Spearman correlation of 0.551 with the final
+Turkish pivot score. The pivot beats the direct route on 62.0% of dev sentences, but this share is
+only 49.7% in the lowest English-step quartile and rises to 71.4% in the highest quartile. This
+is consistent with error propagation, but correlation of overlap scores alone cannot establish
+which step caused a semantic error. The committed source is `results/pivot_steps__dev.json`,
+produced by `python -m src.pivot_analysis steps --split dev`.
+
+`results/error_analysis_pivot__dev.tsv` is the frozen 30-item sheet for the accompanying qualitative
+analysis. Its categorical fields are intentionally left for a human reader; no counts or examples
+from those fields are claimed until the sheet has been completed and validated with
+`python -m src.pivot_analysis check --split dev`.
 
 ## 7. Limitations
-
-`TODO(Görkem)`: add your own limits here.
 
 - **Few and noisy human labels.** Only three of four labellers finished, so the judge-human kappa rests
   on about 80 items and the human-human check on 10. The labellers do not read Kazakh and judged
@@ -512,12 +533,20 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
   Russian translations. The automatic Turkish checks it measures are imperfect: precision 0.86 /
   recall 0.69 for negation and 0.69 / 0.77 for obligation (`data/diagnostic/pattern_precision.json`),
   so the "kept" rates in section 5 are estimates.
+- **The fine-tuning run is a constrained single run.** It uses a seeded sample of 12,000 of the
+  67,394 clean training pairs, one epoch and seed 13 because only one 6 GB laptop GPU was available.
+  It therefore does not measure the variance across seeds requested in the original plan, and it
+  must not be read as the result of training on the full clean split.
 
 ## 8. Folder structure
 
 | Path | Purpose |
 |---|---|
 | `configs/clean.yaml` | Cleaning thresholds, seeds and split sizes |
+| `configs/finetune.yaml` | Default NLLB fine-tuning hyperparameters and memory-conscious batch settings |
+| `src/translate_nllb.py` | Direct and English-pivot NLLB translation, intermediate English output and run metadata |
+| `src/finetune_nllb.py` | NLLB fine-tuning, dev checkpoint selection and final split decoding |
+| `src/pivot_analysis.py` | English-step metrics and the seeded 30-item pivot error-analysis sheet |
 | `src/data/clean.py` | Cleaning rules 1–6 and 8 → `data/clean/cleaned.jsonl.gz`, `cleaning_log.csv`, `cleaning_summary.json` |
 | `src/data/dedup.py` | Near-duplicate groups (MinHash LSH + exact Jaccard) and leakage of the official split |
 | `src/data/split.py` | Leak-free group split → `data/clean/{train,dev,test}.jsonl.gz`, `split_report.json` |
@@ -549,6 +578,7 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
 | `data/calibration/sheets/` | One labelling sheet per person (30 items each) |
 | `data/calibration/labels.tsv` | All filled labels, merged by `src.eval.calibration collect` |
 | `results/judge/`, `results/judge_dev/` | Judge outputs per comparison and judge, and the `dev` trials used to choose J1 and J2 |
+| `results/pivot_steps__dev.json`, `results/error_analysis_pivot__dev.tsv` | Quantitative pivot-step analysis and its human-reading sheet |
 | `results/` | `data_stats.*`, `predictions/`, `runs/`, `benchmark.csv`, `figures/` |
 | `results/comparisons/` | Paired bootstrap results between two systems (`src.eval.compare`) |
 | `results/calibration/` | Judge-human disagreements as a reading table |
@@ -561,8 +591,6 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
 | `LICENSE`, `DATA_LICENSE.md` | Code license (MIT) and data license (CC BY 4.0) |
 | `contributions/` | One file per team member |
 | `HANDOFFS.md`, `TODO.md` | Team coordination notes during the project; deleted before submission |
-
-`TODO(Görkem)`: add your own files to this table.
 
 ## 9. How to reproduce
 
@@ -584,7 +612,8 @@ python -m src.data.diagnostic_candidates measure   # diagnostic pattern check
 #    For a CUDA build of torch: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
 python -m src.translate_nllb --route direct   --split dev     # and --split test
 python -m src.translate_nllb --route pivot_en --split dev     # and --split test
-python -m src.finetune_nllb --seed 13 --splits dev test       # then --seed 42, --seed 2026
+python -m src.finetune_nllb --seed 13 --max-train-rows 12000 --epochs 1 --batch-size 2 \
+    --grad-accum 16 --dev-eval-rows 200 --splits test dev     # the submitted run
 python -m src.pivot_analysis steps --split dev                # English-step scores of the pivot
 
 # 4. Scoring (one command per prediction file), then the table and figures
