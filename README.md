@@ -12,14 +12,29 @@ parallel in four languages, we also test whether translating through English or 
 
 ## 1. Why it is novel
 
-`TODO(Mert, Görkem)`. Points to cover:
+**Who needs it.** Kazakhstan and Türkiye share treaties, trade and investment, and a growing
+amount of Kazakh law has to be read in Turkish. Kazakh is a low-resource language, and parallel
+Kazakh–Turkish legal data is scarce. In law a small error is not small: a lost "not" or a "shall"
+that becomes "may" changes what the text requires.
 
-- Kazakh is a low-resource language. The legal domain matters, because a lost negation or
-  obligation changes the law.
-- KazParC's official test split is random by line, and legal text repeats boilerplate. We measure
-  how many official test sentences have a near-copy in training, and how much that inflates scores.
-- Direct kk→tr compared with kk→en→tr and kk→ru→tr on the same sentences.
-- A hand-checked negation / obligation / number test set, because BLEU and chrF++ do not see a lost "not".
+**The data is ours to clean.** We take the legal part of KazParC (77,183 rows), clean it with
+logged rules and audit two of the rules by hand (section 2.2). KazParC's official test split is
+random by line, and legal text repeats the same boilerplate, so we measure how many official test
+sentences have a near copy in the official train or valid split: 38 of 737 (5.16%, section 2.3). We
+remove those copies from our training data and report the leaked sentences separately.
+
+**The pivot question.** Kazakh and Turkish are both Turkic languages, so a direct model may keep the
+structure better, while the English pivot has far more training data behind it. We compare direct
+kk→tr with kk→en→tr using the same NLLB-200 model on the same frozen test sentences, and we keep the
+English middle step so we can see where an error happens.
+
+**Measuring what BLEU misses.** We built a hand-labelled set of 200 test sentences for negation,
+obligation and numbers (section 2.4). It shows whether each route keeps the legal meaning, which
+surface overlap scores do not show.
+
+**Checking the judges.** Three LLM judges from three companies compare the two routes in three rounds,
+and we measure how often they agree with each other and with human labels (Cohen's kappa,
+section 4b).
 
 ## 2. Data
 
@@ -243,10 +258,23 @@ humans (section 4, calibration). The compared systems are `nllb600m_direct` and 
 |---|---|---|---|---|
 | J1 (main) | Gemini API, free key | `gemini-3.8-flash` (chosen on `dev`, see below) | Google | Zeynep |
 | J2 | Groq, free key (OpenAI-compatible API) | `openai/gpt-oss-120b` (chosen on `dev`, see below) | OpenAI | Zeynep |
-| J3 | Ollama, local (OpenAI-compatible API) | `TODO(Batuhan)` | `TODO` | Batuhan's GPU |
+| J3 | Ollama 0.40.21, local (OpenAI-compatible API) | `qwen3:8b` (digest `500a1f067a9f`, 5.2 GB, 4-bit) | Alibaba | Batuhan (RTX 4070 Laptop, 8 GB) |
 
 Three vendors, so the judges do not share one training history. J1 was chosen on the first 30 `dev`
-items (next section). J2 was chosen on the same items; J3 is chosen by Batuhan.
+items (next section). J2 was chosen on the same items. J3 is the largest open model that fits an
+8 GB laptop GPU, from a third vendor. Three settings were needed to get valid answers, all found on
+dev or on 5–10 test items before the full run (no scores were looked at):
+
+- reasoning off with `reasoning_effort: "none"` (`src/judge/providers.py`). Ollama's `/v1` endpoint
+  ignores `"think": false`: on 5 items it then wrote 1,312 tokens with 3.5k characters of hidden
+  reasoning, against 230 tokens without;
+- the server started with `OLLAMA_CONTEXT_LENGTH=6144 OLLAMA_FLASH_ATTENTION=1
+  OLLAMA_KV_CACHE_TYPE=q8_0`. With the default 4,096-token context, a 10-item legal batch (about
+  3,350 prompt tokens) overflowed, the system prompt was dropped and every answer failed to parse;
+- the laptop on mains power: on battery the GPU was throttled to about 3 tokens/s.
+
+With these, J3 judged 300 items × 3 rounds in 30 requests per round with no parse failure
+(`ollama/judge_meta.json`).
 Exact model names, dates and the prompt hash are in each `judge_meta.json`. If two judges agree on
 almost every item, the second adds nothing; the inter-judge kappa below shows whether that happens.
 
@@ -360,23 +388,26 @@ python -m src.eval.calibration report --a nllb600m_direct --b nllb600m_pivot_en
 ### Results
 
 Numbers are copied from `results/judge_summary.json` (300 items, `nllb600m_direct` vs
-`nllb600m_pivot_en`, `judge_v1`). J3 and the council need Batuhan's Ollama run, and kappa against
-humans needs the calibration labels; both are still open (`TODO(Batuhan)`, `TODO(Zeynep)`).
+`nllb600m_pivot_en`, `judge_v1`). Kappa against humans needs the calibration labels
+(`TODO(Batuhan)`: filled in when all four sheets are in).
 
 | Judge | Wins direct | Wins pivot | Tie | Review share | Position flip rate | Conflicts | kappa vs humans |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | J1 | 92 | 123 | 19 | 0.22 | 0.18 | 13 | `[X]` |
 | J2 | 51 | 78 | 66 | 0.35 | 0.34 | 41 | `[X]` |
-| J3 | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` |
-| Council | `[X]` | `[X]` | `[X]` | `[X]` | n/a | n/a | `[X]` |
+| J3 | 58 | 70 | 11 | 0.54 | 0.53 | 37 | `[X]` |
+| Council | 62 | 85 | 16 | 0.46 | n/a | n/a | `[X]` |
 
-Wins exclude `review` (J1: 66 items, J2: 105). Among the decided items J1 prefers the pivot in 57%
-and J2 in 60%. J2 says `tie` far more often than J1 and is less stable under the A/B swap.
+Wins exclude `review` (J1: 66 items, J2: 105, J3: 161, council: 137). Among the decided items J1
+prefers the pivot in 57%, J2 in 60%, J3 in 55% and the council in 58%. J2 says `tie` far more often than J1 and is less stable under the A/B swap.
 
 Inter-judge kappa J1-J2: 0.34 (95% CI 0.27-0.41, agreement 0.50) over all four labels, but 0.81
 (95% CI 0.70-0.91, agreement 0.91, n=112) on the items where both picked a system. They disagree
-mostly on whether an item is a tie or needs review, not on which system is better. J1-J3 and J2-J3:
-`[X]`. Did the reference change decisions (round 3)? J1 contradicted its own round 1-2 decision on
+mostly on whether an item is a tie or needs review, not on which system is better. J1-J3: 0.20
+(95% CI 0.13-0.28) over all labels, 0.57 (0.39-0.73, n=99) where both picked a system. J2-J3: 0.12
+(0.04-0.19), 0.68 (0.43-0.86, n=57). J3 flips its answer after the A/B swap on 53% of the items, so
+more than half of its decisions become `review`: the small local model reads Kazakh legal text far
+less reliably than J1 and J2. Where it does commit, it mostly agrees with them. Did the reference change decisions (round 3)? J1 contradicted its own round 1-2 decision on
 13 items and J2 on 41; the items are in each judge's `conflicts.tsv` for bilingual reading.
 Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Batuhan)`.
 
@@ -426,7 +457,7 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
 
 ## 7. Limitations
 
-`TODO(all)`.
+`TODO(Görkem, Batuhan)`: add your own limits here.
 
 - **NLLB's own training data.** We measured leakage inside KazParC (section 2.3), but NLLB was
   pretrained on a large web crawl and we cannot check whether it saw these Kazakh laws or their
@@ -434,11 +465,35 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
   may therefore partly be memory. The same question applies to every pretrained model we compare,
   and to the fine-tuned model, which starts from the same checkpoint. We report it as a limit,
   not as a measured number.
+- **The judges see part of the test set, through small free models.** The three judges rate 300 of the
+  737 test sentences (`data/sets/judge_ids.txt`), and all three are free-tier or local models: J1 reads
+  20 items per request, J3 flips its answer after the A/B swap on 53% of the items, and J2 on 34%.
+  Their agreement with the humans rests on 100 calibration items labelled by four people who do not
+  read Kazakh (section 4b). We report this as a limit of the method, not as a ranking of the models.
+- **Cleaning is not perfect in either direction.** Rule 5 (numbers) drops 688 rows; in a seeded
+  audit of 50, 12 were correct translations (Roman numerals, numbers written as words, units), so
+  it also removes some good data. Rule 4 (length ratio) only flags; 5 of 50 audited flagged rows
+  were really wrong, and 4 of those stay in the data (section 2.2).
+- **Leakage is measured on the Kazakh side only,** with character 5-gram Jaccard ≥ 0.8. A
+  reworded copy of a test sentence below that threshold is not caught.
+- **The test set is small and mixed.** 737 sentences give wide confidence intervals for small
+  differences, and KazParC's "legal" domain also holds speeches and UN documents, not only statutes.
+- **The diagnostic set has one labeller,** who read the Kazakh meaning through the English and
+  Russian translations. The automatic Turkish checks it measures are imperfect: precision 0.86 /
+  recall 0.69 for negation and 0.69 / 0.77 for obligation (`data/diagnostic/pattern_precision.json`),
+  so the "kept" rates in section 5 are estimates.
 
 ## 8. Folder structure
 
 | Path | Purpose |
 |---|---|
+| `configs/clean.yaml` | Cleaning thresholds, seeds and split sizes |
+| `src/data/clean.py` | Cleaning rules 1–6 and 8 → `data/clean/cleaned.jsonl.gz`, `cleaning_log.csv`, `cleaning_summary.json` |
+| `src/data/dedup.py` | Near-duplicate groups (MinHash LSH + exact Jaccard) and leakage of the official split |
+| `src/data/split.py` | Leak-free group split → `data/clean/{train,dev,test}.jsonl.gz`, `split_report.json` |
+| `src/data/sets.py` | Calibration (100) and judge (300) item ids → `data/sets/` |
+| `src/data/audit.py` | Seeded audit sheets for rules 4 and 5 and their summary → `data/audit/` |
+| `src/data/diagnostic_candidates.py` | Diagnostic set: candidate draw, final file and pattern check → `data/diagnostic/` |
 | `src/data/import_kazparc.py` | Downloaded KazParC CSVs → `data/raw/kazparc_legal.jsonl.gz` with checksums |
 | `src/data/stats.py` | Data tables (`results/data_stats.*`) and `results/figures/length_legal.svg` |
 | `src/eval/metrics.py` | chrF++ and BLEU via sacreBLEU, per-sentence statistics |
@@ -447,9 +502,22 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
 | `src/eval/evaluate.py` | Scores one prediction file → one run JSON |
 | `src/eval/compare.py` | Paired bootstrap between two systems |
 | `src/eval/aggregate.py` | All run JSONs → `results/benchmark.csv` and figures |
+| `src/judge/run_judge.py` | LLM judge runner for Gemini, Groq and Ollama, three rounds, resume, parse retries |
+| `src/judge/providers.py` | Provider clients, key rotation, retries and provider settings |
+| `src/judge/decisions.py` | Decision rule and conflicts, built on `src/eval/calibration.py` |
+| `src/judge/summarize.py` | Judge summary, council and inter-judge kappa → `results/judge_summary.json`, `results/records/judge_summary.csv` |
+| `src/judge/compare_judges.py` | Agreement between two judge runs, used to choose J1 and J2 on `dev` |
+| `src/eval/label_sheet.py` | Terminal helper for filling a calibration sheet |
+| `prompts/judge_v1.txt` | The judge prompt |
 | `data/raw/` | Raw data, sources and checksums (see 2.1) |
+| `data/clean/` | Cleaned data, frozen splits and their reports (see 2.2–2.3) |
+| `data/sets/` | Frozen calibration and judge item ids |
+| `data/audit/` | Rule 4 and 5 audit sheets and `audit_summary.json` |
+| `data/diagnostic/` | Labelled negation / obligation / number set and `pattern_precision.json` |
+| `data/calibration/sheets/` | One labelling sheet per person (30 items each) |
+| `results/judge/`, `results/judge_dev/` | Judge outputs per comparison and judge, and the `dev` trials used to choose J1 and J2 |
 | `results/` | `data_stats.*`, `predictions/`, `runs/`, `benchmark.csv`, `figures/` |
-| `tests/` | Tests for data import, statistics and evaluation |
+| `tests/` | Tests for data import, cleaning, split, item sets, audit, diagnostic set, statistics and evaluation |
 | `requirements.txt` | Pinned package versions (Python 3.12) |
 | `pytest.ini` | Lets `pytest` import `src` from the repository root |
 | `.gitignore` | Keeps caches, virtual environments, model weights and planning notes out of the repository |
@@ -457,7 +525,7 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
 | `contributions/` | One file per team member |
 | `HANDOFFS.md`, `TODO.md` | Team coordination notes during the project; deleted before submission |
 
-`TODO(all)`: add your own files to this table.
+`TODO(Batuhan, Görkem)`: add your own files to this table.
 
 ## 9. How to reproduce
 
@@ -487,6 +555,16 @@ python -m src.eval.evaluate --system <system> --seed <seed> --split dev
 python -m src.eval.evaluate --system <system> --seed <seed> --split test --final
 python -m src.eval.aggregate
 python -m src.data.stats
+
+# 5. LLM judges (keys only in the environment; see section 4b)
+python -m src.judge.run_judge --judge gemini --a nllb600m_direct --b nllb600m_pivot_en \
+    --split test --ids data/sets/judge_ids.txt --round 1          # then --round 2, --round 3
+python -m src.judge.run_judge --judge groq --model openai/gpt-oss-120b --vendor OpenAI ...   # J2
+python -m src.judge.run_judge --judge ollama --model qwen3:8b --vendor Alibaba ...           # J3
+python -m src.judge.summarize --judges gemini groq ollama
+python -m src.eval.label_sheet --sheet data/calibration/sheets/<name>.tsv   # human labels
+python -m src.eval.calibration collect && python -m src.eval.calibration report \
+    --a nllb600m_direct --b nllb600m_pivot_en
 
 pytest
 ```

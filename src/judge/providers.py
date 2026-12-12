@@ -120,12 +120,14 @@ class OpenAICompatibleProvider(Provider):
     def settings(self) -> dict:
         """Provider-specific request settings, stored in judge_meta.json.
 
-        ollama: thinking off (see above).
+        ollama: thinking off (see above). Ollama's OpenAI-compatible endpoint ignores
+        "think": false (measured on 5 test items: 1,312 completion tokens with 3.5k characters of
+        hidden reasoning); "reasoning_effort": "none" turns it off (230 tokens, no reasoning).
         groq + gpt-oss: reasoning_effort=low. With the default effort the model spends its whole
         completion budget on reasoning (finish_reason=length) and returns an empty answer.
         """
         if self.name == "ollama":
-            return {"think": False}
+            return {"reasoning_effort": "none"}
         if self.name == "groq" and self.model.startswith("openai/gpt-oss"):
             return {"reasoning_effort": "low"}
         return {}
