@@ -85,5 +85,69 @@
    "mass_media": 120547
   }
  },
- "clean": null
+ "clean": {
+  "per_split": {
+   "train": {
+    "rows": 67394,
+    "kk_tokens": 1662890,
+    "kk_mean": 24.67,
+    "kk_median": 20.0,
+    "tr_tokens": 1642414,
+    "tr_mean": 24.37,
+    "tr_median": 20.0,
+    "en_tokens": 2314508,
+    "en_mean": 34.34,
+    "en_median": 28.0,
+    "ru_tokens": 1743972,
+    "ru_mean": 25.88,
+    "ru_median": 21.0,
+    "groups": 62982,
+    "leaked_in_official_split": 0
+   },
+   "dev": {
+    "rows": 7488,
+    "kk_tokens": 183917,
+    "kk_mean": 24.56,
+    "kk_median": 20.0,
+    "tr_tokens": 181306,
+    "tr_mean": 24.21,
+    "tr_median": 20.0,
+    "en_tokens": 255571,
+    "en_mean": 34.13,
+    "en_median": 28.0,
+    "ru_tokens": 192412,
+    "ru_mean": 25.7,
+    "ru_median": 21.0,
+    "groups": 6895,
+    "leaked_in_official_split": 0
+   },
+   "test": {
+    "rows": 737,
+    "kk_tokens": 15380,
+    "kk_mean": 20.87,
+    "kk_median": 16,
+    "tr_tokens": 15109,
+    "tr_mean": 20.5,
+    "tr_median": 16,
+    "en_tokens": 20565,
+    "en_mean": 27.9,
+    "en_median": 22,
+    "ru_tokens": 16364,
+    "ru_mean": 22.2,
+    "ru_median": 17,
+    "groups": 736,
+    "leaked_in_official_split": 38
+   }
+  },
+  "overlap_with_train": {
+   "dev": {
+    "rows": 7488,
+    "exact_kk_in_train": 0
+   },
+   "test": {
+    "rows": 737,
+    "exact_kk_in_train": 0
+   }
+  }
+ }
 }

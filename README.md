@@ -391,8 +391,34 @@ Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Ba
 
 ## 5. Results
 
-`TODO(Batuhan, 12 Dec)`: `results/benchmark.csv`, `results/figures/chrf_by_system.svg`,
-`pivot.svg`, `leakage.svg`, `diagnostics.svg`, and what they show.
+All numbers come from `results/benchmark.csv`, `results/runs/*.json` and `results/comparisons/*.json`.
+The test split (737 official legal sentences) was scored once, with `--final`, on 12 Dec.
+
+| System (NLLB-200 600M) | chrF++ [95% CI] | BLEU [95% CI] | Negation kept | Obligation kept | Numbers kept |
+|---|---|---|---|---|---|
+| `nllb600m_direct` kk→tr | 45.45 [44.51, 46.47] | 14.93 [13.77, 16.10] | 69.4% | 82.4% | 93.1% |
+| `nllb600m_pivot_en` kk→en→tr | **49.10** [48.15, 50.04] | **18.00** [16.81, 19.21] | 68.1% | 71.6% | 90.3% |
+
+Dev (7,488 sentences) shows the same order: chrF++ 44.43 direct vs 47.87 pivot.
+
+- **Pivot beats direct on surface overlap.** The paired bootstrap (1000 resamples, seed 2026) gives
+  pivot − direct = **+3.65 chrF++ [+2.79, +4.50]** and **+3.08 BLEU [+2.24, +4.02]**, p < 0.001
+  (`results/comparisons/`). All three LLM judges and the council also prefer the pivot on the items
+  they decide (section 4b).
+- **The pivot loses more legal meaning.** On the diagnostic set (`data/diagnostic/`), the pivot keeps
+  the obligation in 71.6% of the 74 obligation items, against 82.4% for the direct route. It also
+  keeps the numbers slightly less often (90.3% vs 93.1% of 72 items), and the negation is kept equally
+  rarely by both (about 69% of 72 items). The sets are small, so this is a signal, not a verdict. It is
+  the kind of error BLEU and chrF++ do not see: through English, "shall" and "must" become plain
+  statements.
+- **Leakage.** The 38 official test sentences with a near-copy in KazParC's official train/valid score
+  like the rest for these models: direct 41.8 vs 45.7 chrF++, pivot 49.1 vs 49.1. NLLB was never
+  trained on KazParC, so leakage only inflates models trained on the official split, such as a model
+  fine-tuned on it or ISSAI's Tilmash.
+
+Figures: `results/figures/chrf_by_system.svg` (scores with intervals), `diagnostics.svg` (meaning
+checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data). The fine-tuned model
+(`nllb600m_ft`) is added to the table when its predictions are in (`TODO(Görkem)`).
 
 ## 6. Error analysis
 
