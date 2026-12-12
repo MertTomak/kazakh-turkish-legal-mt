@@ -388,15 +388,19 @@ python -m src.eval.calibration report --a nllb600m_direct --b nllb600m_pivot_en
 ### Results
 
 Numbers are copied from `results/judge_summary.json` (300 items, `nllb600m_direct` vs
-`nllb600m_pivot_en`, `judge_v1`). Kappa against humans needs the calibration labels
-(`TODO(Batuhan)`: filled in when all four sheets are in).
+`nllb600m_pivot_en`, `judge_v1`). Kappa against humans uses the labels in
+`data/calibration/labels.tsv` (`python -m src.eval.calibration collect`): 90 labels from three of the
+four labellers (Batuhan, Mert, Zeynep) on 80 of the 100 calibration items; Görkem's sheet is
+still empty, and the numbers are recomputed when it is in. Items labelled twice count only when the two
+people agree, so 74 items are compared. Kappa is over the
+four labels (A/B/tie/review mapped to systems), with a 95% bootstrap interval.
 
 | Judge | Wins direct | Wins pivot | Tie | Review share | Position flip rate | Conflicts | kappa vs humans |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| J1 | 92 | 123 | 19 | 0.22 | 0.18 | 13 | `[X]` |
-| J2 | 51 | 78 | 66 | 0.35 | 0.34 | 41 | `[X]` |
-| J3 | 58 | 70 | 11 | 0.54 | 0.53 | 37 | `[X]` |
-| Council | 62 | 85 | 16 | 0.46 | n/a | n/a | `[X]` |
+| J1 | 92 | 123 | 19 | 0.22 | 0.18 | 13 | 0.25 [0.10, 0.40] |
+| J2 | 51 | 78 | 66 | 0.35 | 0.34 | 41 | 0.18 [0.08, 0.29] |
+| J3 | 58 | 70 | 11 | 0.54 | 0.53 | 37 | 0.05 [-0.07, 0.17] |
+| Council | 62 | 85 | 16 | 0.46 | n/a | n/a | 0.19 [0.08, 0.29] |
 
 Wins exclude `review` (J1: 66 items, J2: 105, J3: 161, council: 137). Among the decided items J1
 prefers the pivot in 57%, J2 in 60%, J3 in 55% and the council in 58%. J2 says `tie` far more often than J1 and is less stable under the A/B swap.
@@ -409,7 +413,20 @@ mostly on whether an item is a tie or needs review, not on which system is bette
 more than half of its decisions become `review`: the small local model reads Kazakh legal text far
 less reliably than J1 and J2. Where it does commit, it mostly agrees with them. Did the reference change decisions (round 3)? J1 contradicted its own round 1-2 decision on
 13 items and J2 on 41; the items are in each judge's `conflicts.tsv` for bilingual reading.
-Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Batuhan)`.
+**Calibration against the humans.** On the items where both the judge and the human picked a
+system, kappa is J1 0.41 (n=47), J2 0.44 (n=27), J3
+-0.05 (n=38) and the council 0.39 (n=35). J1 agrees
+with the humans best, and J3 is at chance level, so J3 should not be trusted on its own here. Two things
+limit these numbers. First, the human reference is noisy: on the 10 items labelled by two people,
+they agreed on 4 (kappa -0.25); nobody on the team reads
+Kazakh, and the labellers worked from the English and Russian witnesses. Second, the samples are small
+(80 items), so the intervals are wide. Reading the disagreements shows that the human label is
+not always the right one. For `LD000699LD` the human picked the pivot, but the pivot drops
+"well-prepared" (*hazırlıklı*), which the English witness and the Turkish reference both keep; J1 and J2
+picked the direct output for exactly that reason. The kappa is therefore a lower bound on how well the
+judges work, not a verdict against them. Every disagreement, with the source, both outputs, the human
+note and each judge's reasons, is in `results/calibration/disagreements_readable.md`
+(`python -m src.judge.review_tables disagreements`).
 
 ### Limits of the judges
 
@@ -459,7 +476,18 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
 
 ## 7. Limitations
 
-`TODO(Görkem, Batuhan)`: add your own limits here.
+`TODO(Görkem)`: add your own limits here.
+
+- **Few and noisy human labels.** Only three of four labellers finished, so the judge-human kappa rests
+  on about 80 items and the human-human check on 10. The labellers do not read Kazakh and judged
+  through the English and Russian translations, so they can miss what only the Kazakh source shows.
+- **One reference per sentence and a small diagnostic set.** BLEU and chrF++ compare against one
+  professional translation, which also contains errors (section 2.2). The negation, obligation and
+  number checks are rule-based and cover 72–74 items each, so a difference of a few items moves them by
+  several points.
+- **J3 depends on its settings.** The local judge only works with reasoning switched off, a larger
+  context and mains power (section 4b). With other settings or another quantization its answers, and
+  so its kappa, may differ.
 
 - **NLLB's own training data.** We measured leakage inside KazParC (section 2.3), but NLLB was
   pretrained on a large web crawl and we cannot check whether it saw these Kazakh laws or their
@@ -504,6 +532,8 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
 | `src/eval/evaluate.py` | Scores one prediction file → one run JSON |
 | `src/eval/compare.py` | Paired bootstrap between two systems |
 | `src/eval/aggregate.py` | All run JSONs → `results/benchmark.csv` and figures |
+| `src/eval/kappa.py` | Cohen's kappa with a bootstrap interval |
+| `src/eval/calibration.py` | Shared A/B mapping, judge decisions, council vote, labelling sheets, `collect` and kappa report |
 | `src/judge/run_judge.py` | LLM judge runner for Gemini, Groq and Ollama, three rounds, resume, parse retries |
 | `src/judge/providers.py` | Provider clients, key rotation, retries and provider settings |
 | `src/judge/decisions.py` | Decision rule and conflicts, built on `src/eval/calibration.py` |
@@ -517,17 +547,22 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
 | `data/audit/` | Rule 4 and 5 audit sheets and `audit_summary.json` |
 | `data/diagnostic/` | Labelled negation / obligation / number set and `pattern_precision.json` |
 | `data/calibration/sheets/` | One labelling sheet per person (30 items each) |
+| `data/calibration/labels.tsv` | All filled labels, merged by `src.eval.calibration collect` |
 | `results/judge/`, `results/judge_dev/` | Judge outputs per comparison and judge, and the `dev` trials used to choose J1 and J2 |
 | `results/` | `data_stats.*`, `predictions/`, `runs/`, `benchmark.csv`, `figures/` |
+| `results/comparisons/` | Paired bootstrap results between two systems (`src.eval.compare`) |
+| `results/calibration/` | Judge-human disagreements as a reading table |
+| `results/records/` | Record tables as CSV (judge summary) |
 | `tests/` | Tests for data import, cleaning, split, item sets, audit, diagnostic set, statistics and evaluation |
 | `requirements.txt` | Pinned package versions (Python 3.12) |
 | `pytest.ini` | Lets `pytest` import `src` from the repository root |
 | `.gitignore` | Keeps caches, virtual environments, model weights and planning notes out of the repository |
+| `.gitattributes` | Stores `data/` and `results/` byte for byte (no CRLF conversion), so checksums match on every OS |
 | `LICENSE`, `DATA_LICENSE.md` | Code license (MIT) and data license (CC BY 4.0) |
 | `contributions/` | One file per team member |
 | `HANDOFFS.md`, `TODO.md` | Team coordination notes during the project; deleted before submission |
 
-`TODO(Batuhan, Görkem)`: add your own files to this table.
+`TODO(Görkem)`: add your own files to this table.
 
 ## 9. How to reproduce
 
@@ -576,4 +611,10 @@ pytest
 Our code is under the MIT License (`LICENSE`). The data in `data/` is derived from KazParC and keeps
 its CC BY 4.0 license (`DATA_LICENSE.md`).
 
-`TODO(Batuhan)`: team table (name, student ID, GitHub username, role) with links to `contributions/`.
+| Name | Student ID | GitHub | Role | Contribution |
+|---|---|---|---|---|
+| Cemal Batuhan Baş | 2309111036 | `BatuhanbasSwe` | Raw data, evaluation and calibration, J3 judge, coordination | [file](contributions/CEMAL_BATUHAN_BAS_2309111036_BatuhanbasSwe.md) |
+| Mert Tomak | 2409011055 | `MertTomak` | Cleaning, leak-free split, item sets, audit, diagnostic set | [file](contributions/MERT_TOMAK_2409011055_MertTomak.md) |
+| Zeynep Çelik | 2309111135 | `zeynepcelikx` | LLM judges (J1, J2), prompt, judge summary | [file](contributions/ZEYNEP_CELIK_2309111135_zeynepcelikx.md) |
+| Görkem `TODO(Görkem)` | `TODO` | `gorkemgoksu` | NLLB direct and pivot translation, fine-tuning, pivot analysis | `TODO(Görkem)`: rename `contributions/gorkem.md` |
+| Yağız `TODO(Yağız)` | `TODO` | `TODO` | Presentation | `TODO(Yağız)` |
