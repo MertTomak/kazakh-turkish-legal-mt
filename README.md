@@ -414,9 +414,9 @@ more than half of its decisions become `review`: the small local model reads Kaz
 less reliably than J1 and J2. Where it does commit, it mostly agrees with them. Did the reference change decisions (round 3)? J1 contradicted its own round 1-2 decision on
 13 items and J2 on 41; the items are in each judge's `conflicts.tsv` for bilingual reading.
 **Calibration against the humans.** On the items where both the judge and the human picked a
-system, kappa is J1 0.41 (n=47), J2 0.44 (n=27), J3
--0.05 (n=38) and the council 0.39 (n=35). J1 agrees
-with the humans best, and J3 is at chance level, so J3 should not be trusted on its own here. Two things
+system, kappa is J1 0.41 (n=47), J2 0.44 (n=27), J3 -0.05 (n=38) and the council 0.39 (n=35).
+Over all four labels J1 agrees with the humans best (0.25); J1 and J2 are close once both commit to a
+system. J3 is at chance level, so J3 should not be trusted on its own here. Two things
 limit these numbers. First, the human reference is noisy: on the 10 items labelled by two people,
 they agreed on 4 (kappa -0.25); nobody on the team reads
 Kazakh, and the labellers worked from the English and Russian witnesses. Second, the samples are small
