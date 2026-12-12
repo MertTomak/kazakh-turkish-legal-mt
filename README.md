@@ -87,7 +87,20 @@ row is counted once; raw = kept + dropped is checked on every run. Every decisio
   ("İlaç üretimi.", "Genel oy hakkı"). Length disagreements are now only flagged.
 - **There is no rule 7.** It was an IBM Model 1 alignment score; plan v5 removed the IBM1 model,
   and the rule went with it. The other rules keep their numbers so the logs stay comparable.
-- Manual audit of rules 4 and 5 (50 rows each): `TODO(Mert, 12 Dec)`.
+- **Manual audit of rules 4 and 5.** `python -m src.data.audit sample` draws 50 rows of each rule's
+  decisions (seed 13) into `data/audit/`; every row was read against the EN and RU witnesses and marked
+  `really_wrong` yes/no with a note. `python -m src.data.audit summarize` counts them in
+  `data/audit/audit_summary.json`.
+  - Rule 4 (flag): **5 of 50** flagged rows are real translation errors (a wrong term, a missing
+    clause, a broken sentence). 45 are correct translations that are just short or long. One of the 5
+    is dropped later by rule 5; the other 4 stay in the data, so about 8% of the flagged rows that we
+    keep are bad. This supports flagging instead of dropping.
+  - Rule 5 (drop): **38 of 50** dropped rows really disagree on numbers: misaligned sentence pairs,
+    numbers left out or added by the Turkish (often from a different law version), or broken dates.
+    12 are false alarms: Roman numerals (`XXI` = 21, 3 rows), numbers written as words
+    (`он сегіз`, `yüzde on beş`, 5 rows), units (`m2`, `m3`, 2 rows), `90-шы жылдар` = 1990s and a
+    list marker `3)`. So about a quarter of rule 5's drops are correct pairs; we accept this loss
+    (under 1% of the data) to keep number errors out of the references.
 
 ### 2.3 Leakage measurement and group split
 
@@ -123,7 +136,43 @@ scores separately.
 
 ### 2.4 Diagnostic set (negation / obligation / numbers)
 
-`TODO(Mert)`: `data/diagnostic/negation_modality.tsv`, how candidates were selected and labelled.
+`data/diagnostic/negation_modality.tsv` holds 200 test sentences with columns
+`id, has_negation, has_obligation, numbers, ref_ok, note`. The evaluation uses it to check whether
+a system keeps negation, obligation and numbers.
+
+**Selection** (`python -m src.data.diagnostic_candidates select`, seed 13). From the 711 test rows
+with at most 60 Kazakh tokens, three pools are built from Kazakh cues: negation (`емес`, `жоқ`, negative
+verb suffixes; 121 rows), obligation (`тиіс`, `міндетті`, `керек`, `қажет`; 201 rows) and numbers
+(113 rows). 80, 70 and 50 rows are drawn from them without repeats, which gives 200 candidates.
+The cue lists drop known false hits such as `немесе` ("or") and `қамау` ("detention").
+
+**Labels** (sentence-level, 0/1):
+
+- `has_negation`: the sentence negates a predicate, prohibits something, or says "without"/"unless".
+  Lexical negation inside a term (`резидент емес` "non-resident", `үкіметтік емес` "non-governmental")
+  and "except" (`қоспағанда`) are not counted.
+- `has_obligation`: the sentence states a duty (`тиіс`, `міндетті`, deontic `керек`/`қажет`,
+  `міндеттенеді` "undertakes"). The nouns `міндет`/`міндеттеме` ("duty", "obligation"), the adjectives
+  `міндетті`/`қажетті` ("compulsory", "necessary") and the adverb `міндетті түрде` ("certainly") are not.
+- `ref_ok`: the Turkish reference keeps the negation, the obligation and every number of the source.
+  An obligation rendered with the Turkish future tense (`içerecektir`) counts as kept.
+
+Result: 73 rows with negation, 77 with obligation (18 with both, 68 with neither), 72 with numbers.
+`ref_ok = 0` for 3 rows: two references drop the obligation, one drops "without forming a permanent
+establishment". All numbers match between source and reference.
+
+**Pattern check** (`measure` → `data/diagnostic/pattern_precision.json`). The Turkish patterns in
+`src/eval/diagnostics.py` are run on the 197 references with `ref_ok = 1` or nothing to keep:
+
+| Pattern | TP | FP | FN | Precision | Recall |
+|---|---|---|---|---|---|
+| negation | 50 | 8 | 22 | 0.862 | 0.694 |
+| obligation | 57 | 26 | 17 | 0.687 | 0.770 |
+
+The diagnostic scores therefore carry this pattern error. Most negation misses are nominal
+negations (`olmaması`, `edilmemesi`, `sunulmaması`, `açıklamadan`); most false negations are lexical
+`olmayan` ("non-"). Most false obligations are the noun `yükümlülük` and the adjective `zorunlu`;
+most missed obligations use the future tense (`içerecektir`), first person `-malıyız`, or `taahhüt eder`.
 
 ## 3. Models
 
@@ -181,6 +230,165 @@ split, and it is compared with the same checkpoint before training.
 Each run writes `results/runs/<system>__seed<seed>__<split>.json`; `src/eval/aggregate.py` checks
 all of them and builds `results/benchmark.csv` and the figures. No table is edited by hand.
 
+## 4b. LLM judges (council of three)
+
+BLEU and chrF++ compare strings. They do not tell us whether a translation kept the legal meaning,
+so we also ask LLM judges which of two translations is better, and then check the judges against
+humans (section 4, calibration). The compared systems are `nllb600m_direct` and `nllb600m_pivot_en`
+(required); `nllb600m_ft` against the better baseline is run if quota and time allow.
+
+### Judges
+
+| Judge | Provider | Model | Vendor | Runs on |
+|---|---|---|---|---|
+| J1 (main) | Gemini API, free key | `gemini-3.8-flash` (chosen on `dev`, see below) | Google | Zeynep |
+| J2 | Groq, free key (OpenAI-compatible API) | `openai/gpt-oss-120b` (chosen on `dev`, see below) | OpenAI | Zeynep |
+| J3 | Ollama, local (OpenAI-compatible API) | `TODO(Batuhan)` | `TODO` | Batuhan's GPU |
+
+Three vendors, so the judges do not share one training history. J1 was chosen on the first 30 `dev`
+items (next section). J2 was chosen on the same items; J3 is chosen by Batuhan.
+Exact model names, dates and the prompt hash are in each `judge_meta.json`. If two judges agree on
+almost every item, the second adds nothing; the inter-judge kappa below shows whether that happens.
+
+### Choosing J1 (dev only, no test data)
+
+The free Gemini tier limits requests **per project and per day**, and the limits differ a lot by model.
+On the AI Studio rate-limit page (11 Dec 2026) the text models with a non-zero limit were:
+
+| Model | RPM | TPM | RPD |
+|---|---:|---:|---:|
+| `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite` | 15 | 250K | 500 |
+| `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-2.5-flash-lite` and others | 5-10 | 250K | 20 |
+
+One comparison needs 90 requests (300 items x 3 rounds / 10 per request), so the 20-per-day models
+need several keys. We tried one strong model and both Lite models on the first 30 `dev` items,
+rounds 1 and 2, with `prompts/judge_v1.txt` (`results/judge_dev/`, produced by
+`run_judge.py --split dev --limit 30 --out-root results/judge_dev/<model>` and `summarize.py`):
+
+| 30 dev items | `gemini-3.1-flash-lite` | `gemini-3.5-flash-lite` | `gemini-3.8-flash` |
+|---|---:|---:|---:|
+| items lost to JSON errors (after 3 retries) | 10 per round | 0 | 0 |
+| position flip rate | 0.43 | 0.30 | 0.13 |
+| review share of decisions | 0.57 | 0.30 | 0.13 |
+| wins direct / pivot_en / review | 3 / 10 / 17 | 2 / 19 / 9 | 4 / 22 / 4 |
+
+`gemini-3.8-flash` was by far the most consistent, so it is J1. Agreement between runs comes from
+`python -m src.judge.compare_judges --a <run> --b <run> --rounds 1 2`: `gemini-3.5-flash-lite` and
+`gemini-3.8-flash` gave the same decision on 21 of 30 items, and on 18 of the 20 items where both
+decided (`gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`: 10 of 30). Two things to keep in mind:
+
+- This is a consistency check on 30 items without human labels. It shows which model is steadier,
+  not which is right; accuracy against humans is the calibration kappa.
+- Quota forces a deviation from the 10-items rule: J1 uses 20 items per request (45 requests per
+  comparison, several keys of different team members, each from its own account). On the same 30
+  `dev` items, round 1 with 20 items per request gave the same winner as with 10 on 27 of 30
+  (`results/judge_dev/gemini-3.8-flash_batch20/`, `compare_judges --rounds 1`). `judge_meta.json`
+  records `items_per_request`.
+
+### Choosing J2 (dev only, no test data)
+
+On Groq we tried `openai/gpt-oss-120b` and `openai/gpt-oss-20b` on the same first 30 `dev` items,
+rounds 1 and 2, with the same prompt (`results/judge_dev/groq_gpt-oss-*`). Both are reasoning models.
+With default settings `gpt-oss-120b` spent its whole token budget on reasoning and returned empty
+answers, so J2 runs with `reasoning_effort: low` (recorded as `provider_settings` in
+`judge_meta.json`).
+
+| 30 dev items | `gpt-oss-20b` | `gpt-oss-120b` |
+|---|---:|---:|
+| position flip rate | 0.60 | 0.23 |
+| review share of decisions | 0.87 | 0.23 |
+| wins direct / pivot_en / tie / review | 0 / 0 / 4 / 26 | 5 / 16 / 2 / 7 |
+
+`gpt-oss-20b` sent 87% of the items to review and is useless as a judge. `gpt-oss-120b` gave the
+same decision as `gemini-3.8-flash` on 18 of the 20 items where both decided. Its vendor (OpenAI)
+differs from J1 (Google). The free tier allows about 200K tokens per day per organization, so the
+real run used three keys from separate accounts in turn and 10 items per request.
+
+### Protocol
+
+One script runs all three providers with the same prompt, items, A/B assignment and rounds. Only
+the model changes: `python -m src.judge.run_judge --judge gemini|groq|ollama ...`.
+
+| Round | The judge sees | Purpose |
+|---|---|---|
+| 1 | Kazakh source, A, B (system names hidden) | first decision: A / B / tie / review |
+| 2 | same items, A and B swapped, in a new request | position bias: does the same text win? |
+| 3 | source, A, B and the human reference | does the reference change the decision? |
+
+- **A/B assignment:** seeded (13), made with `src.eval.calibration.make_mapping` and stored in
+  `results/judge/<a>__vs__<b>/mapping.json`. The human labelling sheets use the same mapping. No
+  analysis code reads it until all judges and rounds are finished.
+- **Items:** the 300 ids in `data/sets/judge_ids.txt` (they contain the 100 calibration ids).
+- **Requests:** 10 items per request (J1: 20, see "Choosing J1"), in a new random order each time; every request is a separate
+  call with no chat history, so round 2 really is a new session. `temperature=0`. 300 items x 3
+  rounds = 90 requests per judge and comparison (45 for J1 with 20 items per request).
+- **Strict JSON:** the answer must be a list with the exact ids. A wrong answer is asked again
+  (at most 3 retries); after that the items are stored as `review` with `parse_failed = true` and the
+  retries are counted in `judge_meta.json`. Runs resume where they stopped (free-tier quota).
+- **Prompt:** `prompts/judge_v1.txt`. It names the text as legal, makes the judge check facts first
+  (parties, negation, obligation, numbers, dates, durations, conditions) and fluency second, and
+  forbids choosing by position or length. It was developed on `dev` only and never tuned on test.
+  Any change makes it `judge_v2` and all rounds are rerun. In round 3 one sentence is added: the
+  reference is a human translation and can also contain errors.
+- **Keys** are read from the environment only (`GEMINI_API_KEYS`, `GROQ_API_KEY`); several Gemini
+  keys are used in turn when one hits its limit.
+
+### Definitions
+
+| Term | Definition |
+|---|---|
+| decision | round 1 and round 2 pick the same system (or both say tie); otherwise `review` |
+| position flip rate | items where the winning text changed after the swap / items judged in both rounds |
+| review share | items whose decision is `review` (flips included) / items judged |
+| conflict | round 3 picks another system or tie than the decision of rounds 1-2 (items already `review` are not counted); written to `conflicts.tsv` for bilingual reading |
+| council decision | majority of the three judges' decisions, `review` when there is no majority |
+
+### Outputs and reproduction
+
+```bash
+python -m src.judge.run_judge --judge gemini --a nllb600m_direct --b nllb600m_pivot_en \
+    --split test --ids data/sets/judge_ids.txt --round 1    # then --round 2, --round 3
+python -m src.judge.summarize                                 # after all judges and rounds
+python -m src.eval.calibration report --a nllb600m_direct --b nllb600m_pivot_en
+```
+
+- `results/judge/<a>__vs__<b>/<judge>/round{1,2,3}.jsonl`, `conflicts.tsv`, `judge_meta.json`
+- `results/judge_summary.json` and `results/records/judge_summary.csv`: wins per system, ties,
+  review share, position flip rate, conflicts, council result, inter-judge kappa and kappa against
+  the human labels (with and without the `tie`/`review` labels).
+
+### Results
+
+Numbers are copied from `results/judge_summary.json` (300 items, `nllb600m_direct` vs
+`nllb600m_pivot_en`, `judge_v1`). J3 and the council need Batuhan's Ollama run, and kappa against
+humans needs the calibration labels; both are still open (`TODO(Batuhan)`, `TODO(Zeynep)`).
+
+| Judge | Wins direct | Wins pivot | Tie | Review share | Position flip rate | Conflicts | kappa vs humans |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| J1 | 92 | 123 | 19 | 0.22 | 0.18 | 13 | `[X]` |
+| J2 | 51 | 78 | 66 | 0.35 | 0.34 | 41 | `[X]` |
+| J3 | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` | `[X]` |
+| Council | `[X]` | `[X]` | `[X]` | `[X]` | n/a | n/a | `[X]` |
+
+Wins exclude `review` (J1: 66 items, J2: 105). Among the decided items J1 prefers the pivot in 57%
+and J2 in 60%. J2 says `tie` far more often than J1 and is less stable under the A/B swap.
+
+Inter-judge kappa J1-J2: 0.34 (95% CI 0.27-0.41, agreement 0.50) over all four labels, but 0.81
+(95% CI 0.70-0.91, agreement 0.91, n=112) on the items where both picked a system. They disagree
+mostly on whether an item is a tie or needs review, not on which system is better. J1-J3 and J2-J3:
+`[X]`. Did the reference change decisions (round 3)? J1 contradicted its own round 1-2 decision on
+13 items and J2 on 41; the items are in each judge's `conflicts.tsv` for bilingual reading.
+Disagreements with the humans that we read, and what they show: `TODO(Zeynep, Batuhan)`.
+
+### Limits of the judges
+
+- Nobody on the team reads Kazakh, and the judges may read it less well than Turkish. A low kappa
+  against humans is a finding, not a bug, and is reported as it is.
+- Free-tier quota limited the number of items (300 of the test split, not all of it) and made J1 use 20 items per request.
+- Human labels come from the English and Russian professional translations of the same source, so
+  the calibration is only as good as those witnesses.
+- Position bias is measured per judge with one swap; it is not removed, only reported.
+
 ## 5. Results
 
 `TODO(Batuhan, 12 Dec)`: `results/benchmark.csv`, `results/figures/chrf_by_system.svg`,
@@ -193,6 +401,13 @@ all of them and builds `results/benchmark.csv` and the figures. No table is edit
 ## 7. Limitations
 
 `TODO(all)`.
+
+- **NLLB's own training data.** We measured leakage inside KazParC (section 2.3), but NLLB was
+  pretrained on a large web crawl and we cannot check whether it saw these Kazakh laws or their
+  Turkish translations, because such texts are openly available. A high score on a test sentence
+  may therefore partly be memory. The same question applies to every pretrained model we compare,
+  and to the fine-tuned model, which starts from the same checkpoint. We report it as a limit,
+  not as a measured number.
 
 ## 8. Folder structure
 
@@ -230,7 +445,10 @@ pip install -r requirements.txt
 python -m src.data.import_kazparc --kazparc <folder>
 python -m src.data.import_kazparc --kazparc <folder> --check   # rebuilds and compares checksums
 
-# 2. Cleaning and split: TODO(Mert)
+# 2. Cleaning and split (thresholds are already in configs/clean.yaml; refit only on purpose)
+python -m src.data.clean --fit-thresholds   # optional: refit bands on official train+valid
+python -m src.data.clean                    # clean + dedup + split + item sets -> data/clean, data/sets
+python -m src.data.diagnostic_candidates measure   # diagnostic pattern check
 # 3. Translation and fine-tuning (NLLB-200 600M; needs a CUDA GPU, or pass --cpu)
 #    For a CUDA build of torch: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
 python -m src.translate_nllb --route direct   --split dev     # and --split test

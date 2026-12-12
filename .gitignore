@@ -16,8 +16,6 @@ checkpoints/
 
 # Local planning docs and agent notes (not part of the submission)
 P4_Proje_Plani_ve_Gorev_Dagilimi.pdf
-CLAUDE.md
 AGENTS.md
-.claude/
 .cursor/
 .DS_Store

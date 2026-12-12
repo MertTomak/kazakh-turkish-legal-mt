@@ -1,0 +1,30 @@
+{"id": "LD005463LD", "verdict": "B", "reason": "A completely omits the condition of having received an administrative penalty and contains repetitive nonsense words.", "parse_failed": false}
+{"id": "LD001215LD", "verdict": "A", "reason": "B translates the fine based on monthly calculation index into a 15-month penalty/sentence, omitting the fine entirely.", "parse_failed": false}
+{"id": "LD006598LD", "verdict": "A", "reason": "B translates 'one hundred' (бір жүз) as 'one' (bir).", "parse_failed": false}
+{"id": "LD005417LD", "verdict": "B", "reason": "B accurately reflects the legal meaning, whereas A uses garbled phrasing ('rakamlı rakamlı') and awkward terminology.", "parse_failed": false}
+{"id": "LD000024LD", "verdict": "review", "reason": "Both have serious errors: A translates actions as 'işlevler', while B distorts sentence syntax and introduces the nonsensical word 'hissede'.", "parse_failed": false}
+{"id": "LD007227LD", "verdict": "B", "reason": "A translates 'administrative penalty' as 'torture penalty' (işkence cezası).", "parse_failed": false}
+{"id": "LD008465LD", "verdict": "B", "reason": "B is accurately and naturally formulated, whereas A uses awkward phrasing ('rakamlı bir para cezası').", "parse_failed": false}
+{"id": "LD005188LD", "verdict": "review", "reason": "Both have severe errors: A omits the administrative penalty condition, while B nonsensically translates officials/legal entities as 'yüz kişilik' and 'hukuki kişilik'.", "parse_failed": false}
+{"id": "LD013868LD", "verdict": "A", "reason": "B mistranslates 'administrative penalty' as 'torture penalty' (işkence cezası).", "parse_failed": false}
+{"id": "LD000001LD", "verdict": "B", "reason": "A has heavily corrupted sentence structure and mistranslations, whereas B correctly conveys the legal meaning.", "parse_failed": false}
+{"id": "LD009290LD", "verdict": "A", "reason": "A correctly translates the legal provision; B uses awkward repetitive phrasing ('rakamlı rakamlı').", "parse_failed": false}
+{"id": "LD006200LD", "verdict": "A", "reason": "B mistranslates thirty (отыз) as ten (on).", "parse_failed": false}
+{"id": "LD000023LD", "verdict": "A", "reason": "B has jumbled syntax and repetitive errors, while A preserves the correct conditional structure.", "parse_failed": false}
+{"id": "LD014303LD", "verdict": "A", "reason": "B mistranslates 'administrative penalty' as 'torture penalty' (işkence cezası).", "parse_failed": false}
+{"id": "LD015034LD", "verdict": "A", "reason": "A is more natural and accurately conveys the Kazakh legal phrasing.", "parse_failed": false}
+{"id": "LD007267LD", "verdict": "B", "reason": "A omits the essential condition of the administrative penalty having been applied and contains numeric errors.", "parse_failed": false}
+{"id": "LD003518LD", "verdict": "A", "reason": "B contains repetitive and unnatural phrasing ('rakamlı rakamlı').", "parse_failed": false}
+{"id": "LD004629LD", "verdict": "A", "reason": "B mistranslates 'administrative penalty' as 'torture penalty' (işkence cezası).", "parse_failed": false}
+{"id": "LD000002LD", "verdict": "A", "reason": "B incorrectly uses 'maruz kalan' (subjected to) in an inappropriate context and alters the clause order.", "parse_failed": false}
+{"id": "LD001913LD", "verdict": "B", "reason": "A omits the administrative penalty condition and mistranslates auditor as 'gözcü'.", "parse_failed": false}
+{"id": "LD015942LD", "verdict": "A", "reason": "B translates the fine into an erroneous 'ceza cezası' without specifying it is a monetary fine (para cezası).", "parse_failed": false}
+{"id": "LD009531LD", "verdict": "B", "reason": "A omits the monetary fine and calculation index entirely, mistranslating it as a 15-month sentence.", "parse_failed": false}
+{"id": "LD015519LD", "verdict": "A", "reason": "A preserves the reference to the calculation index amount, whereas B mistranslates it as a seven-month fine.", "parse_failed": false}
+{"id": "LD019958LD", "verdict": "A", "reason": "B contains repetitive hallucinations and completely omits the Assembly of People of Kazakhstan Council.", "parse_failed": false}
+{"id": "LD010614LD", "verdict": "A", "reason": "B mistranslates administrative penalty (әкімшілік жаза) as torture punishment (işkence cezası).", "parse_failed": false}
+{"id": "LD003244LD", "verdict": "B", "reason": "B is accurate and natural, whereas A contains disfluent repetitions ('rakamlı rakamlı').", "parse_failed": false}
+{"id": "LD015541LD", "verdict": "A", "reason": "B severely mistranslates administrative penalty and administrative detention as torture ('işkence cezası').", "parse_failed": false}
+{"id": "LD003658LD", "verdict": "A", "reason": "B drops the monetary fine (айыппұл) and calculation index, turning it into a 15-month penalty.", "parse_failed": false}
+{"id": "LD009118LD", "verdict": "B", "reason": "A omits the monetary fine entirely, mistranslating it into a 30-month sentence.", "parse_failed": false}
+{"id": "LD000019LD", "verdict": "B", "reason": "A translates debureaucratization as bureaucratization, reversing the meaning of the source text.", "parse_failed": false}

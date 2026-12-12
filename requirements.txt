@@ -5,6 +5,9 @@ datasketch==2.0.0
 numpy==2.5.5
 matplotlib==3.11.2
 pytest==9.2.0
+# LLM judges (Zeynep)
+google-genai==3.9.0
+openai==3.66.0
 # Evaluation (Batuhan)
 sacrebleu==2.6.0
 # Models (Gorkem): NLLB translation and fine-tuning. For a CUDA build of torch use

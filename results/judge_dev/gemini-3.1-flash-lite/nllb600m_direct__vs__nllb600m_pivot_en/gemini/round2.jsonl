@@ -1,0 +1,30 @@
+{"id": "LD014303LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD007227LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD000001LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD015541LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD007267LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD015942LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD006200LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD001215LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD019958LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD009290LD", "verdict": "review", "reason": "parse_failure", "parse_failed": true}
+{"id": "LD003518LD", "verdict": "B", "reason": "Translation B correctly translates 'айлық есептік көрсеткіш' as 'aylık hesap miktarı' and maintains the legal structure.", "parse_failed": false}
+{"id": "LD010614LD", "verdict": "B", "reason": "Translation A incorrectly translates 'әкімшілік жаза' as 'işkence cezası' (torture penalty) instead of 'administrative penalty'.", "parse_failed": false}
+{"id": "LD004629LD", "verdict": "B", "reason": "Translation A incorrectly translates 'әкімшілік жаза' as 'işkence cezası' (torture penalty).", "parse_failed": false}
+{"id": "LD005417LD", "verdict": "A", "reason": "Translation A is accurate, whereas B contains repetitive and nonsensical phrasing ('rakamlı rakamlı').", "parse_failed": false}
+{"id": "LD015519LD", "verdict": "A", "reason": "Translation A is more natural and accurate, while B uses awkward phrasing.", "parse_failed": false}
+{"id": "LD015034LD", "verdict": "B", "reason": "Translation B is more accurate and avoids the awkward 'rakam miktarında' phrasing found in A.", "parse_failed": false}
+{"id": "LD000024LD", "verdict": "B", "reason": "Translation A uses 'hissede' which is incorrect; B is better despite minor stylistic issues.", "parse_failed": false}
+{"id": "LD000002LD", "verdict": "A", "reason": "Translation A correctly translates 'құрметті' as 'saygın' (respected/honorable), whereas B uses 'saygılı' (respectful).", "parse_failed": false}
+{"id": "LD006598LD", "verdict": "B", "reason": "Translation A misses the 'yüz' (100) in the amount, making it factually incorrect.", "parse_failed": false}
+{"id": "LD005463LD", "verdict": "A", "reason": "Translation A is clearer and more professional, while B uses repetitive and awkward phrasing.", "parse_failed": false}
+{"id": "LD003658LD", "verdict": "tie", "reason": "Both translations fail to translate 'aylık hesap göstergesi' (MCI) correctly, using vague terms like 'aylık ceza' or 'rakam miktarı'.", "parse_failed": false}
+{"id": "LD009118LD", "verdict": "B", "reason": "Translation B is more fluent and accurately captures the condition of repeating the act within a year.", "parse_failed": false}
+{"id": "LD008465LD", "verdict": "A", "reason": "Translation A is slightly more accurate in its phrasing, though both struggle with the technical term 'aylık hesap göstergesi'.", "parse_failed": false}
+{"id": "LD009531LD", "verdict": "B", "reason": "Translation A has a severe error in the amount description ('bir aylık hesap göstergesi olarak on beş miktarda'). B is clearer.", "parse_failed": false}
+{"id": "LD001913LD", "verdict": "A", "reason": "Translation A correctly identifies 'auditor' (denetçi), whereas B uses 'gözcü' which is incorrect in this legal context.", "parse_failed": false}
+{"id": "LD003244LD", "verdict": "A", "reason": "Translation A is more professional and readable than B, which contains repetitive and awkward phrasing.", "parse_failed": false}
+{"id": "LD000023LD", "verdict": "B", "reason": "Translation B is much more coherent and accurately reflects the legal procedure described in the source text.", "parse_failed": false}
+{"id": "LD005188LD", "verdict": "B", "reason": "Translation B correctly identifies 'yetkililer' (officials) and 'yasal kişiler' (legal entities), whereas A is nonsensical.", "parse_failed": false}
+{"id": "LD013868LD", "verdict": "B", "reason": "Translation A contains a major error ('işkence cezası' instead of 'idari ceza'). B is correct.", "parse_failed": false}
+{"id": "LD000019LD", "verdict": "A", "reason": "Translation A correctly translates 'бюрократиясыздандыру' (debureaucratization), while B incorrectly translates it as 'bürokratikleştirme' (bureaucratization).", "parse_failed": false}

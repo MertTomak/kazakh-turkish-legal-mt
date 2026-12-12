@@ -1,0 +1,2 @@
+judge,model,comparison,n_items,wins_nllb600m_direct,wins_nllb600m_pivot_en,wins_tie,wins_review,review_share,position_flip_rate,n_conflicts,kappa_vs_human,kappa_vs_human_systems_only
+gemini,gemini-3.1-flash-lite,nllb600m_direct__vs__nllb600m_pivot_en,30,3,10,0,17,0.5666666666666667,0.43333333333333335,0,,
