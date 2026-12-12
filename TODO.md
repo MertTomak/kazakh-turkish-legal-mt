@@ -9,16 +9,18 @@ Dondurma tarihleri sabit: çeviri **11 Ara 23:00**, kod **13 Ara 22:00**.
 - [ ] Sheet satırı 15 (GYBZM): Kazakh → Turkish, KazParC legal
 - [ ] Herkes: Gemini günlük limiti, ad soyad, öğrenci no, GitHub kullanıcı adı → gruba
 - [ ] Zeynep: ücretsiz Groq anahtarı
-- [ ] Mert: PR #2'yi birleştir · Batuhan: PR #1 düzeltmeleri gelince birleştir
-- [ ] Mert: PR #1 düzeltmeleri (gzip okuma/yazma, test = 722 resmî satır, kural 4 ve 5)
+- [x] PR #1, #2, #3 birleşti (10 Ara)
+- [x] Mert: PR #1 düzeltmeleri (gzip, test = resmî satırlar, kural 4 işaretliyor)
 
 ## 11 Aralık Cuma
 
-- [ ] **Mert: test dondurma 12:00** (`test.jsonl.gz` + SHA256 README'de, `data/sets/calib_ids.txt`, `judge_ids.txt`)
-- [ ] Görkem: `nllb600m_direct` + `nllb600m_pivot_en` (dev + test, İngilizce ara metin kayıtlı)
+- [x] **Mert: test dondurma** — test = **737** resmî satır (38 sızan), `data/sets/calib_ids.txt` (100), `judge_ids.txt` (300)
+- [x] Görkem: `nllb600m_direct` + `nllb600m_pivot_en` (dev + test, İngilizce ara metin kayıtlı) — PR #4
 - [ ] Görkem: `nllb600m_ft` seed 13 → 42 → 2026
-- [ ] Zeynep: hakem script'i (gemini/groq/ollama) + prompt (dev'den 30 madde) + J2/J3 model seçimi
-- [ ] Batuhan: Ollama kurulumu + J3 modeli, `kappa.py`, `calibration.py`, etiketleme sayfası
+- [x] Zeynep: hakem script'i (gemini/groq/ollama) + prompt taslağı — PR #5
+- [ ] Zeynep + Batuhan: prompt'u dev'den 30 maddeyle dene, J2 modelini seç (J3 adayı: `qwen3:8b`, Alibaba)
+- [x] Batuhan: Ollama kurulumu, `kappa.py`, `calibration.py`, A/B eşlemesi, etiketleme sayfaları (`data/calibration/sheets/`)
+- [ ] Batuhan: J3 modeli (`qwen3:8b`) indiriliyor
 - [ ] Yağız: PPTX taslağı (sayılar [X])
 - [ ] **Çeviri dondurma 23:00:** bütün tahmin dosyaları repoda
 
@@ -27,7 +29,7 @@ Dondurma tarihleri sabit: çeviri **11 Ara 23:00**, kod **13 Ara 22:00**.
 - [ ] Zeynep: J1 (Gemini) ve J2 (Groq), 3 tur, direct ve pivot_en
 - [ ] Batuhan: J3 (Ollama), 3 tur, aynı maddeler · council çoğunluk kararı ve hakemler arası kappa
 - [ ] Zeynep: kota kalırsa karşılaştırma 2 (ft ve iyi olan baseline)
-- [ ] Batuhan, Mert, Zeynep, Görkem: kalibrasyon etiketleri (25'er + 20 ortak)
+- [ ] Batuhan, Mert, Zeynep, Görkem: kalibrasyon etiketleri — kendi sayfanı doldur (`data/calibration/sheets/<ad>.tsv`, 30 madde), kurallar HANDOFFS'ta
 - [ ] Batuhan: `--final` koşuları, `compare`, kappa, `aggregate`, `stats`, `benchmark.csv`
 - [ ] Mert: kural 4 ve 5 elle denetim (50'şer), tanı seti
 - [ ] Görkem: hata analizi (pivot ara metni ile hata hangi adımda?)
