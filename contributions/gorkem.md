@@ -16,6 +16,9 @@ Role: the NLLB translation systems (direct, English pivot, fine-tuning) and the 
 - Dev and test predictions of `nllb600m_direct` and `nllb600m_pivot_en` (with `.en.txt` and
   `.meta.json`), run on an RTX 4050 Laptop GPU after the test freeze.
 - Pivot step analysis on dev (`results/pivot_steps__dev.json`).
+- Quantitative pivot finding: English-step quality and final Turkish pivot quality have a
+  sentence-level Spearman correlation of 0.551; the pivot beats direct on 49.7% of sentences in
+  the lowest English-step quartile and 71.4% in the highest quartile.
 - Memory and speed measurements that set the fine-tuning batch size (peak 8.9 GB at batch 8,
   5.8 GB at batch 2).
 - `nllb600m_ft` seed 13 on the RTX 4050 Laptop GPU: 12,000 train pairs, 1 epoch, 69.8 min of
@@ -34,8 +37,8 @@ Role: the NLLB translation systems (direct, English pivot, fine-tuning) and the 
   folder: set `HF_HOME` to an ASCII path (NLLB uses the fast tokenizer and is not affected).
 - `transformers` 5 does not record the model revision: the revision is pinned in the code and
   written to every record.
-- A 30-step fine-tuning smoke run used 10.2 GB on a 6 GB GPU: dev checks now run in half precision
-  with a smaller batch, training uses batch 4 × 8 accumulation, and memory is logged separately for
-  training and the dev check.
+- A 30-step fine-tuning smoke run used 10.2 GB on a 6 GB GPU: dev checks now run in half precision,
+  the submitted run uses batch 2 × 16 accumulation, and memory is logged separately for training
+  and the dev check.
 - The laptop GPU disappeared on battery power and a test run silently fell back to the CPU: the
   script now stops when no GPU is visible.
