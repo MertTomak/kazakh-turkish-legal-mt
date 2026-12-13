@@ -515,7 +515,7 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
 sentences where one route kept a meaning check the other lost, or where the sentence-level chrF++ gap
 was largest (`python -m src.judge.review_tables error-analysis`). Görkem labelled 20 of them, drawn
 at random with seed 13, by reading the English witness, the pivot's English step, the Turkish reference
-and both outputs (`annotator` = `gorkem`; Claude Code showed each item and pointed at the differences,
+and both outputs (`annotator` = `gorkem`; an AI assistant showed each item and pointed at the differences,
 the decisions are Görkem's). The other 49 rows are not labelled. Because the rows were selected for
 disagreement, the counts describe this sample, not the error rate of either system.
 
