@@ -149,3 +149,10 @@ def test_build_provider_reads_both_groq_variables(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "c")
     pv.build_provider("groq", "some-model")
     assert seen["keys"] == ["a", "b", "c"]
+
+
+def test_prompt_hash_ignores_crlf(tmp_path):
+    from src.judge.run_judge import prompt_sha256
+    (tmp_path / "lf.txt").write_bytes(b"Judge the two translations.\nAnswer in JSON.\n")
+    (tmp_path / "crlf.txt").write_bytes(b"Judge the two translations.\r\nAnswer in JSON.\r\n")
+    assert prompt_sha256(tmp_path / "lf.txt") == prompt_sha256(tmp_path / "crlf.txt")

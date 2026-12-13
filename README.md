@@ -284,7 +284,10 @@ dev or on 5–10 test items before the full run (no scores were looked at):
 
 With these, J3 judged 300 items × 3 rounds in 30 requests per round with no parse failure
 (`ollama/judge_meta.json`).
-Exact model names, dates and the prompt hash are in each `judge_meta.json`. If two judges agree on
+Exact model names, dates and the prompt hash are in each `judge_meta.json`. J3's hash
+(`463ac305…`) differs from J1 and J2 (`a60bf6fc…`) only because J3 ran on a Windows checkout with
+CRLF line endings; the prompt text sent to the model was the same. `run_judge.py` now hashes the
+prompt with LF endings, and `.gitattributes` keeps `prompts/` byte for byte. If two judges agree on
 almost every item, the second adds nothing; the inter-judge kappa below shows whether that happens.
 
 ### Choosing J1 (dev only, no test data)
@@ -604,7 +607,7 @@ from those fields are claimed until the sheet has been completed and validated w
 | `requirements.txt` | Pinned package versions (Python 3.12) |
 | `pytest.ini` | Lets `pytest` import `src` from the repository root |
 | `.gitignore` | Keeps caches, virtual environments, model weights and planning notes out of the repository |
-| `.gitattributes` | Stores `data/` and `results/` byte for byte (no CRLF conversion), so checksums match on every OS |
+| `.gitattributes` | Stores `data/`, `results/` and `prompts/` byte for byte (no CRLF conversion), so checksums match on every OS |
 | `LICENSE`, `DATA_LICENSE.md` | Code license (MIT) and data license (CC BY 4.0) |
 | `contributions/` | One file per team member |
 

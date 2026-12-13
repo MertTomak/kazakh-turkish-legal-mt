@@ -204,6 +204,11 @@ def drop_parse_failed(path: Path) -> int:
     return len(rows) - len(keep)
 
 
+def prompt_sha256(prompt_path: Path) -> str:
+    """SHA256 of the prompt with LF line endings, so a Windows (CRLF) checkout gives the same hash."""
+    return hashlib.sha256(prompt_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def update_meta(out_dir: Path, args, provider: Provider, prompt_path: Path, n_items: int,
                 n_requests: int, n_retries: int) -> None:
     path = out_dir / "judge_meta.json"
@@ -212,7 +217,7 @@ def update_meta(out_dir: Path, args, provider: Provider, prompt_path: Path, n_it
         "judge": JUDGE_CODES[args.judge], "provider": args.judge, "vendor": args.vendor,
         "model": provider.model, "comparison": args.comparison,
         "prompt_version": prompt_path.stem,
-        "prompt_sha256": hashlib.sha256(prompt_path.read_bytes()).hexdigest(),
+        "prompt_sha256": prompt_sha256(prompt_path),
         "items_per_request": args.batch_size, "temperature": TEMPERATURE,
         "provider_settings": getattr(provider, "settings", lambda: {})(),
     })
