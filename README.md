@@ -658,6 +658,7 @@ the exact problem recorded in its note.
 | `src/judge/review_tables.py` | Reading tables: judge-human disagreements → `results/calibration/disagreements_readable.md`, error-analysis candidates → `results/error_analysis.tsv` |
 | `src/judge/compare_judges.py` | Agreement between two judge runs, used to choose J1 and J2 on `dev` |
 | `src/eval/label_sheet.py` | Terminal helper for filling a calibration sheet |
+| `src/eval/check_labels.py` | Terminal helper for checking AI-drafted error-analysis labels by hand (`python -m src.eval.check_labels --annotator <name>`) |
 | `src/eval/pivot_ai_report.py` | Validate AI provenance and source-text identity; summarize the separate pivot AI annotations |
 | `prompts/judge_v1.txt` | The judge prompt |
 | `data/raw/` | Raw data, sources and checksums (see 2.1) |
