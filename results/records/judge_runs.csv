@@ -1,0 +1,10 @@
+judge,provider,vendor,model,comparison,round,prompt_version,prompt_sha256,items_per_request,temperature,n_items,n_requests,n_parse_retries,date
+J1,gemini,Google,gemini-3.8-flash,nllb600m_direct__vs__nllb600m_pivot_en,1,judge_v1,a60bf6fccb6aacbed94d4fba57edcb792b36293a5e8bbb0d07ac44fffb48368e,20,0,300,17,2,2026-12-12
+J1,gemini,Google,gemini-3.8-flash,nllb600m_direct__vs__nllb600m_pivot_en,2,judge_v1,a60bf6fccb6aacbed94d4fba57edcb792b36293a5e8bbb0d07ac44fffb48368e,20,0,300,16,1,2026-12-12
+J1,gemini,Google,gemini-3.8-flash,nllb600m_direct__vs__nllb600m_pivot_en,3,judge_v1,a60bf6fccb6aacbed94d4fba57edcb792b36293a5e8bbb0d07ac44fffb48368e,20,0,300,17,2,2026-12-12
+J2,groq,OpenAI,openai/gpt-oss-120b,nllb600m_direct__vs__nllb600m_pivot_en,1,judge_v1,a60bf6fccb6aacbed94d4fba57edcb792b36293a5e8bbb0d07ac44fffb48368e,10,0,300,30,0,2026-12-12
+J2,groq,OpenAI,openai/gpt-oss-120b,nllb600m_direct__vs__nllb600m_pivot_en,2,judge_v1,a60bf6fccb6aacbed94d4fba57edcb792b36293a5e8bbb0d07ac44fffb48368e,10,0,300,34,3,2026-12-12
+J2,groq,OpenAI,openai/gpt-oss-120b,nllb600m_direct__vs__nllb600m_pivot_en,3,judge_v1,a60bf6fccb6aacbed94d4fba57edcb792b36293a5e8bbb0d07ac44fffb48368e,10,0,300,30,0,2026-12-12
+J3,ollama,Alibaba,qwen3:8b,nllb600m_direct__vs__nllb600m_pivot_en,1,judge_v1,463ac3052161ab01d95f6d3fcec482f43a695cb22ff5ac95140c5b329516060e,10,0,300,30,0,2026-12-12
+J3,ollama,Alibaba,qwen3:8b,nllb600m_direct__vs__nllb600m_pivot_en,2,judge_v1,463ac3052161ab01d95f6d3fcec482f43a695cb22ff5ac95140c5b329516060e,10,0,300,30,0,2026-12-12
+J3,ollama,Alibaba,qwen3:8b,nllb600m_direct__vs__nllb600m_pivot_en,3,judge_v1,463ac3052161ab01d95f6d3fcec482f43a695cb22ff5ac95140c5b329516060e,10,0,300,30,0,2026-12-12

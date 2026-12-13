@@ -1,0 +1,7 @@
+system,seed,split,final,n_sentences,bleu,bleu_ci_lo,bleu_ci_hi,chrfpp,chrfpp_ci_lo,chrfpp_ci_hi,bleu_signature,chrfpp_signature,negation_kept,obligation_kept,number_match,n_leaked,chrfpp_leaked,n_clean,chrfpp_clean
+nllb600m_direct,0,dev,False,7488,13.6947,13.346,14.0497,44.4339,44.1318,44.7341,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,,,,,,,
+nllb600m_direct,0,test,True,737,14.9267,13.7728,16.0994,45.4483,44.5051,46.4686,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,0.6944,0.8243,0.9306,38,41.8176,699,45.6985
+nllb600m_ft,13,dev,False,7488,27.6026,27.0506,28.1048,57.9286,57.5639,58.2567,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,,,,,,,
+nllb600m_ft,13,test,True,737,25.1166,23.4947,26.766,55.0949,53.9817,56.2061,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,0.6389,0.7838,0.9583,38,65.1338,699,54.4019
+nllb600m_pivot_en,0,dev,False,7488,16.2903,15.9426,16.637,47.8734,47.5495,48.1716,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,,,,,,,
+nllb600m_pivot_en,0,test,True,737,18.0049,16.8143,19.2077,49.0961,48.1485,50.0381,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,0.6806,0.7162,0.9028,38,49.1021,699,49.0957

@@ -1,12 +1,18 @@
 # Kazakh → Turkish Legal Machine Translation (COE025 Project 4)
 
 We translate Kazakh legal text into Turkish. We clean the legal part of a human-translated parallel
-corpus, remove train–test leakage, compare the classical and neural methods from the course with
-pretrained multilingual models, and fine-tune NLLB-200 on our clean split. Because the corpus is
-parallel in four languages, we also test whether translating through English or Russian helps.
+corpus (KazParC), remove train–test leakage, and compare direct kk→tr translation with going through
+English (kk→en→tr) using the same NLLB-200 600M model. We also fine-tune NLLB-200 on our clean split.
+Three LLM judges compare the two routes, and we check them against human labels.
 
-> Results table goes here (copied from `results/benchmark.csv`).
->
+Test set: 737 official legal sentences, scored once (`results/benchmark.csv`, section 5).
+
+| System | chrF++ | BLEU | Negation kept | Obligation kept | Numbers kept |
+|---|---|---|---|---|---|
+| `nllb600m_direct` kk→tr | 45.45 | 14.93 | 69.4% | 82.4% | 93.1% |
+| `nllb600m_pivot_en` kk→en→tr | 49.10 | 18.00 | 68.1% | 71.6% | 90.3% |
+| `nllb600m_ft` kk→tr, fine-tuned (seed 13) | **55.09** | **25.12** | 63.9% | 78.4% | 95.8% |
+
 > Sections marked `TODO(name)` are filled by that team member. Every number in this file must come
 > from a committed script.
 
@@ -396,6 +402,10 @@ python -m src.eval.calibration report --a nllb600m_direct --b nllb600m_pivot_en
 - `results/judge_summary.json` and `results/records/judge_summary.csv`: wins per system, ties,
   review share, position flip rate, conflicts, council result, inter-judge kappa and kappa against
   the human labels (with and without the `tie`/`review` labels).
+- `results/records/` (`python -m src.eval.records`): the other record tables, built from the
+  committed JSON files: `translation_runs.csv` (one row per prediction file), `judge_runs.csv` (one
+  row per judge and round), `scores.csv` (one row per scored run) and `calibration.csv` (each human
+  label next to every judge's decision and the council's).
 
 ### Results
 
@@ -610,6 +620,7 @@ the exact problem recorded in its note.
 | `src/eval/evaluate.py` | Scores one prediction file → one run JSON |
 | `src/eval/compare.py` | Paired bootstrap between two systems |
 | `src/eval/aggregate.py` | All run JSONs → `results/benchmark.csv` and figures |
+| `src/eval/records.py` | Prediction, judge, run and label files → record tables in `results/records/` |
 | `src/eval/kappa.py` | Cohen's kappa with a bootstrap interval |
 | `src/eval/calibration.py` | Shared A/B mapping, judge decisions, council vote, labelling sheets, `collect` and kappa report |
 | `src/judge/run_judge.py` | LLM judge runner for Gemini, Groq and Ollama, three rounds, resume, parse retries |
@@ -636,7 +647,7 @@ the exact problem recorded in its note.
 | `results/comparisons/` | Paired bootstrap results between two systems (`src.eval.compare`) |
 | `results/calibration/` | Judge-human disagreements as a reading table |
 | `results/ai_analysis/` | Explicitly AI-produced pivot annotations, provenance notes and a reproducible count summary; excluded from human calibration |
-| `results/records/` | Record tables as CSV (judge summary) |
+| `results/records/` | Record tables as CSV: translation runs, judge runs, scores, judge summary, calibration |
 | `tests/` | Tests for data import, cleaning, split, item sets, audit, diagnostic set, statistics and evaluation |
 | `requirements.txt` | Pinned package versions (Python 3.12) |
 | `pytest.ini` | Lets `pytest` import `src` from the repository root |
@@ -686,6 +697,7 @@ python -m src.judge.summarize --judges gemini groq ollama
 python -m src.eval.label_sheet --sheet data/calibration/sheets/<name>.tsv   # human labels
 python -m src.eval.calibration collect && python -m src.eval.calibration report \
     --a nllb600m_direct --b nllb600m_pivot_en
+python -m src.eval.records                                  # record tables
 
 pytest
 ```
