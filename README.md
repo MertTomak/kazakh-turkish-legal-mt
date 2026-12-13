@@ -511,7 +511,25 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
 
 ## 6. Error analysis
 
-`TODO(Zeynep)`: annotated outputs in `results/error_analysis.tsv` and the most telling examples.
+**Direct vs pivot on test (human reading of 20 items).** `results/error_analysis.tsv` holds 69 test
+sentences where one route kept a meaning check the other lost, or where the sentence-level chrF++ gap
+was largest (`python -m src.judge.review_tables error-analysis`). Görkem labelled 20 of them, drawn
+at random with seed 13, by reading the English witness, the pivot's English step, the Turkish reference
+and both outputs (`annotator` = `gorkem`; Claude Code showed each item and pointed at the differences,
+the decisions are Görkem's). The other 49 rows are not labelled. Because the rows were selected for
+disagreement, the counts describe this sample, not the error rate of either system.
+
+In the 20 items, `error_step` is `direct` 6 times, `pivot_en` 3, `pivot_tr` 3, `both` 7 and `none`
+once, so each route has a meaning error in 13 of them. The `error_type` tags overlap: `term` 11,
+`omission` 5, `fluency` 3, and `obligation`, `role`, `addition` and `number` once each.
+
+| Test item | What happened | Label |
+|---|---|---|
+| `LD004305LD` | The witness says the Government *should ensure*; the English step makes it *will*, so the pivot Turkish loses the obligation (-malıdır) that direct keeps. | `obligation`, `pivot_en` |
+| `LD049761LD` | The English step keeps *a professional state*; the Turkish step picks the wrong sense, *durum* instead of *devlet*. | `term`, `pivot_tr` |
+| `LD031666LD` | Direct turns *Global Education Monitoring Report* into *Küresel Bilim İzleme Hesapı*; the pivot matches the reference. | `term`, `direct` |
+| `LD074572LD` | Direct turns *hydrocarbons* into *karbonhidratlar*; the pivot's Turkish step repeats *yetkili* over and over and loses the whole sentence. | `term, number, fluency, omission`, `both` |
+| `LD037764LD` | Both say *kavramlar* for *tanımlar*; the large chrF++ gap is word overlap, not a meaning error. | `none` |
 
 The English-pivot route can be inspected before its second translation step because KazParC has a
 human English witness. On all 7,488 dev sentences, the generated English reaches 63.16 chrF++

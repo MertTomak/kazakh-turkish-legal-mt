@@ -29,6 +29,8 @@ Role: the NLLB translation systems (direct, English pivot, fine-tuning) and the 
 - `nllb600m_ft` seed 13 on the RTX 4050 Laptop GPU: 12,000 train pairs, 1 epoch, 69.8 min of
   training; dev and test predictions with `.meta.json`.
 - Calibration labels: 30 items in `data/calibration/sheets/gorkem.tsv` (PR #18).
+- Error analysis, direct vs pivot on test: labelled 20 of the 69 rows of `results/error_analysis.tsv`
+  (seed-13 random sample; `annotator` = `gorkem`) and wrote the findings in README section 6.
 
 ## Reviews
 
