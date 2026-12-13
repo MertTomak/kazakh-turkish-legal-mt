@@ -19,7 +19,8 @@
 | Tests for every module above | `tests/test_clean.py`, `test_split.py`, `test_sets.py`, `test_audit.py`, `test_diagnostic_candidates.py` | all |
 | README sections 2.2–2.4 | `README.md` | #1, #3, #7, #8 |
 | Calibration labels: 30 items (direct vs pivot_en), labelled by hand | `data/calibration/sheets/mert.tsv` | #12 |
-| Reviews and merges: Batuhan's evaluation, calibration sheets and J3 judge PRs | — | #2, #6, #10 |
+| Record tables of plan section 10: translation runs, judge runs, scores, calibration | `src/eval/records.py`, `tests/test_records.py`, `results/records/` | this PR |
+| Reviews and merges: Batuhan's evaluation, calibration sheets, J3 judges, final results and the J3 prompt hash | — | #2, #6, #10, #15, #17, #21 |
 
 ## Results
 

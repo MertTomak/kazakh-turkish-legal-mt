@@ -396,6 +396,10 @@ python -m src.eval.calibration report --a nllb600m_direct --b nllb600m_pivot_en
 - `results/judge_summary.json` and `results/records/judge_summary.csv`: wins per system, ties,
   review share, position flip rate, conflicts, council result, inter-judge kappa and kappa against
   the human labels (with and without the `tie`/`review` labels).
+- `results/records/` (`python -m src.eval.records`): the other record tables, built from the
+  committed JSON files: `translation_runs.csv` (one row per prediction file), `judge_runs.csv` (one
+  row per judge and round), `scores.csv` (one row per scored run) and `calibration.csv` (each human
+  label next to every judge's decision and the council's).
 
 ### Results
 
@@ -610,6 +614,7 @@ the exact problem recorded in its note.
 | `src/eval/evaluate.py` | Scores one prediction file → one run JSON |
 | `src/eval/compare.py` | Paired bootstrap between two systems |
 | `src/eval/aggregate.py` | All run JSONs → `results/benchmark.csv` and figures |
+| `src/eval/records.py` | Prediction, judge, run and label files → record tables in `results/records/` |
 | `src/eval/kappa.py` | Cohen's kappa with a bootstrap interval |
 | `src/eval/calibration.py` | Shared A/B mapping, judge decisions, council vote, labelling sheets, `collect` and kappa report |
 | `src/judge/run_judge.py` | LLM judge runner for Gemini, Groq and Ollama, three rounds, resume, parse retries |
@@ -636,7 +641,7 @@ the exact problem recorded in its note.
 | `results/comparisons/` | Paired bootstrap results between two systems (`src.eval.compare`) |
 | `results/calibration/` | Judge-human disagreements as a reading table |
 | `results/ai_analysis/` | Explicitly AI-produced pivot annotations, provenance notes and a reproducible count summary; excluded from human calibration |
-| `results/records/` | Record tables as CSV (judge summary) |
+| `results/records/` | Record tables as CSV: translation runs, judge runs, scores, judge summary, calibration |
 | `tests/` | Tests for data import, cleaning, split, item sets, audit, diagnostic set, statistics and evaluation |
 | `requirements.txt` | Pinned package versions (Python 3.12) |
 | `pytest.ini` | Lets `pytest` import `src` from the repository root |
@@ -686,6 +691,7 @@ python -m src.judge.summarize --judges gemini groq ollama
 python -m src.eval.label_sheet --sheet data/calibration/sheets/<name>.tsv   # human labels
 python -m src.eval.calibration collect && python -m src.eval.calibration report \
     --a nllb600m_direct --b nllb600m_pivot_en
+python -m src.eval.records                                  # record tables
 
 pytest
 ```
