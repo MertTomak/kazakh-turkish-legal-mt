@@ -511,17 +511,24 @@ checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data)
 
 ## 6. Error analysis
 
-**Direct vs pivot on test (human reading of 20 items).** `results/error_analysis.tsv` holds 69 test
+**Direct vs pivot on test (reading of 35 items).** `results/error_analysis.tsv` holds 69 test
 sentences where one route kept a meaning check the other lost, or where the sentence-level chrF++ gap
-was largest (`python -m src.judge.review_tables error-analysis`). Görkem labelled 20 of them, drawn
-at random with seed 13, by reading the English witness, the pivot's English step, the Turkish reference
-and both outputs (`annotator` = `gorkem`; an AI assistant showed each item and pointed at the differences,
-the decisions are Görkem's). The other 49 rows are not labelled. Because the rows were selected for
-disagreement, the counts describe this sample, not the error rate of either system.
+was largest (`python -m src.judge.review_tables error-analysis`). Two team members labelled 35 of
+them, always from the English witness, the pivot's English step, the Turkish reference and both
+outputs. Görkem labelled 20, drawn at random with seed 13 (`annotator` = `gorkem`; an AI assistant
+showed each item and pointed at the differences, the decisions are Görkem's). Zeynep labelled 15,
+drawn at random with seed 13 from the other 49 (`annotator` = `zeynep`; an AI assistant drafted each
+label from the same columns, Zeynep checked every row and agreed with all 15, so these labels are
+not independent of the AI draft). The other 34 rows are not labelled. Nobody on the team reads
+Kazakh, so the readings rest on the English witness and the Turkish reference. Because the rows were
+selected for disagreement, the counts describe this sample, not the error rate of either system.
 
-In the 20 items, `error_step` is `direct` 6 times, `pivot_en` 3, `pivot_tr` 3, `both` 7 and `none`
-once, so each route has a meaning error in 13 of them. The `error_type` tags overlap: `term` 11,
-`omission` 5, `fluency` 3, and `obligation`, `role`, `addition` and `number` once each.
+In the 35 items, `error_step` is `both` 16 times, `direct` 10, `pivot_en` 4, `pivot_tr` 3 and `none`
+twice, so the direct output has a meaning error in 26 of them and the pivot output in 23. The
+`error_type` tags overlap: `term` 22, `omission` 8, `fluency` 7, `obligation` 4, `role` 4,
+`addition` 3 and `number` 1. Of the 7 items where only the pivot is wrong, 4 start in the English
+step and 3 in the Turkish step. Terms dominate for both routes; the pivot's characteristic failure
+is a change in obligation or in who may do what, as in `LD076394LD` below.
 
 | Test item | What happened | Label |
 |---|---|---|
@@ -530,6 +537,9 @@ once, so each route has a meaning error in 13 of them. The `error_type` tags ove
 | `LD031666LD` | Direct turns *Global Education Monitoring Report* into *Küresel Bilim İzleme Hesapı*; the pivot matches the reference. | `term`, `direct` |
 | `LD074572LD` | Direct turns *hydrocarbons* into *karbonhidratlar*; the pivot's Turkish step repeats *yetkili* over and over and loses the whole sentence. | `term, number, fluency, omission`, `both` |
 | `LD037764LD` | Both say *kavramlar* for *tanımlar*; the large chrF++ gap is word overlap, not a meaning error. | `none` |
+| `LD076394LD` | The English step is right ("None of the Members ... may apply"), but the Turkish says *hiçbiri ... uygulayabilir*, so the prohibition becomes permission. | `obligation`, `pivot_tr` |
+| `LD074211LD` | The witness has no subject; the English step adds *The public has the right*, and both Turkish outputs name *Halk* as the one entitled. | `role, addition`, `both` |
+| `LD073172LD` | Direct repeats *her yıl* four times and loses the selection and transfer of functions; the pivot keeps the meaning with awkward word order. | `term, omission, fluency`, `direct` |
 
 The English-pivot route can be inspected before its second translation step because KazParC has a
 human English witness. On all 7,488 dev sentences, the generated English reaches 63.16 chrF++
