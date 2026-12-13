@@ -568,6 +568,7 @@ from those fields are claimed until the sheet has been completed and validated w
 | `src/data/diagnostic_candidates.py` | Diagnostic set: candidate draw, final file and pattern check → `data/diagnostic/` |
 | `src/data/import_kazparc.py` | Downloaded KazParC CSVs → `data/raw/kazparc_legal.jsonl.gz` with checksums |
 | `src/data/stats.py` | Data tables (`results/data_stats.*`) and `results/figures/length_legal.svg` |
+| `src/**/__init__.py` | Empty package markers, so `python -m src....` works |
 | `src/eval/metrics.py` | chrF++ and BLEU via sacreBLEU, per-sentence statistics |
 | `src/eval/bootstrap.py` | Bootstrap confidence interval and paired bootstrap test |
 | `src/eval/diagnostics.py` | Negation, obligation and number checks on system outputs |
@@ -580,6 +581,7 @@ from those fields are claimed until the sheet has been completed and validated w
 | `src/judge/providers.py` | Provider clients, key rotation, retries and provider settings |
 | `src/judge/decisions.py` | Decision rule and conflicts, built on `src/eval/calibration.py` |
 | `src/judge/summarize.py` | Judge summary, council and inter-judge kappa → `results/judge_summary.json`, `results/records/judge_summary.csv` |
+| `src/judge/review_tables.py` | Reading tables: judge-human disagreements → `results/calibration/disagreements_readable.md`, error-analysis candidates → `results/error_analysis.tsv` |
 | `src/judge/compare_judges.py` | Agreement between two judge runs, used to choose J1 and J2 on `dev` |
 | `src/eval/label_sheet.py` | Terminal helper for filling a calibration sheet |
 | `prompts/judge_v1.txt` | The judge prompt |
@@ -590,7 +592,8 @@ from those fields are claimed until the sheet has been completed and validated w
 | `data/diagnostic/` | Labelled negation / obligation / number set and `pattern_precision.json` |
 | `data/calibration/sheets/` | One labelling sheet per person (30 items each) |
 | `data/calibration/labels.tsv` | All filled labels, merged by `src.eval.calibration collect` |
-| `results/judge/`, `results/judge_dev/` | Judge outputs per comparison and judge, and the `dev` trials used to choose J1 and J2 |
+| `results/judge/`, `results/judge_dev/` | Judge outputs per comparison and judge, and the `dev` trials used to choose J1 and J2 (`results/judge_dev/<model>/s.json` and `s.csv` are `summarize.py`'s output for that trial) |
+| `results/figures/` | All figures: cleaning histograms (`clean_length_ratio.svg`, `clean_script_ratio.svg`), data (`length_legal.svg`) and results (`chrf_by_system.svg`, `diagnostics.svg`, `leakage.svg`) |
 | `results/pivot_steps__dev.json`, `results/error_analysis_pivot__dev.tsv` | Quantitative pivot-step analysis and its human-reading sheet |
 | `results/` | `data_stats.*`, `predictions/`, `runs/`, `benchmark.csv`, `figures/` |
 | `results/comparisons/` | Paired bootstrap results between two systems (`src.eval.compare`) |
