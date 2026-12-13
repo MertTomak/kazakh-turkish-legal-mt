@@ -9,7 +9,8 @@ Role: the NLLB translation systems (direct, English pivot, fine-tuning) and the 
 | `src/translate_nllb.py` | `nllb600m_direct`, `nllb600m_pivot_en`, `nllb600m_pivot_ru` with one pinned checkpoint and fixed decoding settings; keeps the pivot intermediate text; writes a `.meta.json` record for every run; refuses to fall back to the CPU silently |
 | `src/finetune_nllb.py`, `configs/finetune.yaml` | `nllb600m_ft`: fine-tuning on the clean train split with per-epoch dev selection, sized for an 8 GB GPU; then decodes through `translate_nllb` with the baseline settings |
 | `src/pivot_analysis.py` | English-step scores of the pivot route and the 30-item error-analysis sheet (appendix G columns), with a label checker |
-| `tests/test_translate_nllb.py`, `tests/test_finetune_nllb.py`, `tests/test_pivot_analysis.py` | unit tests; none of them downloads a model |
+| `src/ft_leakage.py` | loose train matches of the test set inside the fine-tuning sample (`results/ft_train_loose_match__seed13.json`) |
+| `tests/test_translate_nllb.py`, `tests/test_finetune_nllb.py`, `tests/test_pivot_analysis.py`, `tests/test_ft_leakage.py` | unit tests; none of them downloads a model |
 
 ## Runs and results
 
