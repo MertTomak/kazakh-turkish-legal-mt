@@ -1,0 +1,55 @@
+{
+  "system": "nllb600m_pivot_en",
+  "seed": 0,
+  "split": "dev",
+  "final": false,
+  "n_sentences": 7488,
+  "metrics": {
+    "chrfpp": 47.873406174399626,
+    "bleu": 16.290297079997337
+  },
+  "signatures": {
+    "chrfpp": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "bleu": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+  },
+  "ci95": {
+    "chrfpp": [
+      47.54952784976046,
+      48.1715876887475
+    ],
+    "bleu": [
+      15.942633926240285,
+      16.637036721198353
+    ]
+  },
+  "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 2026
+  },
+  "domain_subsets": {
+    "legal_docs": {
+      "n": 7488,
+      "chrfpp": 47.873406174399626,
+      "bleu": 16.290297079997337,
+      "ci95_chrfpp": [
+        47.54952784976046,
+        48.1715876887475
+      ]
+    }
+  },
+  "leak_subsets": {
+    "leaked": null,
+    "clean": null
+  },
+  "role": "baseline",
+  "architecture": "Transformer encoder-decoder (NLLB-200 distilled)",
+  "model_id": "facebook/nllb-200-distilled-600M",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU 6GB",
+  "n_params": 615073792,
+  "train_minutes": 0.0,
+  "infer_minutes": 76.94,
+  "sacrebleu_version": "2.6.0",
+  "git_commit": "e1859fc5269e3ff236b0aae135877479d88cb32d",
+  "date": "2026-12-12"
+}

@@ -16,6 +16,61 @@
           "review": 66,
           "tie": 19
         },
+        "vs_human": {
+          "all_labels": {
+            "n": 89,
+            "kappa": 0.3281068524970965,
+            "kappa_ci95": [
+              0.18114771743797295,
+              0.4650223318800129
+            ],
+            "agreement": 0.5617977528089888,
+            "confusion": {
+              "nllb600m_pivot_en": {
+                "nllb600m_direct": 7,
+                "nllb600m_pivot_en": 32,
+                "review": 10,
+                "tie": 2
+              },
+              "nllb600m_direct": {
+                "nllb600m_direct": 11,
+                "nllb600m_pivot_en": 6,
+                "review": 6,
+                "tie": 2
+              },
+              "tie": {
+                "tie": 4,
+                "review": 1,
+                "nllb600m_pivot_en": 2,
+                "nllb600m_direct": 1
+              },
+              "review": {
+                "nllb600m_pivot_en": 1,
+                "review": 3,
+                "nllb600m_direct": 1
+              }
+            }
+          },
+          "systems_only": {
+            "n": 56,
+            "kappa": 0.45994065281899116,
+            "kappa_ci95": [
+              0.2106479884065971,
+              0.6968876860622462
+            ],
+            "agreement": 0.7678571428571429,
+            "confusion": {
+              "nllb600m_pivot_en": {
+                "nllb600m_direct": 7,
+                "nllb600m_pivot_en": 32
+              },
+              "nllb600m_direct": {
+                "nllb600m_direct": 11,
+                "nllb600m_pivot_en": 6
+              }
+            }
+          }
+        },
         "judge_code": "J1",
         "vendor": "Google",
         "model": "gemini-3.8-flash",
@@ -80,6 +135,60 @@
           "nllb600m_direct": 51,
           "tie": 66,
           "review": 105
+        },
+        "vs_human": {
+          "all_labels": {
+            "n": 89,
+            "kappa": 0.20029406959647117,
+            "kappa_ci95": [
+              0.08861648291571758,
+              0.3007105138173887
+            ],
+            "agreement": 0.38202247191011235,
+            "confusion": {
+              "nllb600m_pivot_en": {
+                "nllb600m_direct": 6,
+                "tie": 9,
+                "review": 18,
+                "nllb600m_pivot_en": 18
+              },
+              "nllb600m_direct": {
+                "tie": 6,
+                "nllb600m_direct": 7,
+                "nllb600m_pivot_en": 2,
+                "review": 10
+              },
+              "tie": {
+                "tie": 6,
+                "nllb600m_pivot_en": 1,
+                "review": 1
+              },
+              "review": {
+                "review": 3,
+                "nllb600m_direct": 1,
+                "nllb600m_pivot_en": 1
+              }
+            }
+          },
+          "systems_only": {
+            "n": 33,
+            "kappa": 0.4634146341463415,
+            "kappa_ci95": [
+              0.13612565445026198,
+              0.7626463199986327
+            ],
+            "agreement": 0.7575757575757576,
+            "confusion": {
+              "nllb600m_pivot_en": {
+                "nllb600m_direct": 6,
+                "nllb600m_pivot_en": 18
+              },
+              "nllb600m_direct": {
+                "nllb600m_direct": 7,
+                "nllb600m_pivot_en": 2
+              }
+            }
+          }
         },
         "judge_code": "J2",
         "vendor": "OpenAI",
@@ -173,6 +282,57 @@
           "nllb600m_pivot_en": 70,
           "nllb600m_direct": 58,
           "tie": 11
+        },
+        "vs_human": {
+          "all_labels": {
+            "n": 89,
+            "kappa": 0.1401694915254237,
+            "kappa_ci95": [
+              0.012448311361147818,
+              0.2624373041649105
+            ],
+            "agreement": 0.3595505617977528,
+            "confusion": {
+              "nllb600m_pivot_en": {
+                "review": 21,
+                "nllb600m_direct": 13,
+                "nllb600m_pivot_en": 17
+              },
+              "nllb600m_direct": {
+                "nllb600m_direct": 8,
+                "review": 11,
+                "nllb600m_pivot_en": 6
+              },
+              "tie": {
+                "tie": 4,
+                "nllb600m_pivot_en": 1,
+                "review": 3
+              },
+              "review": {
+                "review": 3,
+                "nllb600m_direct": 2
+              }
+            }
+          },
+          "systems_only": {
+            "n": 44,
+            "kappa": 0.12184873949579847,
+            "kappa_ci95": [
+              -0.13970634095634082,
+              0.3941317135092613
+            ],
+            "agreement": 0.5681818181818182,
+            "confusion": {
+              "nllb600m_pivot_en": {
+                "nllb600m_direct": 13,
+                "nllb600m_pivot_en": 17
+              },
+              "nllb600m_direct": {
+                "nllb600m_direct": 8,
+                "nllb600m_pivot_en": 6
+              }
+            }
+          }
         },
         "judge_code": "J3",
         "vendor": "Alibaba",
@@ -429,6 +589,59 @@
         "review": 137,
         "tie": 16
       },
+      "vs_human": {
+        "all_labels": {
+          "n": 89,
+          "kappa": 0.27891742802965,
+          "kappa_ci95": [
+            0.158699394561154,
+            0.3945074112532739
+          ],
+          "agreement": 0.47191011235955055,
+          "confusion": {
+            "nllb600m_pivot_en": {
+              "nllb600m_direct": 6,
+              "review": 18,
+              "nllb600m_pivot_en": 25,
+              "tie": 2
+            },
+            "nllb600m_direct": {
+              "nllb600m_direct": 9,
+              "review": 12,
+              "nllb600m_pivot_en": 3,
+              "tie": 1
+            },
+            "tie": {
+              "tie": 4,
+              "nllb600m_pivot_en": 1,
+              "review": 3
+            },
+            "review": {
+              "review": 4,
+              "nllb600m_direct": 1
+            }
+          }
+        },
+        "systems_only": {
+          "n": 43,
+          "kappa": 0.5168539325842696,
+          "kappa_ci95": [
+            0.23012968063479572,
+            0.7694369973190347
+          ],
+          "agreement": 0.7906976744186046,
+          "confusion": {
+            "nllb600m_pivot_en": {
+              "nllb600m_direct": 6,
+              "nllb600m_pivot_en": 25
+            },
+            "nllb600m_direct": {
+              "nllb600m_direct": 9,
+              "nllb600m_pivot_en": 3
+            }
+          }
+        }
+      },
       "wins": {
         "nllb600m_direct": 62,
         "nllb600m_pivot_en": 85,
@@ -437,6 +650,161 @@
       },
       "review_share": 0.45666666666666667,
       "n_items": 300
+    },
+    "human": {
+      "n_items": 100,
+      "n_double": 20,
+      "human_human": {
+        "n": 20,
+        "kappa": 0.10569105691056911,
+        "kappa_ci95": [
+          -0.20695669607056932,
+          0.4510340073529412
+        ],
+        "agreement": 0.45,
+        "confusion": {
+          "tie": {
+            "nllb600m_pivot_en": 2,
+            "tie": 2
+          },
+          "nllb600m_direct": {
+            "nllb600m_pivot_en": 2,
+            "review": 1,
+            "nllb600m_direct": 1
+          },
+          "nllb600m_pivot_en": {
+            "nllb600m_pivot_en": 6,
+            "nllb600m_direct": 2,
+            "tie": 3
+          },
+          "review": {
+            "nllb600m_pivot_en": 1
+          }
+        }
+      },
+      "double_disagreements": [
+        {
+          "id": "LD000957LD",
+          "labels": {
+            "batuhan": "tie",
+            "gorkem": "nllb600m_pivot_en"
+          },
+          "notes": {
+            "batuhan": "",
+            "gorkem": ""
+          }
+        },
+        {
+          "id": "LD009977LD",
+          "labels": {
+            "mert": "nllb600m_direct",
+            "zeynep": "nllb600m_pivot_en"
+          },
+          "notes": {
+            "mert": "",
+            "zeynep": ""
+          }
+        },
+        {
+          "id": "LD018475LD",
+          "labels": {
+            "batuhan": "nllb600m_pivot_en",
+            "mert": "nllb600m_direct"
+          },
+          "notes": {
+            "batuhan": "",
+            "mert": ""
+          }
+        },
+        {
+          "id": "LD025441LD",
+          "labels": {
+            "batuhan": "nllb600m_direct",
+            "gorkem": "review"
+          },
+          "notes": {
+            "batuhan": "",
+            "gorkem": "İkisi farklı yerlerde yanlış: A'nın cümle yapısı bozuk, B vatandaşlık devletini mahkûmiyet devletiyle karıştırıyor."
+          }
+        },
+        {
+          "id": "LD027945LD",
+          "labels": {
+            "gorkem": "review",
+            "zeynep": "nllb600m_pivot_en"
+          },
+          "notes": {
+            "gorkem": "İkisi de süre hesabında eksik: A '1 Ocak'ı yarım bırakıp 'ardışık'ı 'sıradan' yapmış, B '1 Ocak'ı atmış ve bendi paragraf yapmış.",
+            "zeynep": ""
+          }
+        },
+        {
+          "id": "LD033705LD",
+          "labels": {
+            "gorkem": "tie",
+            "zeynep": "nllb600m_pivot_en"
+          },
+          "notes": {
+            "gorkem": "Anlam ikisinde de aynı; fark yalnızca küçük dil ayrıntıları.",
+            "zeynep": ""
+          }
+        },
+        {
+          "id": "LD034548LD",
+          "labels": {
+            "gorkem": "nllb600m_pivot_en",
+            "zeynep": "tie"
+          },
+          "notes": {
+            "gorkem": "",
+            "zeynep": "Bo Both make the same mistake (\"tavsiye ediyorum\" for \"instruct\"); otherwise equal."
+          }
+        },
+        {
+          "id": "LD048719LD",
+          "labels": {
+            "mert": "nllb600m_pivot_en",
+            "zeynep": "tie"
+          },
+          "notes": {
+            "mert": "",
+            "zeynep": "Within three thematic areas – Human Development and Equal Participation, Effective Institutions, Human Rights and Gender Equality, and Inclusive Economic Growth and Environmental Sustainability, joint interventions of strategic partners will be implemented under six outcomes that focus on social, economic and environmental dimensions of sustainable development."
+          }
+        },
+        {
+          "id": "LD060256LD",
+          "labels": {
+            "mert": "nllb600m_pivot_en",
+            "zeynep": "nllb600m_direct"
+          },
+          "notes": {
+            "mert": "",
+            "zeynep": ""
+          }
+        },
+        {
+          "id": "LD062316LD",
+          "labels": {
+            "batuhan": "nllb600m_direct",
+            "mert": "nllb600m_pivot_en"
+          },
+          "notes": {
+            "batuhan": "",
+            "mert": ""
+          }
+        },
+        {
+          "id": "LD068005LD",
+          "labels": {
+            "mert": "nllb600m_pivot_en",
+            "zeynep": "tie"
+          },
+          "notes": {
+            "mert": "",
+            "zeynep": "both of the sentences are same"
+          }
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,71 @@
+{
+  "system": "nllb600m_pivot_en",
+  "seed": 0,
+  "split": "test",
+  "final": true,
+  "n_sentences": 737,
+  "metrics": {
+    "chrfpp": 49.096094243626595,
+    "bleu": 18.004860827390168
+  },
+  "signatures": {
+    "chrfpp": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "bleu": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+  },
+  "ci95": {
+    "chrfpp": [
+      48.14854538344164,
+      50.03813380907197
+    ],
+    "bleu": [
+      16.81428021845963,
+      19.207704857803563
+    ]
+  },
+  "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 2026
+  },
+  "domain_subsets": {
+    "legal_docs": {
+      "n": 737,
+      "chrfpp": 49.096094243626595,
+      "bleu": 18.004860827390168,
+      "ci95_chrfpp": [
+        48.14854538344164,
+        50.03813380907197
+      ]
+    }
+  },
+  "leak_subsets": {
+    "leaked": {
+      "n": 38,
+      "chrfpp": 49.10210928330487,
+      "bleu": 16.989607062859577
+    },
+    "clean": {
+      "n": 699,
+      "chrfpp": 49.095652869104555,
+      "bleu": 18.046750535253416
+    }
+  },
+  "diagnostics": {
+    "negation_kept": 0.6805555555555556,
+    "obligation_kept": 0.7162162162162162,
+    "number_match": 0.9027777777777778,
+    "n_negation": 72,
+    "n_obligation": 74,
+    "n_numbers": 72
+  },
+  "role": "baseline",
+  "architecture": "Transformer encoder-decoder (NLLB-200 distilled)",
+  "model_id": "facebook/nllb-200-distilled-600M",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU 6GB",
+  "n_params": 615073792,
+  "train_minutes": 0.0,
+  "infer_minutes": 7.11,
+  "sacrebleu_version": "2.6.0",
+  "git_commit": "e1859fc5269e3ff236b0aae135877479d88cb32d",
+  "date": "2026-12-12"
+}

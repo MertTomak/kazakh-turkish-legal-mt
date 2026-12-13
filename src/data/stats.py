@@ -29,6 +29,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 RAW_FILE = Path("data/raw/kazparc_legal.jsonl.gz")
 SOURCES = Path("data/raw/SOURCES.json")
 CLEAN_DIR = Path("data/clean")
+CLEAN_CONFIG = Path("configs/clean.yaml")
 OUT_JSON = Path("results/data_stats.json")
 OUT_MD = Path("results/data_stats.md")
 FIG_PATH = Path("results/figures/length_legal.svg")
@@ -101,6 +102,27 @@ def clean_stats(clean_dir: Path) -> dict | None:
     return out
 
 
+def leaked_loose_matches(clean_dir: Path, config: Path, threshold: float = 0.7) -> dict | None:
+    """How many leaked / other test rows still have a train row with Jaccard >= threshold.
+
+    Uses the same shingles, MinHash and LSH settings as the split (src/data/split.py). The group split
+    removes matches >= 0.8, so this counts the looser template variants that stay in train.
+    """
+    if not config.exists() or not (clean_dir / "train.jsonl.gz").exists():
+        return None
+    from src.data.clean import load_config  # noqa: PLC0415
+    from src.data.split import near_copies_in_train  # noqa: PLC0415
+
+    cfg = load_config(config)
+    train = read_jsonl(clean_dir / "train.jsonl.gz")
+    test = read_jsonl(next(p for p in (clean_dir / "test.jsonl.gz", clean_dir / "test.jsonl") if p.exists()))
+    leaked = [r for r in test if r.get("leaked_in_official_split")]
+    other = [r for r in test if not r.get("leaked_in_official_split")]
+    return {"threshold": threshold,
+            "leaked": {"rows": len(leaked), "with_match": near_copies_in_train(leaked, train, cfg, threshold)},
+            "not_leaked": {"rows": len(other), "with_match": near_copies_in_train(other, train, cfg, threshold)}}
+
+
 def markdown(stats: dict) -> str:
     raw = stats["raw"]
     lines = ["### Raw data: KazParC legal domain", "",
@@ -155,6 +177,8 @@ def plot_lengths(rows: list[dict], path: Path) -> None:
 def main() -> None:
     raw, rows = raw_stats(RAW_FILE, SOURCES)
     stats = {"raw": raw, "clean": clean_stats(CLEAN_DIR)}
+    if stats["clean"] is not None:
+        stats["clean"]["test_loose_train_match"] = leaked_loose_matches(CLEAN_DIR, CLEAN_CONFIG)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(stats, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     OUT_MD.write_text(markdown(stats), encoding="utf-8", newline="\n")
