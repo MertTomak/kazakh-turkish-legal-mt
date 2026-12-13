@@ -588,7 +588,6 @@ the exact problem recorded in its note.
 | `src/translate_nllb.py` | Direct and English-pivot NLLB translation, intermediate English output and run metadata |
 | `src/finetune_nllb.py` | NLLB fine-tuning, dev checkpoint selection and final split decoding |
 | `src/pivot_analysis.py` | English-step metrics and the seeded 30-item pivot error-analysis sheet |
-| `src/eval/pivot_ai_report.py` | Validate AI provenance and source-text identity; summarize the separate pivot AI annotations |
 | `src/data/clean.py` | Cleaning rules 1–6 and 8 → `data/clean/cleaned.jsonl.gz`, `cleaning_log.csv`, `cleaning_summary.json` |
 | `src/data/dedup.py` | Near-duplicate groups (MinHash LSH + exact Jaccard) and leakage of the official split |
 | `src/data/split.py` | Leak-free group split → `data/clean/{train,dev,test}.jsonl.gz`, `split_report.json` |
@@ -613,6 +612,7 @@ the exact problem recorded in its note.
 | `src/judge/review_tables.py` | Reading tables: judge-human disagreements → `results/calibration/disagreements_readable.md`, error-analysis candidates → `results/error_analysis.tsv` |
 | `src/judge/compare_judges.py` | Agreement between two judge runs, used to choose J1 and J2 on `dev` |
 | `src/eval/label_sheet.py` | Terminal helper for filling a calibration sheet |
+| `src/eval/pivot_ai_report.py` | Validate AI provenance and source-text identity; summarize the separate pivot AI annotations |
 | `prompts/judge_v1.txt` | The judge prompt |
 | `data/raw/` | Raw data, sources and checksums (see 2.1) |
 | `data/clean/` | Cleaned data, frozen splits and their reports (see 2.2–2.3) |
@@ -624,10 +624,10 @@ the exact problem recorded in its note.
 | `results/judge/`, `results/judge_dev/` | Judge outputs per comparison and judge, and the `dev` trials used to choose J1 and J2 (`results/judge_dev/<model>/s.json` and `s.csv` are `summarize.py`'s output for that trial) |
 | `results/figures/` | All figures: cleaning histograms (`clean_length_ratio.svg`, `clean_script_ratio.svg`), data (`length_legal.svg`) and results (`chrf_by_system.svg`, `diagnostics.svg`, `leakage.svg`) |
 | `results/pivot_steps__dev.json`, `results/error_analysis_pivot__dev.tsv` | Quantitative pivot-step analysis and its human-reading sheet |
-| `results/ai_analysis/` | Explicitly AI-produced pivot annotations, provenance notes and a reproducible count summary; excluded from human calibration |
 | `results/` | `data_stats.*`, `predictions/`, `runs/`, `benchmark.csv`, `figures/` |
 | `results/comparisons/` | Paired bootstrap results between two systems (`src.eval.compare`) |
 | `results/calibration/` | Judge-human disagreements as a reading table |
+| `results/ai_analysis/` | Explicitly AI-produced pivot annotations, provenance notes and a reproducible count summary; excluded from human calibration |
 | `results/records/` | Record tables as CSV (judge summary) |
 | `tests/` | Tests for data import, cleaning, split, item sets, audit, diagnostic set, statistics and evaluation |
 | `requirements.txt` | Pinned package versions (Python 3.12) |
@@ -660,12 +660,12 @@ python -m src.translate_nllb --route pivot_en --split dev     # and --split test
 python -m src.finetune_nllb --seed 13 --max-train-rows 12000 --epochs 1 --batch-size 2 \
     --grad-accum 16 --dev-eval-rows 200 --splits test dev     # the submitted run
 python -m src.pivot_analysis steps --split dev                # English-step scores of the pivot
-python -m src.eval.pivot_ai_report                            # count existing AI annotations; does not generate human labels
 
 # 4. Scoring (one command per prediction file), then the table and figures
 python -m src.eval.evaluate --system <system> --seed <seed> --split dev
 python -m src.eval.evaluate --system <system> --seed <seed> --split test --final
 python -m src.eval.aggregate
+python -m src.eval.pivot_ai_report                            # count existing AI annotations; does not generate human labels
 python -m src.data.stats
 
 # 5. LLM judges (keys only in the environment; see section 4b)
