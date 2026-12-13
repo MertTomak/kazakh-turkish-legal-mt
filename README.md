@@ -606,7 +606,6 @@ from those fields are claimed until the sheet has been completed and validated w
 | `.gitattributes` | Stores `data/` and `results/` byte for byte (no CRLF conversion), so checksums match on every OS |
 | `LICENSE`, `DATA_LICENSE.md` | Code license (MIT) and data license (CC BY 4.0) |
 | `contributions/` | One file per team member |
-| `HANDOFFS.md`, `TODO.md` | Team coordination notes during the project; deleted before submission |
 
 ## 9. How to reproduce
 
