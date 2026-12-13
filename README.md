@@ -1,12 +1,18 @@
 # Kazakh → Turkish Legal Machine Translation (COE025 Project 4)
 
 We translate Kazakh legal text into Turkish. We clean the legal part of a human-translated parallel
-corpus, remove train–test leakage, compare the classical and neural methods from the course with
-pretrained multilingual models, and fine-tune NLLB-200 on our clean split. Because the corpus is
-parallel in four languages, we also test whether translating through English or Russian helps.
+corpus (KazParC), remove train–test leakage, and compare direct kk→tr translation with going through
+English (kk→en→tr) using the same NLLB-200 600M model. We also fine-tune NLLB-200 on our clean split.
+Three LLM judges compare the two routes, and we check them against human labels.
 
-> Results table goes here (copied from `results/benchmark.csv`).
->
+Test set: 737 official legal sentences, scored once (`results/benchmark.csv`, section 5).
+
+| System | chrF++ | BLEU | Negation kept | Obligation kept | Numbers kept |
+|---|---|---|---|---|---|
+| `nllb600m_direct` kk→tr | 45.45 | 14.93 | 69.4% | 82.4% | 93.1% |
+| `nllb600m_pivot_en` kk→en→tr | 49.10 | 18.00 | 68.1% | 71.6% | 90.3% |
+| `nllb600m_ft` kk→tr, fine-tuned (seed 13) | **55.09** | **25.12** | 63.9% | 78.4% | 95.8% |
+
 > Sections marked `TODO(name)` are filled by that team member. Every number in this file must come
 > from a committed script.
 
