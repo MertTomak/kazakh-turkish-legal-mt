@@ -1,0 +1,27 @@
+{
+  "system": "nllb600m_ft",
+  "seed": 13,
+  "threshold": 0.7,
+  "train_rows": 67394,
+  "sample_rows": 12000,
+  "full_train": {
+    "leaked": {
+      "rows": 38,
+      "with_match": 15
+    },
+    "not_leaked": {
+      "rows": 699,
+      "with_match": 23
+    }
+  },
+  "ft_sample": {
+    "leaked": {
+      "rows": 38,
+      "with_match": 9
+    },
+    "not_leaked": {
+      "rows": 699,
+      "with_match": 5
+    }
+  }
+}

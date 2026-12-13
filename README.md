@@ -488,6 +488,9 @@ fine-tuned. The fine-tuned model is one training run (seed 13), so its row has n
   a looser match (Jaccard 0.7–0.8) in train, against 23 of the 699 other sentences
   (`data_stats.json`, `test_loose_train_match`). The leaked sentences are legal boilerplate, so
   looser variants of the same templates that we did not remove are a likely part of the reason.
+  The gap is larger in the 12,000 rows the model was actually trained on: 9 of the 38 leaked
+  sentences have such a match there, against 5 of the 699 others
+  (`results/ft_train_loose_match__seed13.json`, `python -m src.ft_leakage`).
   The fine-tuned score on the 699 other sentences (54.4) is the fairer number.
 
 Figures: `results/figures/chrf_by_system.svg` (scores with intervals), `diagnostics.svg` (meaning
@@ -561,6 +564,7 @@ from those fields are claimed until the sheet has been completed and validated w
 | `src/translate_nllb.py` | Direct and English-pivot NLLB translation, intermediate English output and run metadata |
 | `src/finetune_nllb.py` | NLLB fine-tuning, dev checkpoint selection and final split decoding |
 | `src/pivot_analysis.py` | English-step metrics and the seeded 30-item pivot error-analysis sheet |
+| `src/ft_leakage.py` | Loose train matches (Jaccard ≥ 0.7) of the test set inside the fine-tuning sample |
 | `src/data/clean.py` | Cleaning rules 1–6 and 8 → `data/clean/cleaned.jsonl.gz`, `cleaning_log.csv`, `cleaning_summary.json` |
 | `src/data/dedup.py` | Near-duplicate groups (MinHash LSH + exact Jaccard) and leakage of the official split |
 | `src/data/split.py` | Leak-free group split → `data/clean/{train,dev,test}.jsonl.gz`, `split_report.json` |
@@ -596,6 +600,7 @@ from those fields are claimed until the sheet has been completed and validated w
 | `results/judge/`, `results/judge_dev/` | Judge outputs per comparison and judge, and the `dev` trials used to choose J1 and J2 (`results/judge_dev/<model>/s.json` and `s.csv` are `summarize.py`'s output for that trial) |
 | `results/figures/` | All figures: cleaning histograms (`clean_length_ratio.svg`, `clean_script_ratio.svg`), data (`length_legal.svg`) and results (`chrf_by_system.svg`, `diagnostics.svg`, `leakage.svg`) |
 | `results/pivot_steps__dev.json`, `results/error_analysis_pivot__dev.tsv` | Quantitative pivot-step analysis and its human-reading sheet |
+| `results/ft_train_loose_match__seed13.json` | Loose train matches of leaked and other test rows, full train vs the fine-tuning sample |
 | `results/` | `data_stats.*`, `predictions/`, `runs/`, `benchmark.csv`, `figures/` |
 | `results/comparisons/` | Paired bootstrap results between two systems (`src.eval.compare`) |
 | `results/calibration/` | Judge-human disagreements as a reading table |
@@ -631,6 +636,7 @@ python -m src.translate_nllb --route pivot_en --split dev     # and --split test
 python -m src.finetune_nllb --seed 13 --max-train-rows 12000 --epochs 1 --batch-size 2 \
     --grad-accum 16 --dev-eval-rows 200 --splits test dev     # the submitted run
 python -m src.pivot_analysis steps --split dev                # English-step scores of the pivot
+python -m src.ft_leakage --seed 13 --max-train-rows 12000     # loose train matches in the ft sample
 
 # 4. Scoring (one command per prediction file), then the table and figures
 python -m src.eval.evaluate --system <system> --seed <seed> --split dev
