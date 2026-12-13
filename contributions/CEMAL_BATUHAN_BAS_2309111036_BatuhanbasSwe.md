@@ -24,9 +24,18 @@ Role: raw data import, evaluation and calibration pipeline, the local judge (J3)
   - The labelling sheets: 25 items per person plus 20 double-labelled items, without the reference, the judge
     verdicts or the system names.
   - The report: judge-human, judge-judge and human-human kappa, and a disagreement table.
-- **J3, the local judge.** I installed Ollama and ran `qwen3:8b` (Alibaba) on my GPU as the third judge of the council.
-- **Coordination.** I wrote the team plan and handoff notes, reviewed PRs #1, #4, #5, #7 and #8, approved and merged
-  #4, #5, #7 and #8, and labelled my 30 calibration items.
+- **J3, the local judge.** I installed Ollama and ran `qwen3:8b` (Alibaba) on my GPU as the third judge of the
+  council: 300 items × 3 rounds with no parse failure. I set `reasoning_effort: "none"` for Ollama in
+  `src/judge/providers.py`, with a test.
+- **Final test run.** I scored the direct and English-pivot systems on the test set with `--final` and ran the
+  paired comparisons (#9, folded into #17).
+- **README.** I wrote the kappa column and the calibration paragraph (section 4b), the results and leakage text
+  (section 5), parts of the limits (section 7), the file table (section 8) and the team table (section 10), and
+  merged the other members' sections into it.
+- **Leakage check.** `stats.py` counts how many test sentences still have a looser train match (Jaccard ≥ 0.7):
+  15 of the 38 leaked sentences, 23 of the 699 others (`results/data_stats.json`).
+- **Coordination.** I wrote the team plan, reviewed PRs #1, #4, #5, #7, #8, #16 and #18, approved and merged
+  #4, #5, #7, #8, #16 and #18, and labelled my 30 calibration items.
 
 ## Files I wrote
 
@@ -64,9 +73,17 @@ Role: raw data import, evaluation and calibration pipeline, the local judge (J3)
   - The default 4,096-token context cut off the system prompt on long legal batches. I served Ollama with a
     6,144-token context, flash attention and a q8 KV cache.
   - On battery power the laptop GPU was throttled to about 3 tokens/s.
+- **J3's prompt hash differed from J1 and J2.** My Windows checkout had CRLF line endings and the hash was taken
+  over the raw bytes; the text sent to the model was the same. The hash now ignores line endings and
+  `.gitattributes` keeps `prompts/` byte for byte.
+- **A wrong claim in my README draft.** I first wrote that NLLB was never trained on KazParC. Mert pointed out
+  that we can only say this for the official split; I reworded it and added the web-crawl limit.
 
 ## Pull requests
 
 - #2 Raw legal data, data statistics, evaluation and calibration pipeline
 - #6 Calibration labelling sheets, shared A/B mapping, my labels, this file
-- Reviews: #1 (changes requested, fixed by Mert), #4 and #5 (comments, then approved and merged), #7 and #8 (approved and merged)
+- #9 Final test scores: direct vs pivot, paired comparison (included in #17)
+- #10 J3 judge (qwen3:8b, Ollama): results, council, inter-judge kappa
+- #17 Judge-human calibration, README kappa column, results, limits, files, leakage count
+- Reviews: #1 (changes requested, fixed by Mert), #4 and #5 (comments, then approved and merged), #7, #8, #16 and #18 (approved and merged)

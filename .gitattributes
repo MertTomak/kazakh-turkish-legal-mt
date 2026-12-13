@@ -2,4 +2,5 @@
 # endings, so git must store and check them out byte for byte (no CRLF conversion on Windows).
 data/** -text
 results/** -text
+prompts/** -text
 *.gz binary
