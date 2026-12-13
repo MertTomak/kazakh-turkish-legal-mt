@@ -506,10 +506,37 @@ is consistent with error propagation, but correlation of overlap scores alone ca
 which step caused a semantic error. The committed source is `results/pivot_steps__dev.json`,
 produced by `python -m src.pivot_analysis steps --split dev`.
 
-`results/error_analysis_pivot__dev.tsv` is the frozen 30-item sheet for the accompanying qualitative
-analysis. Its categorical fields are intentionally left for a human reader; no counts or examples
-from those fields are claimed until the sheet has been completed and validated with
-`python -m src.pivot_analysis check --split dev`.
+**AI qualitative reading of the pivot steps (not human labels).** OpenAI Codex (gpt-6.1-sol)
+annotated the 30 dev items in `results/ai_analysis/error_analysis_pivot__dev.tsv`, comparing the
+human English witness, generated English and final Turkish, with the Turkish reference as a
+cross-check. Each row records the error types, severity, step, evidence, explanation and AI
+provenance. These annotations have not been validated by a human Kazakh reader. They are not part
+of the human calibration or the judge-human kappa. The original human-reading sheet at
+`results/error_analysis_pivot__dev.tsv` remains separate.
+
+The sample was drawn with seed 13 **only from dev outputs below the median pivot chrF++**; it
+cannot estimate the error rate of the whole dev or test set. The AI reading identifies an error
+in 29 items (24 major, 5 minor), with one item judged to have no clear error. The reported step is
+`en` for 9 items, `tr` for 9 and `both` for 11; the no-error item has step `none`. Error tags overlap:
+20 items have `term`, 10 `omission`, 10 `role`, 6 `fluency` and 2 `number`. Counts come from
+`results/ai_analysis/pivot_dev_summary.json`, regenerated and validated with
+`python -m src.eval.pivot_ai_report`. This command counts the committed judgments; it does not
+independently establish their correctness.
+
+| Dev item | Evidence in the outputs | AI interpretation |
+|---|---|---|
+| `LD003852LD` | Human and generated English both say "compulsory insurance"; final Turkish says "İhtiyaclı sigorta". | `term`, `tr`: the second step loses the compulsory-insurance concept. |
+| `LD008124LD` | The witness says "ninety calendar days prior"; generated English changes the temporal relation, and final Turkish says "dokuz takvim günü". | `number, term, role`, `both`: the English step damages the condition, and the Turkish step additionally changes ninety to nine. |
+| `LD056052LD` | The witness prohibits covert actions **against** advocates; generated English instead starts "Lawyers ... are prohibited from conducting". | `role`, `en`: the protected party is recast as the actor; Turkish carries the confusion forward. |
+| `LD075239LD` | Generated English retains the President as the submitting authority; final Turkish starts with the Prime Minister's candidacy and leaves the authority unspecified. | `omission, role`, `tr`: a legally relevant actor disappears. |
+| `LD076839LD` | "Enrolment in the registers of voters" becomes "Seçmenler listesine dahil edilme". | `none`: a low overlap score does not by itself establish a meaning error. |
+
+References also need checking: for `LD052547LD`, the English witness is a fragment, while the
+Turkish reference supports the generated English clause about taking conditions into account.
+The AI annotation therefore records repetition/fluency, rather than treating that clause as an
+unsupported addition. The fixed tag set has no tense category; the `term` tag for `LD070905LD`
+(past failure changed into a general/future statement) is an approximate classification, with
+the exact problem recorded in its note.
 
 ## 7. Limitations
 
@@ -561,6 +588,7 @@ from those fields are claimed until the sheet has been completed and validated w
 | `src/translate_nllb.py` | Direct and English-pivot NLLB translation, intermediate English output and run metadata |
 | `src/finetune_nllb.py` | NLLB fine-tuning, dev checkpoint selection and final split decoding |
 | `src/pivot_analysis.py` | English-step metrics and the seeded 30-item pivot error-analysis sheet |
+| `src/eval/pivot_ai_report.py` | Validate AI provenance and source-text identity; summarize the separate pivot AI annotations |
 | `src/data/clean.py` | Cleaning rules 1–6 and 8 → `data/clean/cleaned.jsonl.gz`, `cleaning_log.csv`, `cleaning_summary.json` |
 | `src/data/dedup.py` | Near-duplicate groups (MinHash LSH + exact Jaccard) and leakage of the official split |
 | `src/data/split.py` | Leak-free group split → `data/clean/{train,dev,test}.jsonl.gz`, `split_report.json` |
@@ -596,6 +624,7 @@ from those fields are claimed until the sheet has been completed and validated w
 | `results/judge/`, `results/judge_dev/` | Judge outputs per comparison and judge, and the `dev` trials used to choose J1 and J2 (`results/judge_dev/<model>/s.json` and `s.csv` are `summarize.py`'s output for that trial) |
 | `results/figures/` | All figures: cleaning histograms (`clean_length_ratio.svg`, `clean_script_ratio.svg`), data (`length_legal.svg`) and results (`chrf_by_system.svg`, `diagnostics.svg`, `leakage.svg`) |
 | `results/pivot_steps__dev.json`, `results/error_analysis_pivot__dev.tsv` | Quantitative pivot-step analysis and its human-reading sheet |
+| `results/ai_analysis/` | Explicitly AI-produced pivot annotations, provenance notes and a reproducible count summary; excluded from human calibration |
 | `results/` | `data_stats.*`, `predictions/`, `runs/`, `benchmark.csv`, `figures/` |
 | `results/comparisons/` | Paired bootstrap results between two systems (`src.eval.compare`) |
 | `results/calibration/` | Judge-human disagreements as a reading table |
@@ -631,6 +660,7 @@ python -m src.translate_nllb --route pivot_en --split dev     # and --split test
 python -m src.finetune_nllb --seed 13 --max-train-rows 12000 --epochs 1 --batch-size 2 \
     --grad-accum 16 --dev-eval-rows 200 --splits test dev     # the submitted run
 python -m src.pivot_analysis steps --split dev                # English-step scores of the pivot
+python -m src.eval.pivot_ai_report                            # count existing AI annotations; does not generate human labels
 
 # 4. Scoring (one command per prediction file), then the table and figures
 python -m src.eval.evaluate --system <system> --seed <seed> --split dev

@@ -16,6 +16,10 @@ Role: the NLLB translation systems (direct, English pivot, fine-tuning) and the 
 - Dev and test predictions of `nllb600m_direct` and `nllb600m_pivot_en` (with `.en.txt` and
   `.meta.json`), run on an RTX 4050 Laptop GPU after the test freeze.
 - Pivot step analysis on dev (`results/pivot_steps__dev.json`).
+- AI-produced qualitative pivot analysis, prepared with OpenAI Codex (gpt-6.1-sol): 30 dev
+  annotations with evidence and provenance in `results/ai_analysis/`, summarized by
+  `src/eval/pivot_ai_report.py` and discussed in README section 6. These are AI judgments,
+  not independently validated human annotations, and are excluded from human calibration.
 - Quantitative pivot finding: English-step quality and final Turkish pivot quality have a
   sentence-level Spearman correlation of 0.551; the pivot beats direct on 49.7% of sentences in
   the lowest English-step quartile and 71.4% in the highest quartile.
