@@ -484,10 +484,11 @@ fine-tuned. The fine-tuned model is one training run (seed 13), so its row has n
   question that we cannot check (section 7). The fine-tuned model shows the effect we removed copies
   for: it scores 65.1 chrF++ on the 38 leaked sentences against
   54.4 on the rest. Their near-copies (Jaccard ≥ 0.8) are not in our training data
-  (`split_report.json`: 0 test rows with such a copy), but
-  38 test rows still have a looser match (Jaccard ≥ 0.7) in train. The leaked sentences are legal
-  boilerplate, so looser variants of the same templates that we did not remove (below 0.8) are the
-  likely reason. The fine-tuned score on the 699 other sentences (54.4) is the fairer number.
+  (`split_report.json`: 0 test rows with such a copy), but 15 of the 38 leaked sentences still have
+  a looser match (Jaccard 0.7–0.8) in train, against 23 of the 699 other sentences
+  (`data_stats.json`, `test_loose_train_match`). The leaked sentences are legal boilerplate, so
+  looser variants of the same templates that we did not remove are a likely part of the reason.
+  The fine-tuned score on the 699 other sentences (54.4) is the fairer number.
 
 Figures: `results/figures/chrf_by_system.svg` (scores with intervals), `diagnostics.svg` (meaning
 checks), `leakage.svg` (leaked vs clean sentences) and `length_legal.svg` (data).

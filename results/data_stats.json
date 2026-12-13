@@ -148,6 +148,17 @@
     "rows": 737,
     "exact_kk_in_train": 0
    }
+  },
+  "test_loose_train_match": {
+   "threshold": 0.7,
+   "leaked": {
+    "rows": 38,
+    "with_match": 15
+   },
+   "not_leaked": {
+    "rows": 699,
+    "with_match": 23
+   }
   }
  }
 }

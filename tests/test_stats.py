@@ -36,3 +36,15 @@ def test_clean_stats_counts_groups_leaks_and_overlap(tmp_path):
     assert out["overlap_with_train"]["test"] == {"rows": 2, "exact_kk_in_train": 1}
     assert out["per_split"]["test"]["groups"] == 2 and out["per_split"]["test"]["leaked_in_official_split"] == 1
     assert st.clean_stats(tmp_path / "missing") is None
+
+
+def test_leaked_loose_matches_splits_leaked_and_other(tmp_path):
+    legal = "Осы Заң алғашқы ресми жарияланған күнінен кейін күнтізбелік он күн өткен соң қолданысқа енгізіледі"
+    write_jsonl(tmp_path / "train.jsonl.gz", [row("a", legal, "x", group=1)], compress=True)
+    write_jsonl(tmp_path / "test.jsonl", [row("b", legal + ".", "x", group=2, leaked_in_official_split=True),
+                                          row("c", "Мүлдем басқа қысқа сөйлем", "y", group=3,
+                                              leaked_in_official_split=False)])
+    out = st.leaked_loose_matches(tmp_path, st.CLEAN_CONFIG)
+    assert out["leaked"] == {"rows": 1, "with_match": 1}
+    assert out["not_leaked"] == {"rows": 1, "with_match": 0}
+    assert st.leaked_loose_matches(tmp_path / "missing", st.CLEAN_CONFIG) is None
