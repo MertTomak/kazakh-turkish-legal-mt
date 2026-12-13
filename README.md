@@ -13,8 +13,20 @@ Test set: 737 official legal sentences, scored once (`results/benchmark.csv`, se
 | `nllb600m_pivot_en` kk→en→tr | 49.10 | 18.00 | 68.1% | 71.6% | 90.3% |
 | `nllb600m_ft` kk→tr, fine-tuned (seed 13) | **55.09** | **25.12** | 63.9% | 78.4% | 95.8% |
 
-> Sections marked `TODO(name)` are filled by that team member. Every number in this file must come
-> from a committed script.
+> Every number in this file comes from a committed script.
+
+## Contents
+
+1. [Why it is novel](#1-why-it-is-novel)
+2. [Data (source, cleaning, leakage & diagnostics)](#2-data)
+3. [Models (Direct, Pivot & Fine-Tuning)](#3-models)
+4. [Metrics and protocol](#4-metrics-and-protocol) · [4b. LLM judges (council of three)](#4b-llm-judges-council-of-three)
+5. [Results](#5-results)
+6. [Error analysis](#6-error-analysis)
+7. [Limitations](#7-limitations)
+8. [Folder structure](#8-folder-structure)
+9. [How to reproduce](#9-how-to-reproduce)
+10. [Licenses, citation and team](#10-licenses-citation-and-team)
 
 ## 1. Why it is novel
 
@@ -673,6 +685,7 @@ the exact problem recorded in its note.
 | `.gitattributes` | Stores `data/`, `results/` and `prompts/` byte for byte (no CRLF conversion), so checksums match on every OS |
 | `LICENSE`, `DATA_LICENSE.md` | Code license (MIT) and data license (CC BY 4.0) |
 | `contributions/` | One file per team member |
+| `presentation/` | Project presentation deck (`COE025_Project4_Kazakh_Turkish_Legal_MT.pptx`, 7 main slides + 5 Q&A appendix slides) |
 
 ## 9. How to reproduce
 
@@ -731,4 +744,4 @@ its CC BY 4.0 license (`DATA_LICENSE.md`).
 | Mert Tomak | 2409011055 | `MertTomak` | Cleaning, leak-free split, item sets, audit, diagnostic set | [file](contributions/MERT_TOMAK_2409011055_MertTomak.md) |
 | Zeynep Çelik | 2309111135 | `zeynepcelikx` | LLM judges (J1, J2), prompt, judge summary | [file](contributions/ZEYNEP_CELIK_2309111135_zeynepcelikx.md) |
 | Görkem Göksu | 2309111084 | `gorkemgoksu` | NLLB direct and pivot translation, fine-tuning, pivot analysis | [file](contributions/GORKEM_GOKSU_2309111084_gorkemgoksu.md) |
-| Yağız `TODO(Yağız)` | `TODO` | `TODO` | Presentation | `TODO(Yağız)` |
+| Yağız Efe Gökçe | 2309111075 | `YagizEfeGokce` | Presentation slides and live delivery | [file](contributions/YAGIZ_EFE_GOKCE_2309111075_YagizEfeGokce.md) |
