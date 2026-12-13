@@ -1,0 +1,33 @@
+{
+  "annotation_origin": "ai",
+  "human_reviewed": false,
+  "eligible_for_human_kappa": false,
+  "annotation_models": [
+    "OpenAI Codex gpt-6.1-sol"
+  ],
+  "split": "dev",
+  "n_items": 30,
+  "n_with_error": 29,
+  "error_type": {
+    "fluency": 6,
+    "none": 1,
+    "number": 2,
+    "omission": 10,
+    "role": 10,
+    "term": 20
+  },
+  "severity": {
+    "major": 24,
+    "minor": 5
+  },
+  "pivot_step": {
+    "both": 11,
+    "en": 9,
+    "none": 1,
+    "tr": 9
+  },
+  "scope": "Seed-13 sample from outputs below median pivot chrF++; not a corpus error rate.",
+  "note": "AI judgments, not human validation. Error types may overlap within a row.",
+  "source_sha256": "775f128de84e500e66105795e0f4cb88564964c960c4f09351256116ce592627",
+  "annotations_sha256": "d8558ceeab28504f65b372bca7cea0e26ea7fb1cce5e6ae45e748ceef49eb92c"
+}

@@ -509,10 +509,37 @@ is consistent with error propagation, but correlation of overlap scores alone ca
 which step caused a semantic error. The committed source is `results/pivot_steps__dev.json`,
 produced by `python -m src.pivot_analysis steps --split dev`.
 
-`results/error_analysis_pivot__dev.tsv` is the frozen 30-item sheet for the accompanying qualitative
-analysis. Its categorical fields are intentionally left for a human reader; no counts or examples
-from those fields are claimed until the sheet has been completed and validated with
-`python -m src.pivot_analysis check --split dev`.
+**AI qualitative reading of the pivot steps (not human labels).** OpenAI Codex (gpt-6.1-sol)
+annotated the 30 dev items in `results/ai_analysis/error_analysis_pivot__dev.tsv`, comparing the
+human English witness, generated English and final Turkish, with the Turkish reference as a
+cross-check. Each row records the error types, severity, step, evidence, explanation and AI
+provenance. These annotations have not been validated by a human Kazakh reader. They are not part
+of the human calibration or the judge-human kappa. The original human-reading sheet at
+`results/error_analysis_pivot__dev.tsv` remains separate.
+
+The sample was drawn with seed 13 **only from dev outputs below the median pivot chrF++**; it
+cannot estimate the error rate of the whole dev or test set. The AI reading identifies an error
+in 29 items (24 major, 5 minor), with one item judged to have no clear error. The reported step is
+`en` for 9 items, `tr` for 9 and `both` for 11; the no-error item has step `none`. Error tags overlap:
+20 items have `term`, 10 `omission`, 10 `role`, 6 `fluency` and 2 `number`. Counts come from
+`results/ai_analysis/pivot_dev_summary.json`, regenerated and validated with
+`python -m src.eval.pivot_ai_report`. This command counts the committed judgments; it does not
+independently establish their correctness.
+
+| Dev item | Evidence in the outputs | AI interpretation |
+|---|---|---|
+| `LD003852LD` | Human and generated English both say "compulsory insurance"; final Turkish says "İhtiyaclı sigorta". | `term`, `tr`: the second step loses the compulsory-insurance concept. |
+| `LD008124LD` | The witness says "ninety calendar days prior"; generated English changes the temporal relation, and final Turkish says "dokuz takvim günü". | `number, term, role`, `both`: the English step damages the condition, and the Turkish step additionally changes ninety to nine. |
+| `LD056052LD` | The witness prohibits covert actions **against** advocates; generated English instead starts "Lawyers ... are prohibited from conducting". | `role`, `en`: the protected party is recast as the actor; Turkish carries the confusion forward. |
+| `LD075239LD` | Generated English retains the President as the submitting authority; final Turkish starts with the Prime Minister's candidacy and leaves the authority unspecified. | `omission, role`, `tr`: a legally relevant actor disappears. |
+| `LD076839LD` | "Enrolment in the registers of voters" becomes "Seçmenler listesine dahil edilme". | `none`: a low overlap score does not by itself establish a meaning error. |
+
+References also need checking: for `LD052547LD`, the English witness is a fragment, while the
+Turkish reference supports the generated English clause about taking conditions into account.
+The AI annotation therefore records repetition/fluency, rather than treating that clause as an
+unsupported addition. The fixed tag set has no tense category; the `term` tag for `LD070905LD`
+(past failure changed into a general/future statement) is an approximate classification, with
+the exact problem recorded in its note.
 
 ## 7. Limitations
 
@@ -589,6 +616,7 @@ from those fields are claimed until the sheet has been completed and validated w
 | `src/judge/review_tables.py` | Reading tables: judge-human disagreements → `results/calibration/disagreements_readable.md`, error-analysis candidates → `results/error_analysis.tsv` |
 | `src/judge/compare_judges.py` | Agreement between two judge runs, used to choose J1 and J2 on `dev` |
 | `src/eval/label_sheet.py` | Terminal helper for filling a calibration sheet |
+| `src/eval/pivot_ai_report.py` | Validate AI provenance and source-text identity; summarize the separate pivot AI annotations |
 | `prompts/judge_v1.txt` | The judge prompt |
 | `data/raw/` | Raw data, sources and checksums (see 2.1) |
 | `data/clean/` | Cleaned data, frozen splits and their reports (see 2.2–2.3) |
@@ -604,6 +632,7 @@ from those fields are claimed until the sheet has been completed and validated w
 | `results/` | `data_stats.*`, `predictions/`, `runs/`, `benchmark.csv`, `figures/` |
 | `results/comparisons/` | Paired bootstrap results between two systems (`src.eval.compare`) |
 | `results/calibration/` | Judge-human disagreements as a reading table |
+| `results/ai_analysis/` | Explicitly AI-produced pivot annotations, provenance notes and a reproducible count summary; excluded from human calibration |
 | `results/records/` | Record tables as CSV (judge summary) |
 | `tests/` | Tests for data import, cleaning, split, item sets, audit, diagnostic set, statistics and evaluation |
 | `requirements.txt` | Pinned package versions (Python 3.12) |
@@ -642,6 +671,7 @@ python -m src.ft_leakage --seed 13 --max-train-rows 12000     # loose train matc
 python -m src.eval.evaluate --system <system> --seed <seed> --split dev
 python -m src.eval.evaluate --system <system> --seed <seed> --split test --final
 python -m src.eval.aggregate
+python -m src.eval.pivot_ai_report                            # count existing AI annotations; does not generate human labels
 python -m src.data.stats
 
 # 5. LLM judges (keys only in the environment; see section 4b)
