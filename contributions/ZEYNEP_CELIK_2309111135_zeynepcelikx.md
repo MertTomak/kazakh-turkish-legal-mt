@@ -29,6 +29,17 @@ Role: LLM judge pipeline (J1 Gemini and J2 Groq runs, prompt, summary), judge se
   the pretraining-data note in section 7.
 - **Calibration.** I labelled my 30 items by hand (`data/calibration/sheets/zeynep.tsv`) and wrote a small terminal
   helper for filling label sheets (`src/eval/label_sheet.py`) that shows no system names or judge results.
+- **Reading tables.** `src/judge/review_tables.py` builds two tables for people: the judge-vs-human disagreements
+  with the source, both outputs under their system names, the human note and each judge's reasons
+  (`results/calibration/disagreements_readable.md`), and the raw error-analysis sheet of 69 test sentences
+  (`results/error_analysis.tsv`) with the pivot's English middle step, so a reader can see in which step an error
+  appeared.
+- **Error analysis labels.** An AI assistant drafted the labels for 15 rows of that sheet (drawn at random with seed 13
+  from the rows Görkem did not label; `annotator` = `ai_draft`). I checked all 15 by hand with
+  `src/eval/check_labels.py`, which shows each row next to its draft label and changes `annotator` to `zeynep` only
+  for the rows I confirm; I agreed with all 15, so these labels are not independent of the AI draft. README section 6
+  counts them together with Görkem's 20.
+- **Reviews.** I reviewed and merged Mert's PRs #11–#14 and Görkem's PR #23.
 
 ## Files I wrote
 
@@ -40,8 +51,10 @@ Role: LLM judge pipeline (J1 Gemini and J2 Groq runs, prompt, summary), judge se
 | `src/judge/summarize.py` | Wins, review share, flips, conflicts, council, inter-judge kappa → `results/judge_summary.json` |
 | `src/judge/compare_judges.py` | Agreement between two runs, used to choose J1 and J2 on `dev` |
 | `src/eval/label_sheet.py` | Terminal helper for filling one calibration sheet |
+| `src/eval/check_labels.py` | Terminal helper for checking AI-drafted error-analysis labels by hand |
+| `src/judge/review_tables.py` | Disagreement table and the raw error-analysis sheet |
 | `prompts/judge_v1.txt` | The judge prompt |
-| `tests/test_run_judge.py`, `test_judge_decisions.py`, `test_summarize.py`, `test_providers.py`, `test_compare_judges.py`, `test_label_sheet.py` | Tests for the above |
+| `tests/test_run_judge.py`, `test_judge_decisions.py`, `test_summarize.py`, `test_providers.py`, `test_compare_judges.py`, `test_label_sheet.py`, `test_check_labels.py`, `test_review_tables.py` | Tests for the above |
 | `results/judge/…/{gemini,groq}`, `results/judge_dev/`, `results/judge_summary.json` | Judge outputs and dev trials |
 
 ## Results
@@ -70,5 +83,4 @@ Role: LLM judge pipeline (J1 Gemini and J2 Groq runs, prompt, summary), judge se
 
 ## Still to do
 
-- Kappa against the human labels, once all four label sheets are in (`src/eval/calibration.py report`).
-- Reading the items where the judges and the humans disagree, with Batuhan.
+- Nothing open on my side.
